@@ -6,7 +6,9 @@
   "main": "test-connection.js",
   "scripts": {
     "test": "node test-connection.js",
-    "create-db": "node create-database.js"
+    "create-db": "node create-database.js",
+    "setup-env": "node setup-environnements.js",
+    "verifier-acces": "node verifier-acces.js"
   },
   "license": "UNLICENSED",
   "dependencies": {
