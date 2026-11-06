@@ -147,3 +147,7 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# API (api/) : fichier local avec identifiants et dépendances
+api/.env
+api/node_modules/
