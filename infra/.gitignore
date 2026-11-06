@@ -1,0 +1,5 @@
+# Secrets : ne jamais versionner les identifiants
+.env
+
+# Dépendances installées
+node_modules/

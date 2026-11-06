@@ -1,0 +1,16 @@
+{
+  "name": "infra-bdd",
+  "version": "1.0.0",
+  "description": "Scripts de connexion et d'initialisation PostgreSQL (Azure) - MVP suivi patients greffés (données fictives)",
+  "private": true,
+  "main": "test-connection.js",
+  "scripts": {
+    "test": "node test-connection.js",
+    "create-db": "node create-database.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "dotenv": "^18.0.9",
+    "pg": "^8.23.1"
+  }
+}
