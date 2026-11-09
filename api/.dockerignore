@@ -1,0 +1,9 @@
+# Ne jamais embarquer les secrets ni les dépendances locales dans l'image
+.env
+.env.*
+!.env.example
+node_modules
+npm-debug.log*
+Dockerfile
+.dockerignore
+README.md
