@@ -2,7 +2,8 @@ import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { LogOut, Menu, X, User } from "lucide-react";
 import Logo from "./Logo.jsx";
-import { logout } from "../auth/session.js";
+import { logout, getUser } from "../auth/session.js";
+import { apiFetch } from "../api/client.js";
 import useIdleLogout from "../auth/useIdleLogout.js";
 
 /**
@@ -14,8 +15,11 @@ export default function AppShell({ items, roleLabel }) {
   const navigate = useNavigate();
   useIdleLogout(15); // UC55
 
-  const onLogout = () => {
-    // DÉCONNEXION : appeler POST /api/auth/logout
+  const user = getUser();
+
+  const onLogout = async () => {
+    // DÉCONNEXION : POST /api/auth/logout (trace dans le journal), puis effacement de la session
+    await apiFetch("/api/auth/logout", { method: "POST" }).catch(() => {});
     logout();
     navigate("/connexion", { replace: true });
   };
@@ -56,8 +60,8 @@ export default function AppShell({ items, roleLabel }) {
           <div className="user-chip">
             <div className="avatar"><User size={18} /></div>
             <div>
-              {/* DONNÉES : nom et prénom de l'utilisateur connecté */}
-              <div>Nom Prénom</div>
+              {/* DONNÉES : nom et prénom de l'utilisateur connecté (réponse de /api/auth/login) */}
+              <div>{user ? `${user.prenom} ${user.nom}`.trim() : ""}</div>
               <div className="hint">{roleLabel}</div>
             </div>
           </div>

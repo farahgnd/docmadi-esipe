@@ -1,21 +1,24 @@
 {
   "name": "api-docmadi",
-  "version": "0.1.0",
-  "description": "API Docmadi - MVP suivi patients greffés (données fictives)",
+  "version": "0.2.0",
   "private": true,
+  "description": "API Docmadi : connexion et données de suivi (données fictives)",
   "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
   "engines": {
     "node": ">=22"
   },
-  "scripts": {
-    "start": "node --env-file-if-exists=.env src/index.js",
-    "dev": "node --watch --env-file-if-exists=.env src/index.js"
-  },
-  "license": "UNLICENSED",
   "dependencies": {
+    "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
+    "dotenv": "^17.2.0",
     "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
     "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
     "pg": "^8.13.1"
   }
 }
