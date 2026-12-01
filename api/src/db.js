@@ -1,5 +1,8 @@
 // Connexion à PostgreSQL (pool partagé par toute l'API).
-const { Pool } = require('pg');
+const { Pool, types } = require('pg');
+
+// Les dates (type DATE) restent des textes AAAA-MM-JJ : pas de décalage de fuseau horaire.
+types.setTypeParser(1082, (v) => v);
 
 const pool = new Pool({
   host: process.env.PGHOST,

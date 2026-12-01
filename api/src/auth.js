@@ -139,4 +139,4 @@ router.post('/logout', exigerConnexion, async (req, res) => {
   res.status(204).end();
 });
 
-module.exports = { router, exigerConnexion, exigerRole };
+module.exports = { router, exigerConnexion, exigerRole, journaliser };
