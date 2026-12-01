@@ -1,0 +1,9 @@
+id_medicament,nom,substance_active,forme
+1001,Tacrolimus,tacrolimus,gelule
+1002,Mycophénolate mofétil,mycophenolate mofetil,comprime
+1003,Prednisone,prednisone,comprime
+1004,Ciclosporine,ciclosporine,capsule
+1005,Azathioprine,azathioprine,comprime
+1006,Évérolimus,everolimus,comprime
+1007,Tacrolimus faible dose,tacrolimus,gelule
+1008,Bélatacept,belatacept,perfusion
