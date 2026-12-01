@@ -1,48 +1,60 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Mail, Lock, Stethoscope, User, ShieldCheck, Clock } from "lucide-react";
+import { Mail, Lock, Clock, TriangleAlert } from "lucide-react";
 import AuthLayout from "./AuthLayout.jsx";
 import { Field, PasswordField } from "../../components/Field.jsx";
 import { login, HOME_BY_ROLE } from "../../auth/session.js";
+import { apiFetch } from "../../api/client.js";
 
 /**
  * CONNEXION (UC02 patient / UC30 soignant / admin)
- * API : POST /api/auth/login { identifiant, password } -> rôle (patient | soignant | admin)
- * En production, le rôle vient de l'API : le sélecteur ci-dessous sert uniquement à la démo.
+ * API : POST /api/auth/login { identifiant, password } -> { token, role, expiresIn, utilisateur }
+ * Le rôle (patient | soignant | admin) vient de l'API et décide de l'espace ouvert.
  */
 export default function Login() {
-  const [role, setRole] = useState("patient");
   const [id, setId] = useState("");
   const [pwd, setPwd] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const [params] = useSearchParams();
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    login(role);
-    navigate(HOME_BY_ROLE[role], { replace: true });
+    setError("");
+    setLoading(true);
+    try {
+      const data = await apiFetch("/api/auth/login", {
+        method: "POST",
+        auth: false,
+        body: { identifiant: id, password: pwd },
+      });
+      login(data);
+      navigate(HOME_BY_ROLE[data.role], { replace: true });
+    } catch (err) {
+      setError(err.message);
+      setPwd("");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <AuthLayout title="Connexion" subtitle="Accédez à votre espace sécurisé.">
-      {params.get("expire") && (
+      {params.get("expire") && !error && (
         <div className="notice"><Clock size={18} className="icon" /> Session expirée après inactivité. Reconnectez-vous.</div>
       )}
-      <div className="segmented">
-        <button type="button" className={role === "patient" ? "active" : ""} onClick={() => setRole("patient")}>
-          <User size={18} className="icon" /> Patient
-        </button>
-        <button type="button" className={role === "soignant" ? "active" : ""} onClick={() => setRole("soignant")}>
-          <Stethoscope size={18} className="icon" /> Soignant
-        </button>
-        <button type="button" className={role === "admin" ? "active" : ""} onClick={() => setRole("admin")}>
-          <ShieldCheck size={18} className="icon" /> Admin
-        </button>
-      </div>
+      {error && (
+        <div className="notice" role="alert"><TriangleAlert size={18} className="icon" /> {error}</div>
+      )}
       <form onSubmit={submit}>
-        <Field label="Adresse e-mail" icon={Mail} type="email" placeholder="nom@exemple.fr" value={id} onChange={(e) => setId(e.target.value)} autoComplete="username" />
-        <PasswordField label="Mot de passe" icon={Lock} value={pwd} onChange={(e) => setPwd(e.target.value)} autoComplete="current-password" />
-        <button className="btn btn-primary btn-block">Se connecter</button>
+        <Field label="Adresse e-mail" icon={Mail} type="email" placeholder="nom@exemple.fr" value={id}
+          onChange={(e) => setId(e.target.value)} autoComplete="username" required />
+        <PasswordField label="Mot de passe" icon={Lock} value={pwd}
+          onChange={(e) => setPwd(e.target.value)} autoComplete="current-password" required />
+        <button className="btn btn-primary btn-block" disabled={loading}>
+          {loading ? "Connexion…" : "Se connecter"}
+        </button>
       </form>
       <div className="auth-links">
         <Link to="/mot-de-passe-oublie">Mot de passe oublié ?</Link>

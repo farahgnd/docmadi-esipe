@@ -1,0 +1,142 @@
+// Authentification : connexion, jeton de session, rôle.
+const express = require('express');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const rateLimit = require('express-rate-limit');
+const db = require('./db');
+
+const JWT_SECRET = process.env.JWT_SECRET;
+const DUREE_SESSION_MIN = Number(process.env.SESSION_MINUTES || 15); // UC55 : 15 min
+const MESSAGE_ECHEC = 'Identifiant ou mot de passe incorrect.';
+
+// La base dit « medecin », l'interface dit « soignant ».
+const ROLE_FRONT = { patient: 'patient', medecin: 'soignant', admin: 'admin' };
+
+// Empreinte factice : on vérifie toujours un mot de passe, même si le compte n'existe pas,
+// pour que le temps de réponse ne révèle pas quels emails sont inscrits.
+const EMPREINTE_FACTICE = bcrypt.hashSync('compte-inexistant', 12);
+
+if (!JWT_SECRET || JWT_SECRET.length < 32) {
+  throw new Error('JWT_SECRET manquant ou trop court (32 caractères minimum).');
+}
+
+async function journaliser(req, idUser, typeAction, statut) {
+  try {
+    await db.query(
+      `INSERT INTO journal_acces (id_user, type_action, statut, adresse_ip, ressource)
+       VALUES ($1, $2, $3, $4, $5)`,
+      [idUser, typeAction, statut, req.ip || null, req.originalUrl]
+    );
+  } catch (err) {
+    console.error('Journal des accès :', err.message); // la connexion ne doit pas échouer pour ça
+  }
+}
+
+// Profil affiché par le Front (nom, prénom) selon le rôle.
+async function lireProfil(idUser, role) {
+  const table = { patient: 'patient', medecin: 'medecin' }[role];
+  if (!table) return { nom: 'Administrateur', prenom: '' };
+  const { rows } = await db.query(`SELECT nom, prenom FROM ${table} WHERE id_user = $1`, [idUser]);
+  return rows[0] || { nom: '', prenom: '' };
+}
+
+// Middleware : exige un jeton valide (en-tête Authorization: Bearer …).
+function exigerConnexion(req, res, next) {
+  const [type, jeton] = (req.get('authorization') || '').split(' ');
+  if (type !== 'Bearer' || !jeton) return res.status(401).json({ error: 'Connexion requise.' });
+  try {
+    req.utilisateur = jwt.verify(jeton, JWT_SECRET, { algorithms: ['HS256'] });
+    return next();
+  } catch {
+    return res.status(401).json({ error: 'Session expirée, reconnectez-vous.' });
+  }
+}
+
+// Middleware : exige un rôle (« patient », « soignant » ou « admin »).
+const exigerRole = (...roles) => (req, res, next) =>
+  roles.includes(req.utilisateur.role) ? next() : res.status(403).json({ error: 'Accès refusé.' });
+
+const router = express.Router();
+
+// 5 tentatives ratées par 15 minutes, par adresse IP ET par identifiant :
+// à l'école, tout le monde partage la même adresse IP, on ne doit pas bloquer toute la promo.
+const limiteConnexion = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  keyGenerator: (req) => {
+    const id = typeof req.body?.identifiant === 'string' ? req.body.identifiant.trim().toLowerCase() : '';
+    return `${req.ip}|${id}`;
+  },
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  skipSuccessfulRequests: true,
+  message: { error: 'Trop de tentatives. Réessayez dans 15 minutes.' },
+});
+
+// POST /api/auth/login { identifiant, password } -> { token, role, utilisateur, expiresIn }
+router.post('/login', limiteConnexion, async (req, res, next) => {
+  try {
+    const identifiant = typeof req.body?.identifiant === 'string' ? req.body.identifiant.trim().toLowerCase() : '';
+    const password = typeof req.body?.password === 'string' ? req.body.password : '';
+    if (!identifiant || !password || password.length > 200) {
+      return res.status(400).json({ error: 'Identifiant et mot de passe obligatoires.' });
+    }
+
+    const { rows } = await db.query(
+      `SELECT id_user, email, password_hash, role, statut_compte
+       FROM utilisateur WHERE lower(email) = $1 OR lower(username) = $1 LIMIT 1`,
+      [identifiant]
+    );
+    const u = rows[0];
+    const empreinte = u && u.password_hash.startsWith('$2') ? u.password_hash : EMPREINTE_FACTICE;
+    const motDePasseOk = await bcrypt.compare(password, empreinte);
+
+    if (!u || !motDePasseOk || u.statut_compte !== 'actif' || empreinte === EMPREINTE_FACTICE) {
+      await journaliser(req, u ? u.id_user : null, 'connexion', 'echec');
+      return res.status(401).json({ error: MESSAGE_ECHEC });
+    }
+
+    const role = ROLE_FRONT[u.role];
+    const profil = await lireProfil(u.id_user, u.role);
+    const token = jwt.sign({ sub: String(u.id_user), role }, JWT_SECRET, {
+      algorithm: 'HS256',
+      expiresIn: `${DUREE_SESSION_MIN}m`,
+    });
+    await journaliser(req, u.id_user, 'connexion', 'succes');
+    return res.json({
+      token,
+      role,
+      expiresIn: DUREE_SESSION_MIN * 60,
+      utilisateur: { id: u.id_user, email: u.email, nom: profil.nom, prenom: profil.prenom },
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// GET /api/auth/me -> l'utilisateur connecté
+router.get('/me', exigerConnexion, async (req, res, next) => {
+  try {
+    const { rows } = await db.query(
+      'SELECT id_user, email, role, statut_compte FROM utilisateur WHERE id_user = $1',
+      [Number(req.utilisateur.sub)]
+    );
+    const u = rows[0];
+    if (!u || u.statut_compte !== 'actif') return res.status(401).json({ error: 'Session expirée, reconnectez-vous.' });
+    const profil = await lireProfil(u.id_user, u.role);
+    return res.json({
+      role: ROLE_FRONT[u.role],
+      utilisateur: { id: u.id_user, email: u.email, nom: profil.nom, prenom: profil.prenom },
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// POST /api/auth/logout -> trace la déconnexion (le Front efface le jeton)
+router.post('/logout', exigerConnexion, async (req, res) => {
+  await journaliser(req, Number(req.utilisateur.sub), 'deconnexion', 'succes');
+  res.status(204).end();
+});
+
+module.exports = { router, exigerConnexion, exigerRole };
