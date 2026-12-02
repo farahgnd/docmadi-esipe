@@ -1,24 +1,16 @@
-import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { Lock, Check, X, CircleCheck, ShieldCheck, KeyRound } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { Lock, Check, X, KeyRound, Mail, TriangleAlert } from "lucide-react";
 import AuthLayout from "./AuthLayout.jsx";
-import { PasswordField } from "../../components/Field.jsx";
-import OtpInput from "../../components/OtpInput.jsx";
+import { Field, PasswordField } from "../../components/Field.jsx";
+import { apiFetch } from "../../api/client.js";
 
 /**
- * INSCRIPTION = RÉINITIALISATION DU MOT DE PASSE (UC01)
- * Le patient (invité par son soignant) ou le soignant (créé par l'admin) reçoit
- * un lien STRICTEMENT par e-mail ou SMS. Ce lien ouvre cette page : /inscription/:token
- *
- * Le compte existe déjà (créé par le soignant / l'admin) : l'utilisateur voit l'interface
- * « Réinitialiser votre mot de passe ». Définir ce mot de passe = finaliser l'inscription.
- *
- *  Étape 1 : réinitialiser le mot de passe
- *            API : GET  /api/invitations/:token            -> lien valide / expiré (+ nom, rôle)
- *                  POST /api/invitations/:token/password    { password } -> envoie un code (e-mail / SMS)
- *  Étape 2 : saisir le code reçu (double authentification)
- *            API : POST /api/invitations/:token/verify-code { code }
- *  Étape 3 : inscription terminée
+ * ACTIVATION DU COMPTE (UC01)
+ * L'administrateur (ou le soignant, pour ses patients) a créé le compte. La personne reçoit
+ * un lien par e-mail : /inscription/:token. Elle choisit son mot de passe, puis arrive sur la connexion.
+ * API : GET  /api/auth/invitation/:token -> { prenom, nom, email, role }
+ *       POST /api/auth/activer            { token, password }
  */
 export const passwordRules = [
   { label: "12 caractères minimum", test: (p) => p.length >= 12 },
@@ -44,57 +36,64 @@ export function RulesList({ password }) {
 }
 
 export default function Register() {
-  const { token } = useParams(); // jeton contenu dans le lien reçu par e-mail / SMS
-  const [step, setStep] = useState(1);
+  const { token } = useParams();
+  const navigate = useNavigate();
+  const [compte, setCompte] = useState(null);
+  const [lienErreur, setLienErreur] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [code, setCode] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    apiFetch(`/api/auth/invitation/${encodeURIComponent(token)}`, { auth: false })
+      .then(setCompte)
+      .catch((e) => setLienErreur(e.message));
+  }, [token]);
 
   const valid = passwordRules.every((r) => r.test(password)) && password === confirm;
 
-  if (step === 3) {
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!valid) return;
+    setError("");
+    setLoading(true);
+    try {
+      await apiFetch("/api/auth/activer", { method: "POST", auth: false, body: { token, password } });
+      navigate("/connexion?active=1", { replace: true });
+    } catch (err) {
+      setError(err.message);
+      setLoading(false);
+    }
+  };
+
+  if (lienErreur) {
     return (
-      <AuthLayout title="Inscription terminée">
-        <div className="success-box">
-          <CircleCheck size={56} className="big" />
-          <p>Votre mot de passe est enregistré et votre compte est activé. Vous pouvez maintenant vous connecter.</p>
-          <Link to="/connexion" className="btn btn-primary btn-block">Se connecter</Link>
-        </div>
+      <AuthLayout title="Lien non valable">
+        <div className="notice" role="alert"><TriangleAlert size={18} className="icon" /> {lienErreur}</div>
+        <Link to="/connexion" className="btn btn-secondary btn-block">Aller à la connexion</Link>
       </AuthLayout>
     );
   }
 
-  if (step === 2) {
-    return (
-      <AuthLayout title="Double authentification" subtitle="Saisissez le code à 6 chiffres que vous venez de recevoir par e-mail ou SMS.">
-        <form onSubmit={(e) => { e.preventDefault(); if (code.length === 6) setStep(3); }}>
-          <OtpInput value={code} onChange={setCode} />
-          <button className="btn btn-primary btn-block" disabled={code.length < 6} style={{ opacity: code.length === 6 ? 1 : 0.5 }}>
-            <ShieldCheck size={18} /> Vérifier le code
-          </button>
-        </form>
-        <div className="auth-links">
-          {/* API : POST /api/invitations/:token/resend-code */}
-          <button type="button" className="btn-link">Renvoyer le code</button>
-          <button type="button" className="btn-link" onClick={() => setStep(1)}>Retour</button>
-        </div>
-      </AuthLayout>
-    );
+  if (!compte) {
+    return <AuthLayout title="Activation du compte"><p className="muted">Vérification du lien…</p></AuthLayout>;
   }
 
   return (
     <AuthLayout
-      title="Réinitialiser votre mot de passe"
-      subtitle="Vous avez été invité sur Néfralia. Choisissez votre mot de passe pour activer votre compte."
+      title={`Bonjour ${compte.prenom}`}
+      subtitle={`Votre compte ${compte.role} a été créé. Choisissez votre mot de passe pour l'activer.`}
     >
-      {/* DONNÉES : afficher ici le nom de l'utilisateur et le soignant / service qui l'a invité */}
-      <form onSubmit={(e) => { e.preventDefault(); if (valid) setStep(2); }}>
-        <PasswordField label="Nouveau mot de passe" icon={Lock} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
+      {error && <div className="notice" role="alert"><TriangleAlert size={18} className="icon" /> {error}</div>}
+      <form onSubmit={submit}>
+        <Field label="Adresse e-mail" icon={Mail} value={compte.email} readOnly />
+        <PasswordField label="Mot de passe" icon={Lock} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
         <RulesList password={password} />
         <PasswordField label="Confirmer le mot de passe" icon={Lock} value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" />
         {confirm && password !== confirm && <p className="hint">Les mots de passe ne correspondent pas.</p>}
-        <button className="btn btn-primary btn-block" disabled={!valid} style={{ opacity: valid ? 1 : 0.5 }}>
-          <KeyRound size={18} /> Réinitialiser et activer mon compte
+        <button className="btn btn-primary btn-block" disabled={!valid || loading} style={{ opacity: valid ? 1 : 0.5 }}>
+          <KeyRound size={18} /> {loading ? "Activation…" : "Activer mon compte"}
         </button>
       </form>
     </AuthLayout>

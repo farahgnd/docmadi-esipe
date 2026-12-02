@@ -7,8 +7,10 @@ const cors = require('cors');
 const db = require('./db');
 const auth = require('./auth');
 const soignant = require('./soignant');
+const invitations = require('./invitations');
+const admin = require('./admin');
 
-const VERSION = '0.3.0';
+const VERSION = '0.4.0';
 const PORT = Number(process.env.PORT || 3000);
 const app = express();
 
@@ -41,7 +43,9 @@ app.get('/api/test', accueil);
 
 // --- Routes métier -----------------------------------------------------
 app.use('/api/auth', auth.router);
+app.use('/api/auth', invitations.router);
 app.use('/api/soignant', soignant);
+app.use('/api/admin', admin);
 
 // --- Erreurs -----------------------------------------------------------
 app.use((req, res) => res.status(404).json({ error: 'Route inconnue.' }));

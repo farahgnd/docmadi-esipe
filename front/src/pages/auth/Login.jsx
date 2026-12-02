@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Mail, Lock, Clock, TriangleAlert } from "lucide-react";
+import { Mail, Lock, Clock, TriangleAlert, CircleCheck } from "lucide-react";
 import AuthLayout from "./AuthLayout.jsx";
 import { Field, PasswordField } from "../../components/Field.jsx";
 import { login, HOME_BY_ROLE } from "../../auth/session.js";
@@ -40,7 +40,10 @@ export default function Login() {
   };
 
   return (
-    <AuthLayout title="Connexion" subtitle="Accédez à votre espace sécurisé." showBack={false}>
+    <AuthLayout title="Connexion" subtitle="Accédez à votre espace sécurisé.">
+      {params.get("active") && !error && (
+        <div className="notice"><CircleCheck size={18} className="icon" /> Compte activé. Connectez-vous avec votre nouveau mot de passe.</div>
+      )}
       {params.get("expire") && !error && (
         <div className="notice"><Clock size={18} className="icon" /> Session expirée après inactivité. Reconnectez-vous.</div>
       )}
@@ -60,7 +63,7 @@ export default function Login() {
         <Link to="/mot-de-passe-oublie">Mot de passe oublié ?</Link>
       </div>
       <p className="hint" style={{ marginTop: 16, textAlign: "center" }}>
-        L'inscription se fait uniquement via le lien reçu par e-mail ou SMS de votre équipe soignante.
+        Pas encore de compte ? Il est créé par l'administrateur, qui vous envoie un lien d'activation par e-mail.
       </p>
     </AuthLayout>
   );

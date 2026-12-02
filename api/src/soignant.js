@@ -3,6 +3,7 @@
 const express = require('express');
 const db = require('./db');
 const { exigerConnexion, exigerRole, journaliser } = require('./auth');
+const { lireNouveauCompte, creerCompteInvite } = require('./invitations');
 
 const router = express.Router();
 router.use(exigerConnexion, exigerRole('soignant'));
@@ -159,6 +160,37 @@ router.post('/alertes/:id/traiter', async (req, res, next) => {
     if (!rows[0]) return res.status(404).json({ error: 'Alerte introuvable ou déjà traitée.' });
     await journaliser(req, Number(req.utilisateur.sub), 'traitement_alerte', 'succes');
     res.json({ id, traitee: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// --- Invitations de patients (UC31) -------------------------------------------------
+// Même parcours que l'admin : compte patient inactif, relié à ce médecin, lien par e-mail.
+
+// POST /api/soignant/invitations { prenom, nom, email, dateNaissance?, telephone? }
+router.post('/invitations', async (req, res, next) => {
+  try {
+    const { erreur, donnees } = lireNouveauCompte({ ...req.body, idMedecin: req.idMedecin }, 'patient');
+    if (erreur) return res.status(400).json({ error: erreur });
+    const r = await creerCompteInvite(req, donnees, { idMedecin: req.idMedecin });
+    return res.status(r.status).json(r.body);
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// GET /api/soignant/invitations -> les 20 dernières invitations de ce soignant
+router.get('/invitations', async (req, res, next) => {
+  try {
+    const { rows } = await db.query(
+      `SELECT i.id_invitation AS id, i.email_destinataire AS email, p.prenom, p.nom, i.date_envoi,
+              CASE WHEN i.statut = 'envoyee' AND i.date_expiration <= now() THEN 'expiree' ELSE i.statut END AS statut
+       FROM invitation i LEFT JOIN patient p ON p.id_user = i.id_user_active
+       WHERE i.id_medecin = $1 ORDER BY i.date_envoi DESC LIMIT 20`,
+      [req.idMedecin]
+    );
+    res.json(rows.map((r) => ({ id: r.id, email: r.email, patient: [r.prenom, r.nom].filter(Boolean).join(' '), envoi: r.date_envoi, statut: r.statut })));
   } catch (err) {
     next(err);
   }

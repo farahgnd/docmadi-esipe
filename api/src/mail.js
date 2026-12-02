@@ -1,0 +1,55 @@
+// Envoi d'e-mails avec Azure Communication Services.
+// Variables : ACS_CONNECTION_STRING (secret) et MAIL_FROM (ex. DoNotReply@xxxx.azurecomm.net).
+// Sans ces variables (tests en local), aucun e-mail ne part : la fonction renvoie false.
+const { EmailClient } = require('@azure/communication-email');
+
+let client = null;
+function lireClient() {
+  if (!process.env.ACS_CONNECTION_STRING || !process.env.MAIL_FROM) return null;
+  if (!client) client = new EmailClient(process.env.ACS_CONNECTION_STRING);
+  return client;
+}
+
+const echapper = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Renvoie true si Azure a accepté et envoyé l'e-mail.
+async function envoyerEmail({ a, sujet, texte, html }) {
+  try {
+    const c = lireClient();
+    if (!c) return false;
+    const poller = await c.beginSend({
+      senderAddress: process.env.MAIL_FROM,
+      content: { subject: sujet, plainText: texte, html },
+      recipients: { to: [{ address: a }] },
+    });
+    const resultat = await poller.pollUntilDone();
+    return resultat.status === 'Succeeded';
+  } catch (err) {
+    console.error('Envoi e-mail :', err.message); // jamais le contenu ni le lien dans les journaux
+    return false;
+  }
+}
+
+// E-mail d'activation de compte (lien valable 7 jours, une seule fois).
+function envoyerInvitation({ email, prenom, role, lien }) {
+  const quoi = role === 'medecin' ? 'soignant' : 'patient';
+  const texte = [
+    `Bonjour ${prenom},`,
+    '',
+    `Un compte ${quoi} a été créé pour vous sur Docmadi, la plateforme de suivi des patients greffés du rein.`,
+    'Pour l\'activer, ouvrez ce lien et choisissez votre mot de passe (valable 7 jours, une seule fois) :',
+    lien,
+    '',
+    'Si vous n\'êtes pas concerné(e), ignorez simplement ce message.',
+    '',
+    'Projet étudiant ESIPE : toutes les données sont fictives.',
+  ].join('\n');
+  const html = `<p>Bonjour ${echapper(prenom)},</p>
+<p>Un compte ${quoi} a été créé pour vous sur <b>Docmadi</b>, la plateforme de suivi des patients greffés du rein.</p>
+<p><a href="${echapper(lien)}" style="display:inline-block;padding:12px 20px;background:#14213d;color:#ffffff;text-decoration:none;border-radius:8px">Activer mon compte</a></p>
+<p>Le lien est valable 7 jours et ne sert qu'une fois. Si vous n'êtes pas concerné(e), ignorez ce message.</p>
+<p style="color:#666;font-size:12px">Projet étudiant ESIPE : toutes les données sont fictives.</p>`;
+  return envoyerEmail({ a: email, sujet: 'Activez votre compte Docmadi', texte, html });
+}
+
+module.exports = { envoyerEmail, envoyerInvitation };
