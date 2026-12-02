@@ -1,6 +1,6 @@
-# Docmadi – Front-end (React + Vite)
+# Néfralia – Front-end (React + Vite)
 
-Maquette front-end **sans données** : les emplacements de données et le logo sont signalés par des commentaires `{/* DONNÉES : ... */}` et `{/* LOGO : ... */}`. Chaque page indique en tête l'API attendue et le use case (UCxx) du MoSCoW.
+Maquette front-end **sans données**, avec l'identité visuelle Néfralia. Les emplacements de données sont signalés par des commentaires `{/* DONNÉES : ... */}`. Chaque page indique en tête l'API attendue et le use case (UCxx) du MoSCoW.
 
 ## Lancer
 Node 18 ou plus récent (`node -v`).

@@ -1,9 +1,11 @@
-/** Petits composants d'interface réutilisables. */
+import BackButton from "./BackButton.jsx";
 
-export function PageHeader({ icon: Icon, title, subtitle, action }) {
+/** Petits composants d'interface réutilisables. */
+export function PageHeader({ icon: Icon, title, subtitle, action, showBack = true }) {
   return (
     <div className="page-head">
       <div className="title">
+        {showBack && <BackButton />}
         <div className="ico"><Icon size={26} className="icon" /></div>
         <div>
           <h1>{title}</h1>

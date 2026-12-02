@@ -21,6 +21,7 @@ export default function UserForm() {
         icon={UserRound}
         title={isNew ? "Nouveau compte" : "Modifier le compte"}
         subtitle={isNew ? "Un lien d'activation sera envoyé à l'utilisateur." : "Rôle, droits et statut du compte."}
+        showBack={false}
         action={<button className="btn btn-secondary" onClick={() => navigate("/admin/utilisateurs")}><ArrowLeft size={18} className="icon" /> Retour</button>}
       />
 

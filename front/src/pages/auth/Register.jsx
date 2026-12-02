@@ -85,7 +85,7 @@ export default function Register() {
   return (
     <AuthLayout
       title="Réinitialiser votre mot de passe"
-      subtitle="Vous avez été invité sur Docmadi. Choisissez votre mot de passe pour activer votre compte."
+      subtitle="Vous avez été invité sur Néfralia. Choisissez votre mot de passe pour activer votre compte."
     >
       {/* DONNÉES : afficher ici le nom de l'utilisateur et le soignant / service qui l'a invité */}
       <form onSubmit={(e) => { e.preventDefault(); if (valid) setStep(2); }}>

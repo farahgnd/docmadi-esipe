@@ -20,8 +20,8 @@ export default function PatientFile() {
   }, [id]);
 
   const retour = <Link to="/soignant/patients" className="btn btn-secondary"><ArrowLeft size={18} className="icon" /> Retour</Link>;
-  if (error) return (<><PageHeader icon={FolderHeart} title="Dossier patient" action={retour} /><div className="notice" role="alert">{error}</div></>);
-  if (!d) return (<><PageHeader icon={FolderHeart} title="Dossier patient" action={retour} /><p className="muted">Chargement…</p></>);
+  if (error) return (<><PageHeader icon={FolderHeart} title="Dossier patient" showBack={false} action={retour} /><div className="notice" role="alert">{error}</div></>);
+  if (!d) return (<><PageHeader icon={FolderHeart} title="Dossier patient" showBack={false} action={retour} /><p className="muted">Chargement…</p></>);
 
   const p = d.profil;
   const c = d.derniereConsultation;
@@ -31,6 +31,7 @@ export default function PatientFile() {
         icon={FolderHeart}
         title={`${p.prenom} ${p.nom}`}
         subtitle={`${p.age} ans · ${p.statut === "greffe" ? "Greffé(e)" : "En liste d'attente"} · ${p.centre || ""}`}
+        showBack={false}
         action={retour}
       />
       {d.alertesOuvertes > 0 && (

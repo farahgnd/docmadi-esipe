@@ -22,7 +22,7 @@ export default function ForgotPassword() {
 
   if (sent) {
     return (
-      <AuthLayout title="Lien envoyé">
+      <AuthLayout title="Lien envoyé" showBack={false}>
         <div className="success-box">
           <Send size={56} className="big" />
           <p>
@@ -36,7 +36,7 @@ export default function ForgotPassword() {
   }
 
   return (
-    <AuthLayout title="Mot de passe oublié" subtitle="Recevez un lien pour en choisir un nouveau.">
+    <AuthLayout title="Mot de passe oublié" subtitle="Recevez un lien pour en choisir un nouveau." showBack={false}>
       <div className="segmented">
         <button type="button" className={channel === "email" ? "active" : ""} onClick={() => setChannel("email")}>
           <Mail size={18} className="icon" /> E-mail

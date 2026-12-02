@@ -1,9 +1,10 @@
 import { ShieldCheck, HeartPulse, BellRing } from "lucide-react";
 import { LogoSlot } from "../../components/Logo.jsx";
 import Logo from "../../components/Logo.jsx";
+import BackButton from "../../components/BackButton.jsx";
 
 /** Mise en page commune des écrans d'authentification. */
-export default function AuthLayout({ title, subtitle, children }) {
+export default function AuthLayout({ title, subtitle, children, showBack = true }) {
   return (
     <div className="auth-page">
       <aside className="auth-aside">
@@ -17,8 +18,13 @@ export default function AuthLayout({ title, subtitle, children }) {
       </aside>
       <main className="auth-main">
         <div className="auth-card">
+          {showBack && (
+            <div className="auth-back">
+              <BackButton fallback="/connexion" />
+            </div>
+          )}
           <div style={{ display: "flex", justifyContent: "center" }}>
-            {/* LOGO : emplacement du logo de l'application */}
+            {/* Logo Néfralia */}
             <LogoSlot />
           </div>
           <h1>{title}</h1>

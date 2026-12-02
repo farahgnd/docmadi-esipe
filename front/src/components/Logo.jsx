@@ -1,14 +1,10 @@
 import { useState } from "react";
 
-/**
- * LOGO de l'application Docmadi
- * Fichier image : public/logo.jpeg (dossier public/ à la racine du projet Vite)
- * Si l'image est introuvable, le cadre "LOGO" en pointillés s'affiche à la place.
- */
-const LOGO_SRC = "/logo.jpeg";
+const LOGO_SRC = "/nefralia-mark.png";
+const WORDMARK_SRC = "/nefralia-logo.jpg";
 
-/** Logo seul (grand) : utilisé sur la carte de connexion / inscription / mot de passe. */
-export function LogoSlot({ size = 72 }) {
+/** Logo complet : utilisé sur la carte de connexion / inscription / mot de passe. */
+export function LogoSlot({ size = 160 }) {
   const [missing, setMissing] = useState(false);
 
   if (missing) {
@@ -21,17 +17,17 @@ export function LogoSlot({ size = 72 }) {
 
   return (
     <img
-      src={LOGO_SRC}
-      alt="Docmadi"
+      src={WORDMARK_SRC}
+      alt="Néfralia"
       width={size}
       height={size}
       onError={() => setMissing(true)}
-      style={{ objectFit: "contain", display: "block", margin: "0 auto 20px", borderRadius: 12 }}
+      style={{ objectFit: "contain", display: "block", margin: "0 auto 20px" }}
     />
   );
 }
 
-/** Logo + nom "Docmadi" : utilisé dans le menu latéral, la barre mobile et le panneau bleu. */
+/** Emblème + nom Néfralia : utilisé dans les menus et les panneaux de marque. */
 export default function Logo({ withName = true, size = 40 }) {
   const [missing, setMissing] = useState(false);
 
@@ -44,14 +40,14 @@ export default function Logo({ withName = true, size = 40 }) {
       ) : (
         <img
           src={LOGO_SRC}
-          alt="Docmadi"
+          alt="Néfralia"
           width={size}
           height={size}
           onError={() => setMissing(true)}
-          style={{ objectFit: "contain", borderRadius: 10 }}
+          style={{ objectFit: "contain" }}
         />
       )}
-      {withName && <span className="name">Docmadi</span>}
+      {withName && <span className="name">Néfralia</span>}
     </div>
   );
 }

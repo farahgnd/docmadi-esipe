@@ -40,7 +40,7 @@ export default function Login() {
   };
 
   return (
-    <AuthLayout title="Connexion" subtitle="Accédez à votre espace sécurisé.">
+    <AuthLayout title="Connexion" subtitle="Accédez à votre espace sécurisé." showBack={false}>
       {params.get("expire") && !error && (
         <div className="notice"><Clock size={18} className="icon" /> Session expirée après inactivité. Reconnectez-vous.</div>
       )}
