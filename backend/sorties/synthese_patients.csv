@@ -1,0 +1,101 @@
+id_patient,statut_parcours,centre_hospitalier,derniere_visite,score_actuel,niveau_actuel,score_max_90j,nb_alertes_90j,tendance,motifs_actuels
+1094,greffe,CHU Montclair,2026-10-31,12.6,eleve,12.6,1,hausse,"['glycemie inhabituel pour ce patient (z = -8.8, médiane habituelle 5.5)', 'temperature inhabituel pour ce patient (z = +8.8, médiane habituelle 36.8)', 'poids inhabituel pour ce patient (z = +4.7, médiane habituelle 83.8)']"
+1017,greffe,CHU Saint-Aurelien,2026-11-03,11.96,eleve,13.05,4,stable,['albuminurie_creatininurie élevé : 329 (> 300) (déjà présent à la visite précédente)']
+1012,greffe,Hopital Universitaire Les Cedres,2026-10-31,10.4,eleve,30.55,3,stable,['tacrolemie bas : 3.2 (< 5)']
+1034,liste_attente,CHU Montclair,2026-08-18,9.5,eleve,9.5,1,stable,"['pression_systolique élevé : 168 (> 160)', 'DFG -29% vs référence du patient (7 → 5)', 'creatinine inhabituel pour ce patient (z = +4.0, médiane habituelle 822)', 'potassium élevé : 5.7 (> 5.5)', 'albuminurie_creatininurie élevé : 357 (> 300) (déjà présent à la visite précédente)']"
+1099,greffe,CHU Belmont,2026-10-01,8.75,eleve,8.75,1,hausse,"['sodium bas : 133 (< 135)', 'leucocytes élevé : 14.9 (> 11)', 'profil de valeurs atypique (Isolation Forest)']"
+1020,greffe,CHR Vallee-Claire,2026-10-28,8.7,eleve,8.7,3,hausse,"['hemoglobine bas : 9.6 (< 10)', 'leucocytes élevé : 11.3 (> 11)', 'fièvre + leucocytes anormaux']"
+1063,greffe,CHU Montclair,2026-10-27,8.0,eleve,17.82,10,stable,[]
+1098,liste_attente,CHR Vallee-Claire,2026-10-10,8.0,eleve,8.0,1,hausse,"['albuminurie_creatininurie élevé : 510 (> 300)', 'creatinine inhabituel pour ce patient (z = +10.5, médiane habituelle 926)', 'leucocytes inhabituel pour ce patient (z = -3.7, médiane habituelle 7.5)', 'glycemie inhabituel pour ce patient (z = +4.7, médiane habituelle 4.8)']"
+1067,liste_attente,CHU Saint-Aurelien,2026-09-24,7.5,modere,7.5,3,stable,"['hemoglobine bas : 7.4 (< 10)', 'potassium élevé : 5.8 (> 5.5) (déjà présent à la visite précédente)']"
+1065,liste_attente,CHU Montclair,2026-11-01,6.5,modere,6.5,1,stable,"['potassium élevé : 5.8 (> 5.5)', 'glycemie élevé : 12.1 (> 11)', 'sodium bas : 134 (< 135)', 'profil de valeurs atypique (Isolation Forest)']"
+1024,liste_attente,CHU Belmont,2026-10-24,6.0,modere,6.0,1,hausse,"['albuminurie_creatininurie élevé : 761 (> 300)', 'temperature inhabituel pour ce patient (z = +4.7, médiane habituelle 36.8)', 'pression_systolique inhabituel pour ce patient (z = -3.8, médiane habituelle 168)']"
+1014,greffe,CHU Port-Meridien,2026-11-01,5.85,modere,13.0,5,baisse,"['hemoglobine inhabituel pour ce patient (z = +3.7, médiane habituelle 11.3)', 'tacrolemie inhabituel pour ce patient (z = +13.2, médiane habituelle 3)']"
+1097,liste_attente,CHU Port-Meridien,2026-10-30,5.5,modere,5.5,1,stable,"['albuminurie_creatininurie élevé : 778 (> 300)', 'hemoglobine bas : 9.5 (< 10)', 'profil de valeurs atypique (Isolation Forest)']"
+1010,liste_attente,CHR Vallee-Claire,2026-10-09,5.0,modere,5.0,1,hausse,"['potassium élevé : 5.8 (> 5.5)', 'albuminurie_creatininurie élevé : 509 (> 300)', 'hemoglobine bas : 9.3 (< 10)']"
+1054,liste_attente,CHU Montclair,2026-10-17,5.0,modere,8.0,4,stable,"['hemoglobine bas : 8.7 (< 10)', 'albuminurie_creatininurie élevé : 782 (> 300)', 'potassium élevé : 5.8 (> 5.5) (déjà présent à la visite précédente)']"
+1089,liste_attente,CHU Montclair,2026-09-05,5.0,modere,7.0,2,baisse,"['albuminurie_creatininurie élevé : 947 (> 300)', 'leucocytes bas : 3.8 (< 4)', 'pression_systolique élevé : 163 (> 160)', 'pression_diastolique élevé : 103 (> 100)']"
+1084,greffe,CHR Vallee-Claire,2026-10-19,4.9,modere,4.9,1,stable,"['poids inhabituel pour ce patient (z = +3.8, médiane habituelle 95.55)', 'profil de valeurs atypique (Isolation Forest)']"
+1029,greffe,Hopital Universitaire Les Cedres,2026-10-29,4.6,modere,34.07,8,baisse,"['créatinine +30% vs référence du patient (92 → 120 µmol/L)', 'DFG -27% vs référence du patient (62 → 45)']"
+1008,greffe,CHU Saint-Aurelien,2026-08-23,4.5,modere,4.5,1,hausse,"['créatinine +29% vs référence du patient (214 → 275 µmol/L)', 'DFG -28% vs référence du patient (32 → 23)']"
+1027,greffe,CHU Port-Meridien,2026-10-05,4.02,modere,4.02,1,hausse,"['temperature inhabituel pour ce patient (z = -4.0, médiane habituelle 36.9)', 'sodium bas : 134 (< 135)']"
+1030,liste_attente,CHU Port-Meridien,2026-10-28,4.0,modere,4.0,1,hausse,"['albuminurie_creatininurie élevé : 943 (> 300)', 'temperature inhabituel pour ce patient (z = +4.0, médiane habituelle 36.9)']"
+1055,greffe,Hopital Universitaire Les Cedres,2026-08-25,3.75,faible,3.75,0,stable,"['uree inhabituel pour ce patient (z = +4.0, médiane habituelle 8.5)', 'glycemie bas : 3.4 (< 3.9)']"
+1058,greffe,CHR Vallee-Claire,2026-10-28,3.62,faible,9.42,1,stable,['hemoglobine bas : 8.6 (< 10)']
+1002,liste_attente,CHR Vallee-Claire,2026-09-13,3.5,faible,3.5,0,hausse,"['albuminurie_creatininurie élevé : 1687 (> 300)', 'hemoglobine bas : 9.5 (< 10)']"
+1015,greffe,CHU Belmont,2026-10-13,3.45,faible,4.02,1,stable,"['potassium inhabituel pour ce patient (z = -6.1, médiane habituelle 4.35)', 'tacrolemie bas : 4.8 (< 5)']"
+1070,greffe,Hopital Universitaire Les Cedres,2026-10-04,3.45,faible,10.35,2,baisse,['tacrolemie bas : 4.9 (< 5)']
+1044,greffe,CHR Vallee-Claire,2026-10-02,3.3,faible,3.3,0,hausse,['pression_systolique élevé : 174 (> 160)']
+1064,liste_attente,CHU Saint-Aurelien,2026-09-11,3.0,faible,7.5,2,stable,"['prise de poids de 2.4 kg en ≤ 14 jours', 'albuminurie_creatininurie élevé : 711 (> 300) (déjà présent à la visite précédente)']"
+1083,greffe,CHU Port-Meridien,2026-11-01,3.0,faible,5.0,1,baisse,[]
+1088,greffe,CHU Port-Meridien,2026-10-09,3.0,faible,10.4,2,stable,"['hemoglobine inhabituel pour ce patient (z = +4.5, médiane habituelle 10.7)']"
+1066,greffe,Hopital Universitaire Les Cedres,2026-10-30,2.88,faible,2.88,0,hausse,['sodium bas : 134 (< 135)']
+1047,greffe,Hopital Universitaire Les Cedres,2026-10-27,2.8,faible,2.8,0,hausse,"['sodium inhabituel pour ce patient (z = +4.0, médiane habituelle 139)']"
+1004,liste_attente,CHR Vallee-Claire,2026-10-26,2.5,faible,14.5,2,baisse,"['albuminurie_creatininurie élevé : 671 (> 300)', 'hemoglobine bas : 8.1 (< 10) (déjà présent à la visite précédente)']"
+1033,liste_attente,CHR Vallee-Claire,2026-10-23,2.5,faible,2.5,0,hausse,['albuminurie_creatininurie élevé : 450 (> 300)']
+1090,greffe,CHU Montclair,2026-10-13,2.5,faible,2.5,0,hausse,"['temperature inhabituel pour ce patient (z = +4.0, médiane habituelle 36.7)']"
+1035,greffe,CHU Montclair,2026-10-22,2.3,faible,5.8,1,stable,"['glycemie inhabituel pour ce patient (z = -4.2, médiane habituelle 5.65)']"
+1049,greffe,CHR Vallee-Claire,2026-10-09,2.3,faible,2.3,0,stable,"['glycemie inhabituel pour ce patient (z = -3.7, médiane habituelle 5.2)']"
+1062,greffe,CHU Montclair,2026-11-03,2.3,faible,5.0,2,stable,"['potassium inhabituel pour ce patient (z = -4.0, médiane habituelle 4.3)']"
+1005,liste_attente,Hopital Universitaire Les Cedres,2026-09-06,2.0,faible,2.0,0,stable,['albuminurie_creatininurie élevé : 336 (> 300)']
+1016,liste_attente,CHU Belmont,2026-09-25,2.0,faible,2.0,0,stable,"['hemoglobine inhabituel pour ce patient (z = +3.8, médiane habituelle 10.5)']"
+1023,liste_attente,CHR Vallee-Claire,2026-10-27,2.0,faible,2.0,0,stable,['potassium élevé : 5.9 (> 5.5)']
+1028,greffe,CHU Belmont,2026-10-20,2.0,faible,6.0,1,stable,[]
+1036,greffe,CHU Montclair,2026-10-30,2.0,faible,2.17,0,stable,[]
+1037,liste_attente,Hopital Universitaire Les Cedres,2026-10-27,2.0,faible,2.5,0,stable,['albuminurie_creatininurie élevé : 350 (> 300)']
+1042,liste_attente,CHU Belmont,2026-10-25,2.0,faible,2.0,0,hausse,['albuminurie_creatininurie élevé : 1021 (> 300)']
+1043,liste_attente,CHU Montclair,2026-10-06,2.0,faible,2.0,0,hausse,['albuminurie_creatininurie élevé : 646 (> 300)']
+1053,liste_attente,CHU Montclair,2026-10-16,2.0,faible,2.0,0,stable,['sodium bas : 133 (< 135)']
+1071,liste_attente,CHU Port-Meridien,2026-10-27,2.0,faible,2.0,0,stable,['albuminurie_creatininurie élevé : 530 (> 300)']
+1076,liste_attente,CHU Belmont,2026-10-26,2.0,faible,2.0,0,stable,"['hemoglobine bas : 9.9 (< 10)', 'albuminurie_creatininurie élevé : 322 (> 300)']"
+1086,greffe,CHR Vallee-Claire,2026-08-22,2.0,faible,2.0,0,stable,[]
+1006,greffe,CHU Saint-Aurelien,2026-10-30,1.5,faible,4.55,1,stable,[]
+1057,liste_attente,Hopital Universitaire Les Cedres,2026-09-19,1.5,faible,1.5,0,stable,"['sodium bas : 134 (< 135)', 'albuminurie_creatininurie élevé : 437 (> 300) (déjà présent à la visite précédente)']"
+1081,liste_attente,CHU Saint-Aurelien,2026-10-12,1.5,faible,2.0,0,stable,['pression_systolique élevé : 166 (> 160)']
+1078,greffe,Hopital Universitaire Les Cedres,2026-07-02,1.15,faible,1.15,0,stable,['tacrolemie bas : 4.7 (< 5)']
+1003,greffe,CHU Belmont,2026-10-12,1.0,faible,2.0,0,stable,['leucocytes élevé : 11.3 (> 11)']
+1026,greffe,CHU Belmont,2026-07-23,1.0,faible,1.0,0,stable,[]
+1041,greffe,Hopital Universitaire Les Cedres,2026-07-13,1.0,faible,1.0,0,stable,[]
+1018,greffe,CHU Belmont,2026-11-04,0.5,faible,5.0,2,baisse,[]
+1025,greffe,CHU Belmont,2026-09-11,0.5,faible,0.5,0,stable,[]
+1038,greffe,CHU Port-Meridien,2026-10-15,0.5,faible,0.5,0,stable,[]
+1046,liste_attente,Hopital Universitaire Les Cedres,2026-10-20,0.5,faible,2.5,0,stable,[]
+1056,greffe,CHU Montclair,2026-10-17,0.5,faible,0.5,0,stable,[]
+1061,greffe,CHU Montclair,2026-07-23,0.5,faible,2.5,0,baisse,[]
+1073,liste_attente,CHR Vallee-Claire,2026-10-03,0.5,faible,4.5,1,baisse,['hemoglobine bas : 8.7 (< 10) (déjà présent à la visite précédente)']
+1077,greffe,CHR Vallee-Claire,2026-06-23,0.5,faible,0.5,0,stable,[]
+1082,greffe,Hopital Universitaire Les Cedres,2026-10-13,0.5,faible,0.5,0,stable,[]
+1093,greffe,CHR Vallee-Claire,2026-10-17,0.5,faible,2.5,0,stable,[]
+1096,greffe,CHU Saint-Aurelien,2026-10-16,0.5,faible,15.95,7,baisse,[]
+1100,greffe,CHU Port-Meridien,2026-10-25,0.5,faible,0.5,0,stable,[]
+1080,greffe,Hopital Universitaire Les Cedres,2026-10-11,0.29,faible,0.29,0,stable,['albuminurie_creatininurie élevé : 312 (> 300) (déjà présent à la visite précédente)']
+1060,greffe,Hopital Universitaire Les Cedres,2026-08-16,0.25,faible,0.25,0,stable,['tacrolemie bas : 4.7 (< 5) (déjà présent à la visite précédente)']
+1001,greffe,CHU Saint-Aurelien,2026-08-16,0.0,faible,0.5,0,stable,[]
+1007,greffe,CHU Montclair,2026-09-24,0.0,faible,0.0,0,stable,[]
+1009,greffe,CHU Saint-Aurelien,2026-09-18,0.0,faible,5.5,1,baisse,[]
+1011,greffe,CHU Belmont,2026-10-09,0.0,faible,10.88,2,baisse,[]
+1013,greffe,CHU Montclair,2026-11-01,0.0,faible,8.7,4,baisse,[]
+1019,greffe,CHU Belmont,2026-10-10,0.0,faible,0.0,0,stable,[]
+1021,greffe,CHU Belmont,2026-10-21,0.0,faible,0.0,0,stable,[]
+1022,greffe,Hopital Universitaire Les Cedres,2026-10-24,0.0,faible,6.5,3,baisse,[]
+1031,greffe,CHU Montclair,2026-10-26,0.0,faible,0.0,0,stable,[]
+1032,liste_attente,CHU Port-Meridien,2026-09-26,0.0,faible,0.0,0,stable,[]
+1039,greffe,CHU Saint-Aurelien,2026-09-08,0.0,faible,0.0,0,stable,[]
+1040,liste_attente,CHU Port-Meridien,2026-10-14,0.0,faible,0.0,0,stable,[]
+1045,greffe,CHU Montclair,2026-10-19,0.0,faible,16.68,1,baisse,[]
+1048,greffe,CHU Belmont,2026-09-20,0.0,faible,0.5,0,stable,[]
+1050,greffe,CHU Saint-Aurelien,2026-08-16,0.0,faible,2.3,0,baisse,[]
+1051,greffe,CHU Montclair,2026-08-03,0.0,faible,0.0,0,stable,[]
+1052,greffe,CHR Vallee-Claire,2026-10-18,0.0,faible,4.5,1,baisse,[]
+1059,greffe,Hopital Universitaire Les Cedres,2026-10-08,0.0,faible,0.0,0,stable,[]
+1068,greffe,CHR Vallee-Claire,2026-10-16,0.0,faible,0.0,0,stable,[]
+1069,liste_attente,CHU Port-Meridien,2026-07-26,0.0,faible,0.0,0,stable,[]
+1072,greffe,CHU Saint-Aurelien,2026-09-11,0.0,faible,2.0,0,stable,[]
+1074,greffe,CHU Montclair,2026-11-04,0.0,faible,9.1,3,baisse,[]
+1075,greffe,CHU Port-Meridien,2026-09-28,0.0,faible,1.0,0,stable,[]
+1079,greffe,CHR Vallee-Claire,2026-10-16,0.0,faible,2.3,0,baisse,[]
+1085,greffe,CHU Belmont,2026-11-02,0.0,faible,0.0,0,stable,[]
+1087,greffe,CHR Vallee-Claire,2026-10-05,0.0,faible,0.5,0,stable,[]
+1091,greffe,CHU Belmont,2026-04-28,0.0,faible,0.0,0,stable,[]
+1092,greffe,Hopital Universitaire Les Cedres,2026-10-06,0.0,faible,13.05,2,baisse,[]
+1095,greffe,CHU Belmont,2026-07-26,0.0,faible,0.0,0,stable,[]
