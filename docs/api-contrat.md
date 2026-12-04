@@ -88,9 +88,9 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | P9 | GET | `/api/patient/rendez-vous` | patient | B | PR #10 |
 | P10 | POST | `/api/patient/rendez-vous` | patient | B | PR #10 |
 | P11 | POST | `/api/patient/rendez-vous/:id/annuler` | patient | B | PR #10 |
-| P12 | GET | `/api/patient/notifications` | patient | B | à faire |
-| P13 | POST | `/api/patient/notifications/:id/lue` | patient | B | à faire |
-| P14 | POST | `/api/patient/notifications/tout-lire` | patient | B | à faire |
+| P12 | GET | `/api/patient/notifications` | patient | B | fait |
+| P13 | POST | `/api/patient/notifications/:id/lue` | patient | B | fait |
+| P14 | POST | `/api/patient/notifications/tout-lire` | patient | B | fait |
 | P15 | GET | `/api/patient/messages` | patient | B | fait |
 | P16 | GET | `/api/patient/messages/:soignantId` | patient | B | fait |
 | P17 | POST | `/api/patient/messages` | patient | B | fait |
@@ -641,7 +641,7 @@ Pas de corps. Annule une demande ou un rendez-vous prévu **à venir**. Le crén
 
 Journal : `annulation_rdv`.
 
-### P12 — `GET /api/patient/notifications` · B · à faire
+### P12 — `GET /api/patient/notifications` · B · fait (B6)
 
 Rappels (UC15 : prises, rendez-vous, prises de sang) et alertes (UC16 : valeur anormale). Table `notification` (§ 10).
 
@@ -658,11 +658,13 @@ Paramètres : `nonLues=true` (facultatif).
 ```
 `type` : `rappel` | `alerte`. `lien` : chemin du front, facultatif.
 
-### P13 — `POST /api/patient/notifications/:id/lue` · B · à faire
+En attendant le calcul de nuit (C4), les rappels sont créés à l'ouverture de l'accueil ou des notifications, une seule fois chacun (colonne `cle` unique) : alertes ouvertes des 7 derniers jours, rendez-vous confirmé dans les 36 h, prise non confirmée 1 h après l'heure prévue, saisie du jour manquante après 18 h. `POST /api/patient/urgence` (204) journalise l'appui sur « Appeler le 15 » (`appel_urgence`).
+
+### P13 — `POST /api/patient/notifications/:id/lue` · B · fait (B6)
 
 Pas de corps. 200 : `{ "id": 77, "lu": true }`. 404 `"Notification introuvable."`.
 
-### P14 — `POST /api/patient/notifications/tout-lire` · B · à faire
+### P14 — `POST /api/patient/notifications/tout-lire` · B · fait (B6)
 
 Pas de corps. 200 : `{ "marquees": 3 }`.
 
@@ -916,7 +918,7 @@ Pas de corps. Seulement sur une demande (`statut = demande`) adressée à ce soi
 | --- | --- |
 | 404 | `"Demande introuvable ou déjà traitée."` ; `"Rendez-vous introuvable."` (id ou décision invalide) |
 
-Journal : `acceptation_rdv` / `refus_rdv`. **À faire (B)** : créer une notification patient (P12) à chaque décision.
+Journal : `acceptation_rdv` / `refus_rdv`. Une notification patient (P12) est créée à chaque décision (fait, B6).
 
 ### S13 — `GET /api/soignant/messages` · B · fait (B5)
 
@@ -947,7 +949,7 @@ Même forme que P16 (`"patient": { "id": 1094, "nom": "Léa Martin" }` à la pla
 | `contenu` | string | 1 à 2000 caractères |
 
 201 : même forme que P17. Erreurs : 400 (vide, trop long), 404 (patient non suivi), 429 (`limiteEnvoi`).
-**Effet de bord** : crée une notification `rappel` « Nouveau message de Dr … » pour le patient (**à brancher avec B6**, la table `notification` n'existe pas encore).
+**Effet de bord** : crée une notification `rappel` « Nouveau message de Dr … » pour le patient (fait, B6 : une seule notification non lue par médecin).
 
 ---
 

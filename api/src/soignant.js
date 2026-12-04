@@ -4,6 +4,7 @@ const express = require('express');
 const db = require('./db');
 const { exigerConnexion, exigerRole, journaliser } = require('./auth');
 const { lireNouveauCompte, creerCompteInvite } = require('./invitations');
+const { notifier } = require('./notifications');
 
 const router = express.Router();
 router.use(exigerConnexion, exigerRole('soignant'));
@@ -279,13 +280,19 @@ router.post('/rendez-vous/:id/:decision', async (req, res, next) => {
     const id = idValide(req.params.id);
     if (!decision || !id) return res.status(404).json({ error: 'Rendez-vous introuvable.' });
     const { rows } = await db.query(
-      `UPDATE rendez_vous SET statut = $3
-       WHERE id_rdv = $1 AND id_medecin = $2 AND statut = 'demande'
-       RETURNING id_rdv`,
+      `UPDATE rendez_vous r SET statut = $3
+       FROM patient p
+       WHERE r.id_rdv = $1 AND r.id_medecin = $2 AND r.statut = 'demande' AND p.id_patient = r.id_patient
+       RETURNING r.id_rdv, p.id_user, to_char(r.date_heure AT TIME ZONE 'Europe/Paris', 'DD/MM à HH24:MI') AS quand`,
       [id, req.idMedecin, decision.statut]
     );
     if (!rows[0]) return res.status(404).json({ error: 'Demande introuvable ou déjà traitée.' });
     await journaliser(req, Number(req.utilisateur.sub), decision.action, 'succes');
+    await notifier(rows[0].id_user, {
+      titre: decision.statut === 'prevu' ? `Rendez-vous confirmé le ${rows[0].quand}` : `Demande de rendez-vous du ${rows[0].quand} refusée`,
+      texte: decision.statut === 'prevu' ? null : 'Vous pouvez choisir un autre créneau.',
+      lien: '/patient/rendez-vous', cle: `rdv-${id}-${decision.statut}`,
+    });
     res.json({ id, statut: decision.statut });
   } catch (err) {
     next(err);

@@ -40,7 +40,7 @@ for (const v of ['PGHOST', 'PGUSER', 'PGPASSWORD']) {
 // Tables jamais lisibles par l'équipe Data (data_lecture) : identité, comptes, secrets, messages, journaux.
 const TABLES_SENSIBLES = [
   'utilisateur', 'patient', 'medecin', 'administrateur', 'message', 'invitation', 'journal_acces',
-  'code_connexion', 'jeton_usage_unique', 'schema_migrations',
+  'code_connexion', 'jeton_usage_unique', 'schema_migrations', 'notification',
 ];
 
 const lireSql = (fichier) => fs.readFileSync(path.join(__dirname, 'sql', fichier), 'utf8');

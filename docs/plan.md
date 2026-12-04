@@ -45,7 +45,7 @@ Tests : 48 tests API (`cd api; npm test`), build du front OK.
 
 | # | Tâche | Qui | Détail |
 |---|---|---|---|
-| U1 | Pousser `sprint1` (A5, A6, B5, B7 commités en local) | Raiyan | Puis appliquer les migrations 11 et 21 sur `docmadi_test`. |
+| U1 | Pousser `sprint1` (A5, A6, B5, B7 commités en local) | Raiyan | Puis appliquer les migrations 11, 21 et 22 sur `docmadi_test`. |
 | U2 | Faire relire et fusionner `sprint1` dans `main` | Les deux | Relecture de la PR par le collaborateur. |
 | U3 | Accord de Farah pour la mise en ligne | Raiyan | Expliquer : schéma à appliquer sur la prod, nouvelle API et nouveau front. |
 | U4 | Mettre à jour la base de prod | Raiyan | `node infra/appliquer-schema.js docmadi --confirmer-prod` avec `farah_admin`, **avant** de déployer l'API (sinon plus personne ne peut se connecter, la table du code de connexion manquant). |
@@ -66,7 +66,7 @@ Tests : 48 tests API (`cd api; npm test`), build du front OK.
 |---|---|---|---|
 | ~~B5~~ fait | **Messagerie** patient ↔ soignant (UC18, UC37) | 11/12 | Nouveau `api/src/messages.js`, monté sur `/api/patient/messages` et `/api/soignant/messages`, sur la table `message` existante. Un patient n'écrit qu'à ses médecins (table `suivre`). Marquer comme lu (`date_lecture`), compteur de non-lus, rafraîchissement toutes les 20 s. Journaliser `envoi_message`. Écrans : `patient/Messages.jsx`, `caregiver/Messagerie.jsx`. Routes : contrat P15 à P17 et S13 à S15, limite de 30 messages par 15 min. |
 | ~~B4b~~ fait | Observance dans le dossier soignant | 11/12 | Taux de prises confirmées sur 14 jours, calculé à partir de `prise_medicament`. L'ajouter à `GET /api/soignant/patients/:id`. |
-| B6 | **Notifications** et rappels (UC15-16) | fin déc | Migration `22_notification.sql` (`id_user`, type `rappel`/`alerte`/`rdv`, titre, contenu, `cree_le`, `lu_le`). `GET /api/patient/notifications`, `POST /:id/lu`. Bouton urgence : numéro affiché et action journalisée. |
+| ~~B6~~ fait | **Notifications** et rappels (UC15-16) | fin déc | Migration `22_notification.sql` (`id_user`, type `rappel`/`alerte`/`rdv`, titre, contenu, `cree_le`, `lu_le`). `GET /api/patient/notifications`, `POST /:id/lu`. Bouton urgence : numéro affiché et action journalisée. |
 | ~~B7~~ fait | Profil du patient (UC04) | fin déc | `GET/PUT /api/patient/profil` (téléphone, contact d'urgence, préférences). Le bouton « Enregistrer » de `Profile.jsx` ne fait rien aujourd'hui. |
 | B8 | Dossier soignant en 8 onglets | 11/01 | Découper `PatientFile.jsx` : profil, greffe, biologie, mesures, symptômes, traitement, rendez-vous, alertes. Mêmes données qu'aujourd'hui. |
 

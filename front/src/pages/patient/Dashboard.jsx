@@ -39,7 +39,8 @@ export default function Dashboard() {
       {/* UC29 : numéros d'urgence et conduite à tenir (contenu à fournir par l'équipe médicale) */}
       <Card icon={Siren} title="Urgence" className="card-urgent">
         <p>En cas de symptôme grave, appelez immédiatement le 15 (SAMU).</p>
-        <a href="tel:15" className="btn btn-dark"><Phone size={18} /> Appeler le 15</a>
+        <a href="tel:15" className="btn btn-dark"
+          onClick={() => apiFetch("/api/patient/urgence", { method: "POST" }).catch(() => {})}><Phone size={18} /> Appeler le 15</a>
       </Card>
 
       {data && !data.saisieDuJour && (
@@ -97,6 +98,9 @@ export default function Dashboard() {
           </Link>
           <Link to="/patient/messagerie" className="btn btn-secondary">
             <MessageCircle size={18} className="icon" /> Poser une question{data?.messagesNonLus ? ` (${data.messagesNonLus})` : ""}
+          </Link>
+          <Link to="/patient/notifications" className="btn btn-secondary">
+            <BellRing size={18} className="icon" /> Notifications{data?.notificationsNonLues ? ` (${data.notificationsNonLues} non lues)` : ""}
           </Link>
         </div>
       </Card>

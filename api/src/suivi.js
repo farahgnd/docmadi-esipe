@@ -9,12 +9,8 @@ const { resumePrisesDuJour } = require('./traitements');
 
 const router = express.Router();
 
-// Les messages d'alerte sont écrits pour les soignants : le patient voit une phrase simple.
-const MESSAGE_ALERTE = {
-  critique: 'Une valeur importante a été signalée à votre équipe soignante. Elle va vous contacter.',
-  attention: 'Une valeur à surveiller a été signalée à votre équipe soignante.',
-  info: 'Votre équipe soignante a reçu une information sur votre suivi.',
-};
+// Phrases simples pour le patient (les messages d'alerte sont écrits pour les soignants).
+const { MESSAGE_ALERTE, genererRappels } = require('./notifications');
 const ETAT = {
   alerte: 'Certaines valeurs sont inhabituelles. Votre équipe soignante a été prévenue.',
   a_surveiller: 'Certaines valeurs sont à surveiller. Votre équipe a été prévenue.',
@@ -26,7 +22,8 @@ const ETAT = {
 router.get('/tableau-de-bord', async (req, res, next) => {
   const jour = aujourdhui();
   try {
-    const [p, saisie, rdv, alertes, messages, prises] = await Promise.all([
+    await genererRappels(req.idPatient, Number(req.utilisateur.sub)); // crée aussi les prises du jour
+    const [p, saisie, rdv, alertes, messages, prises, notifs] = await Promise.all([
       db.query('SELECT prenom FROM patient WHERE id_patient = $1', [req.idPatient]),
       db.query(
         `SELECT (EXISTS (SELECT 1 FROM symptome WHERE id_patient = $1 AND date_apparition = $2)
@@ -47,6 +44,7 @@ router.get('/tableau-de-bord', async (req, res, next) => {
         [req.idPatient, jour]),
       db.query('SELECT count(*)::int AS n FROM message WHERE id_destinataire = $1 AND date_lecture IS NULL', [Number(req.utilisateur.sub)]),
       resumePrisesDuJour(req.idPatient),
+      db.query('SELECT count(*)::int AS n FROM notification WHERE id_user = $1 AND date_lecture IS NULL', [Number(req.utilisateur.sub)]),
     ]);
 
     // Tant que le moteur (C3) n'analyse pas chaque saisie, l'état du jour vient des alertes ouvertes du jour.
@@ -65,6 +63,7 @@ router.get('/tableau-de-bord', async (req, res, next) => {
       alertes: alertes.rows.map((a) => ({ id: a.id, date: a.date_creation, niveau: a.niveau, message: MESSAGE_ALERTE[a.niveau] })),
       prisesDuJour: prises,
       messagesNonLus: messages.rows[0].n,
+      notificationsNonLues: notifs.rows[0].n,
     });
   } catch (err) {
     return next(err);

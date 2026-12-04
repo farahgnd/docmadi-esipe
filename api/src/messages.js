@@ -6,6 +6,7 @@ const express = require('express');
 const rateLimit = require('express-rate-limit');
 const db = require('./db');
 const { journaliser } = require('./auth');
+const { notifier } = require('./notifications');
 
 const MAX_CONTENU = 2000;
 const PAR_PAGE = 50;
@@ -161,7 +162,16 @@ function creerRouteur(nomCote) {
          RETURNING id_message, id_expediteur, contenu, date_envoi, date_lecture`,
         [monId, a.id_user, contenu]);
       await journaliser(req, monId, 'envoi_message', 'succes');
-      // À faire avec B6 (table notification) : notification « Nouveau message de Dr … » pour le patient.
+      // Le patient est prévenu d'un message de son médecin (une notification non lue par médecin à la fois).
+      if (nomCote === 'soignant') {
+        const { rows: [m] } = await db.query('SELECT prenom, nom FROM medecin WHERE id_medecin = $1', [req.idMedecin]);
+        await db.query(
+          `DELETE FROM notification WHERE cle = $1 AND date_lecture IS NOT NULL`, [`message-${a.id_user}-${req.idMedecin}`]);
+        await notifier(a.id_user, {
+          titre: `Nouveau message de Dr ${m.prenom} ${m.nom}`.trim(), texte: extrait(contenu),
+          lien: '/patient/messagerie', cle: `message-${a.id_user}-${req.idMedecin}`,
+        });
+      }
       return res.status(201).json(versMessage(rows[0], monId));
     } catch (err) {
       return next(err);

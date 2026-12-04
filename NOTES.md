@@ -18,6 +18,7 @@
 - 2026-12-04 — Messagerie (B5) : `api/src/messages.js` (un routeur par côté, monté dans `patient.js` et `soignant.js`), composant commun `front/src/components/Messagerie.jsx`, rafraîchi toutes les 20 s. Cloisonnement par `suivre` (404 sinon). Ouvrir un fil marque les messages reçus comme lus.
 - 2026-12-04 — Observance côté soignant : `observanceApp` dans `GET /api/soignant/patients/:id` (`observance()` dans `api/src/traitements.js`), calculée depuis le premier jour où le patient ouvre sa page Traitement (14 jours au plus), pour ne pas compter les jours d'avant l'application.
 - 2026-12-04 — Profil patient (B7) : `api/src/profil.js`, migration `21_contact_confiance.sql`. Le patient ne modifie que téléphone et personne de confiance.
+- 2026-12-04 — Notifications (B6) : `api/src/notifications.js`, migration `22_notification.sql` (table ajoutée à `TABLES_SENSIBLES`). Rappels créés à la demande (clé unique, jamais de doublon) tant que le job de nuit C4 n'existe pas. Notifications aussi créées par la messagerie et par la décision du médecin sur un rendez-vous.
 
 ## Bugs résolus
 - 2026-12-04 — Sur Azure, `infra/setup-environnements.js:85` donne par défaut la lecture de toute nouvelle table à `data_lecture` : `jeton_usage_unique` était lisible par l'équipe Data sur `docmadi_test`. `infra/appliquer-schema.js` retire maintenant ce droit à chaque exécution (liste `TABLES_SENSIBLES`, à compléter pour toute nouvelle table sensible).
@@ -33,5 +34,4 @@
 - Mise en ligne de la MFA : créer la table `code_connexion` en prod AVANT de déployer l'API, sinon plus personne ne peut se connecter.
 - Azure : appliquer la migration 20 (`node infra/appliquer-schema.js docmadi_test`, compte `farah_admin`) AVANT toute réimportation des CSV (nouvelle colonne `horaires`) et avant de déployer l'API.
 - Observance : remonter le taux de prises confirmées dans le dossier soignant (B4, côté soignant).
-- Messagerie : créer la notification « Nouveau message » quand B6 (table `notification`) sera fait (`api/src/messages.js`, POST).
-- Azure : migrations 11 et 21 à appliquer sur `docmadi_test` (et prod au déploiement), même procédure que la 20.
+- Azure : migrations 11, 21 et 22 à appliquer sur `docmadi_test` (et prod au déploiement), même procédure que la 20.

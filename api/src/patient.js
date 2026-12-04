@@ -30,6 +30,8 @@ router.use(require('./traitements').router);
 router.use('/messages', require('./messages').patient);
 // Profil : coordonnées et personne de confiance (B7).
 router.use(require('./profil'));
+// Notifications, rappels et bouton urgence (B6).
+router.use(require('./notifications').router);
 
 const idValide = (v) => (/^\d{1,9}$/.test(String(v)) ? Number(v) : null);
 const nomMedecin = (r) => `Dr ${r.medecin_prenom} ${r.medecin_nom}`.trim();
