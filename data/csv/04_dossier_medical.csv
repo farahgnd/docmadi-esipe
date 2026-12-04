@@ -1,101 +1,101 @@
 id_dossier,id_patient,sexe,taille_cm,statut_parcours,centre_hospitalier,cause_insuffisance_renale,antecedents,allergies,date_inscription_liste
-1001,1001,F,162,greffe,CHU Saint-Aurelien,nephropathie_interstitielle_chronique,pre_eclampsie|cholecystectomie,aucune,2024-02-26
-1002,1002,F,162,liste_attente,CHR Vallee-Claire,nephropathie_hereditaire_Alport,aucun,aucune,2024-12-28
-1003,1003,M,176,greffe,CHU Belmont,nephroangiosclerose_hypertensive,cancer_cutane_traite|cholecystectomie,aucune,2022-12-12
-1004,1004,F,161,liste_attente,CHR Vallee-Claire,nephropathie_diabetique,hernie_operee,arachide,2024-07-28
-1005,1005,F,169,liste_attente,Hopital Universitaire Les Cedres,nephroangiosclerose_hypertensive,cancer_cutane_traite|hernie_operee|cholecystectomie,aucune,2026-03-27
-1006,1006,F,154,greffe,CHU Saint-Aurelien,cause_indeterminee,pre_eclampsie,aucune,2025-10-14
+1001,1001,F,162,greffe,CHU Saint-Aurélien,néphropathie_interstitielle_chronique,pre_eclampsie|cholecystectomie,aucune,2024-02-26
+1002,1002,F,162,liste_attente,CHR Vallée-Claire,néphropathie_héréditaire_Alport,aucun,aucune,2024-12-28
+1003,1003,M,176,greffe,CHU Belmont,néphroangiosclérose_hypertensive,cancer_cutane_traite|cholecystectomie,aucune,2022-12-12
+1004,1004,F,161,liste_attente,CHR Vallée-Claire,néphropathie_diabétique,hernie_operee,arachide,2024-07-28
+1005,1005,F,169,liste_attente,Hôpital Universitaire Les Cèdres,néphroangiosclérose_hypertensive,cancer_cutane_traite|hernie_operee|cholecystectomie,aucune,2026-03-27
+1006,1006,F,154,greffe,CHU Saint-Aurélien,cause_indéterminée,pre_eclampsie,aucune,2025-10-14
 1007,1007,M,166,greffe,CHU Montclair,hyalinose_segmentaire_focale,cancer_cutane_traite,aucune,2021-09-05
-1008,1008,M,172,greffe,CHU Saint-Aurelien,cause_indeterminee,hernie_operee,aucune,2021-09-18
-1009,1009,M,179,greffe,CHU Saint-Aurelien,glomerulonephrite_IgA,cancer_cutane_traite|fracture_osseuse,aucune,2023-07-18
-1010,1010,M,162,liste_attente,CHR Vallee-Claire,glomerulonephrite_IgA,transfusions_anterieures|cholecystectomie|cancer_cutane_traite,aucune,2026-06-15
-1011,1011,F,157,greffe,CHU Belmont,polykystose_renale,cancer_cutane_traite|tabagisme_sevre|cholecystectomie,aucune,2024-12-11
-1012,1012,F,171,greffe,Hopital Universitaire Les Cedres,nephrite_lupique,hernie_operee|transfusions_anterieures,aucune,2026-01-07
+1008,1008,M,172,greffe,CHU Saint-Aurélien,cause_indéterminée,hernie_operee,aucune,2021-09-18
+1009,1009,M,179,greffe,CHU Saint-Aurélien,glomérulonéphrite_IgA,cancer_cutane_traite|fracture_osseuse,aucune,2023-07-18
+1010,1010,M,162,liste_attente,CHR Vallée-Claire,glomérulonéphrite_IgA,transfusions_anterieures|cholecystectomie|cancer_cutane_traite,aucune,2026-06-15
+1011,1011,F,157,greffe,CHU Belmont,polykystose_rénale,cancer_cutane_traite|tabagisme_sevre|cholecystectomie,aucune,2024-12-11
+1012,1012,F,171,greffe,Hôpital Universitaire Les Cèdres,néphrite_lupique,hernie_operee|transfusions_anterieures,aucune,2026-01-07
 1013,1013,M,183,greffe,CHU Montclair,hyalinose_segmentaire_focale,cancer_cutane_traite,aucune,2024-06-18
-1014,1014,M,177,greffe,CHU Port-Meridien,polykystose_renale,transfusions_anterieures,aucune,2026-04-23
-1015,1015,F,170,greffe,CHU Belmont,polykystose_renale,cancer_cutane_traite,aucune,2025-06-27
-1016,1016,M,166,liste_attente,CHU Belmont,nephropathie_interstitielle_chronique,cholecystectomie,aucune,2024-05-22
-1017,1017,M,171,greffe,CHU Saint-Aurelien,nephropathie_diabetique,aucun,aucune,2026-03-31
-1018,1018,F,152,greffe,CHU Belmont,uropathie_malformative_reflux,aucun,penicilline,2025-07-06
-1019,1019,F,158,greffe,CHU Belmont,cause_indeterminee,appendicectomie,aucune,2018-05-24
-1020,1020,F,157,greffe,CHR Vallee-Claire,nephropathie_diabetique,appendicectomie,aucune,2025-05-13
-1021,1021,F,171,greffe,CHU Belmont,nephroangiosclerose_hypertensive,hernie_operee,latex,2023-08-04
-1022,1022,M,175,greffe,Hopital Universitaire Les Cedres,nephroangiosclerose_hypertensive,fracture_osseuse|hernie_operee,aucune,2024-04-18
-1023,1023,M,169,liste_attente,CHR Vallee-Claire,cause_indeterminee,aucun,sulfamides,2022-10-17
+1014,1014,M,177,greffe,CHU Port-Méridien,polykystose_rénale,transfusions_anterieures,aucune,2026-04-23
+1015,1015,F,170,greffe,CHU Belmont,polykystose_rénale,cancer_cutane_traite,aucune,2025-06-27
+1016,1016,M,166,liste_attente,CHU Belmont,néphropathie_interstitielle_chronique,cholecystectomie,aucune,2024-05-22
+1017,1017,M,171,greffe,CHU Saint-Aurélien,néphropathie_diabétique,aucun,aucune,2026-03-31
+1018,1018,F,152,greffe,CHU Belmont,uropathie_malformative_reflux,aucun,pénicilline,2025-07-06
+1019,1019,F,158,greffe,CHU Belmont,cause_indéterminée,appendicectomie,aucune,2018-05-24
+1020,1020,F,157,greffe,CHR Vallée-Claire,néphropathie_diabétique,appendicectomie,aucune,2025-05-13
+1021,1021,F,171,greffe,CHU Belmont,néphroangiosclérose_hypertensive,hernie_operee,latex,2023-08-04
+1022,1022,M,175,greffe,Hôpital Universitaire Les Cèdres,néphroangiosclérose_hypertensive,fracture_osseuse|hernie_operee,aucune,2024-04-18
+1023,1023,M,169,liste_attente,CHR Vallée-Claire,cause_indéterminée,aucun,sulfamides,2022-10-17
 1024,1024,M,167,liste_attente,CHU Belmont,hyalinose_segmentaire_focale,appendicectomie|fracture_osseuse,aucune,2024-07-09
-1025,1025,M,171,greffe,CHU Belmont,cause_indeterminee,transfusions_anterieures,aucune,2024-02-09
-1026,1026,M,158,greffe,CHU Belmont,cause_indeterminee,cholecystectomie,aucune,2018-12-10
-1027,1027,M,167,greffe,CHU Port-Meridien,nephropathie_diabetique,aucun,sulfamides,2023-08-16
-1028,1028,F,157,greffe,CHU Belmont,nephrite_lupique,pre_eclampsie|tabagisme_sevre|cancer_cutane_traite,sulfamides,2024-09-18
-1029,1029,F,166,greffe,Hopital Universitaire Les Cedres,nephroangiosclerose_hypertensive,fracture_osseuse,aucune,2026-06-23
-1030,1030,F,154,liste_attente,CHU Port-Meridien,polykystose_renale,transfusions_anterieures,aucune,2026-04-25
-1031,1031,M,175,greffe,CHU Montclair,nephroangiosclerose_hypertensive,cancer_cutane_traite,aucune,2024-05-14
-1032,1032,M,186,liste_attente,CHU Port-Meridien,nephroangiosclerose_hypertensive,hernie_operee,aucune,2026-09-24
-1033,1033,F,168,liste_attente,CHR Vallee-Claire,nephroangiosclerose_hypertensive,aucun,aucune,2022-11-13
-1034,1034,M,195,liste_attente,CHU Montclair,glomerulonephrite_IgA,hernie_operee,aucune,2023-06-08
-1035,1035,F,162,greffe,CHU Montclair,glomerulonephrite_IgA,cancer_cutane_traite,penicilline,2023-11-16
-1036,1036,M,165,greffe,CHU Montclair,cause_indeterminee,transfusions_anterieures|appendicectomie,aucune,2026-01-26
-1037,1037,F,166,liste_attente,Hopital Universitaire Les Cedres,polykystose_renale,cholecystectomie,AINS,2025-12-24
-1038,1038,M,179,greffe,CHU Port-Meridien,glomerulonephrite_IgA,aucun,aucune,2023-06-09
-1039,1039,F,165,greffe,CHU Saint-Aurelien,nephroangiosclerose_hypertensive,cholecystectomie,aucune,2016-06-24
-1040,1040,M,173,liste_attente,CHU Port-Meridien,nephropathie_diabetique,cancer_cutane_traite|hernie_operee,aucune,2026-10-09
-1041,1041,M,178,greffe,Hopital Universitaire Les Cedres,nephroangiosclerose_hypertensive,cholecystectomie,aucune,2022-12-19
-1042,1042,M,180,liste_attente,CHU Belmont,glomerulonephrite_IgA,cancer_cutane_traite,aucune,2026-09-11
-1043,1043,M,169,liste_attente,CHU Montclair,glomerulonephrite_IgA,aucun,aucune,2026-03-16
-1044,1044,M,177,greffe,CHR Vallee-Claire,nephropathie_diabetique,transfusions_anterieures|appendicectomie,aucune,2023-03-11
-1045,1045,F,165,greffe,CHU Montclair,nephropathie_diabetique,tabagisme_sevre,penicilline,2024-11-29
-1046,1046,F,167,liste_attente,Hopital Universitaire Les Cedres,nephroangiosclerose_hypertensive,transfusions_anterieures,aucune,2026-01-15
-1047,1047,M,174,greffe,Hopital Universitaire Les Cedres,glomerulonephrite_IgA,greffe_anterieure_echec,aucune,2023-11-20
-1048,1048,M,188,greffe,CHU Belmont,polykystose_renale,greffe_anterieure_echec,aucune,2024-03-25
-1049,1049,F,163,greffe,CHR Vallee-Claire,cause_indeterminee,tabagisme_sevre|cholecystectomie,penicilline,2023-04-16
-1050,1050,F,172,greffe,CHU Saint-Aurelien,nephroangiosclerose_hypertensive,tabagisme_sevre|fracture_osseuse|pre_eclampsie,arachide,2022-10-30
-1051,1051,M,168,greffe,CHU Montclair,nephroangiosclerose_hypertensive,transfusions_anterieures,aucune,2020-03-07
-1052,1052,M,190,greffe,CHR Vallee-Claire,nephroangiosclerose_hypertensive,fracture_osseuse|hernie_operee,aucune,2025-10-31
-1053,1053,F,166,liste_attente,CHU Montclair,cause_indeterminee,tabagisme_sevre|cancer_cutane_traite,aucune,2021-11-03
-1054,1054,M,187,liste_attente,CHU Montclair,nephropathie_diabetique,aucun,aucune,2024-03-07
-1055,1055,M,177,greffe,Hopital Universitaire Les Cedres,hyalinose_segmentaire_focale,tabagisme_sevre|transfusions_anterieures,aucune,2019-11-14
-1056,1056,M,179,greffe,CHU Montclair,nephropathie_diabetique,greffe_anterieure_echec,aucune,2019-12-02
-1057,1057,F,154,liste_attente,Hopital Universitaire Les Cedres,nephropathie_diabetique,aucun,aucune,2024-04-19
-1058,1058,F,151,greffe,CHR Vallee-Claire,uropathie_malformative_reflux,pre_eclampsie|tabagisme_sevre|fracture_osseuse,penicilline,2025-11-28
-1059,1059,M,170,greffe,Hopital Universitaire Les Cedres,nephropathie_diabetique,fracture_osseuse|tabagisme_sevre,aucune,2018-10-25
-1060,1060,M,178,greffe,Hopital Universitaire Les Cedres,hyalinose_segmentaire_focale,aucun,aucune,2014-08-06
-1061,1061,F,168,greffe,CHU Montclair,glomerulonephrite_IgA,appendicectomie,aucune,2016-11-12
-1062,1062,F,170,greffe,CHU Montclair,nephroangiosclerose_hypertensive,cancer_cutane_traite,aucune,2022-01-07
-1063,1063,M,182,greffe,CHU Montclair,nephropathie_diabetique,cancer_cutane_traite|transfusions_anterieures,aucune,2023-12-16
-1064,1064,M,169,liste_attente,CHU Saint-Aurelien,nephroangiosclerose_hypertensive,aucun,aucune,2026-06-20
-1065,1065,F,158,liste_attente,CHU Montclair,nephropathie_diabetique,aucun,aucune,2026-10-18
-1066,1066,M,173,greffe,Hopital Universitaire Les Cedres,polykystose_renale,fracture_osseuse,aucune,2023-07-09
-1067,1067,M,184,liste_attente,CHU Saint-Aurelien,nephroangiosclerose_hypertensive,cancer_cutane_traite|tabagisme_sevre,produit_contraste_iode,2024-06-09
-1068,1068,M,182,greffe,CHR Vallee-Claire,nephropathie_interstitielle_chronique,cancer_cutane_traite,aucune,2019-02-28
-1069,1069,F,170,liste_attente,CHU Port-Meridien,glomerulonephrite_IgA,tabagisme_sevre,penicilline,2025-01-01
-1070,1070,M,184,greffe,Hopital Universitaire Les Cedres,polykystose_renale,tabagisme_sevre,aucune,2019-09-21
-1071,1071,M,165,liste_attente,CHU Port-Meridien,polykystose_renale,cholecystectomie,sulfamides,2021-10-18
-1072,1072,M,174,greffe,CHU Saint-Aurelien,glomerulonephrite_IgA,appendicectomie,aucune,2024-09-19
-1073,1073,F,170,liste_attente,CHR Vallee-Claire,nephroangiosclerose_hypertensive,cancer_cutane_traite|appendicectomie|transfusions_anterieures,aucune,2024-11-16
-1074,1074,M,180,greffe,CHU Montclair,nephropathie_interstitielle_chronique,hernie_operee,aucune,2026-03-29
-1075,1075,F,153,greffe,CHU Port-Meridien,hyalinose_segmentaire_focale,cholecystectomie|hernie_operee,aucune,2022-02-19
-1076,1076,F,159,liste_attente,CHU Belmont,nephroangiosclerose_hypertensive,aucun,latex,2026-10-16
-1077,1077,M,171,greffe,CHR Vallee-Claire,nephropathie_diabetique,aucun,latex,2021-12-05
-1078,1078,F,161,greffe,Hopital Universitaire Les Cedres,nephropathie_diabetique,cholecystectomie,penicilline,2018-10-10
-1079,1079,M,176,greffe,CHR Vallee-Claire,nephropathie_hereditaire_Alport,fracture_osseuse|appendicectomie|cholecystectomie,AINS,2025-06-01
-1080,1080,M,166,greffe,Hopital Universitaire Les Cedres,nephroangiosclerose_hypertensive,transfusions_anterieures,aucune,2016-09-18
-1081,1081,M,180,liste_attente,CHU Saint-Aurelien,polykystose_renale,cholecystectomie|tabagisme_sevre|hernie_operee,aucune,2025-04-03
-1082,1082,F,157,greffe,Hopital Universitaire Les Cedres,nephropathie_interstitielle_chronique,aucun,aucune,2023-11-16
-1083,1083,M,161,greffe,CHU Port-Meridien,polykystose_renale,aucun,aucune,2014-07-31
-1084,1084,M,181,greffe,CHR Vallee-Claire,nephropathie_interstitielle_chronique,greffe_anterieure_echec,aucune,2024-01-03
-1085,1085,M,173,greffe,CHU Belmont,nephroangiosclerose_hypertensive,cancer_cutane_traite|tabagisme_sevre,aucune,2021-11-05
-1086,1086,M,177,greffe,CHR Vallee-Claire,glomerulonephrite_IgA,transfusions_anterieures|hernie_operee,aucune,2023-06-12
-1087,1087,M,172,greffe,CHR Vallee-Claire,nephropathie_interstitielle_chronique,fracture_osseuse|greffe_anterieure_echec,produit_contraste_iode,2023-03-17
-1088,1088,F,163,greffe,CHU Port-Meridien,polykystose_renale,cancer_cutane_traite|fracture_osseuse,aucune,2026-03-22
-1089,1089,F,168,liste_attente,CHU Montclair,nephropathie_diabetique,cholecystectomie,aucune,2021-09-21
+1025,1025,M,171,greffe,CHU Belmont,cause_indéterminée,transfusions_anterieures,aucune,2024-02-09
+1026,1026,M,158,greffe,CHU Belmont,cause_indéterminée,cholecystectomie,aucune,2018-12-10
+1027,1027,M,167,greffe,CHU Port-Méridien,néphropathie_diabétique,aucun,sulfamides,2023-08-16
+1028,1028,F,157,greffe,CHU Belmont,néphrite_lupique,pre_eclampsie|tabagisme_sevre|cancer_cutane_traite,sulfamides,2024-09-18
+1029,1029,F,166,greffe,Hôpital Universitaire Les Cèdres,néphroangiosclérose_hypertensive,fracture_osseuse,aucune,2026-06-23
+1030,1030,F,154,liste_attente,CHU Port-Méridien,polykystose_rénale,transfusions_anterieures,aucune,2026-04-25
+1031,1031,M,175,greffe,CHU Montclair,néphroangiosclérose_hypertensive,cancer_cutane_traite,aucune,2024-05-14
+1032,1032,M,186,liste_attente,CHU Port-Méridien,néphroangiosclérose_hypertensive,hernie_operee,aucune,2026-09-24
+1033,1033,F,168,liste_attente,CHR Vallée-Claire,néphroangiosclérose_hypertensive,aucun,aucune,2022-11-13
+1034,1034,M,195,liste_attente,CHU Montclair,glomérulonéphrite_IgA,hernie_operee,aucune,2023-06-08
+1035,1035,F,162,greffe,CHU Montclair,glomérulonéphrite_IgA,cancer_cutane_traite,pénicilline,2023-11-16
+1036,1036,M,165,greffe,CHU Montclair,cause_indéterminée,transfusions_anterieures|appendicectomie,aucune,2026-01-26
+1037,1037,F,166,liste_attente,Hôpital Universitaire Les Cèdres,polykystose_rénale,cholecystectomie,AINS,2025-12-24
+1038,1038,M,179,greffe,CHU Port-Méridien,glomérulonéphrite_IgA,aucun,aucune,2023-06-09
+1039,1039,F,165,greffe,CHU Saint-Aurélien,néphroangiosclérose_hypertensive,cholecystectomie,aucune,2016-06-24
+1040,1040,M,173,liste_attente,CHU Port-Méridien,néphropathie_diabétique,cancer_cutane_traite|hernie_operee,aucune,2026-10-09
+1041,1041,M,178,greffe,Hôpital Universitaire Les Cèdres,néphroangiosclérose_hypertensive,cholecystectomie,aucune,2022-12-19
+1042,1042,M,180,liste_attente,CHU Belmont,glomérulonéphrite_IgA,cancer_cutane_traite,aucune,2026-09-11
+1043,1043,M,169,liste_attente,CHU Montclair,glomérulonéphrite_IgA,aucun,aucune,2026-03-16
+1044,1044,M,177,greffe,CHR Vallée-Claire,néphropathie_diabétique,transfusions_anterieures|appendicectomie,aucune,2023-03-11
+1045,1045,F,165,greffe,CHU Montclair,néphropathie_diabétique,tabagisme_sevre,pénicilline,2024-11-29
+1046,1046,F,167,liste_attente,Hôpital Universitaire Les Cèdres,néphroangiosclérose_hypertensive,transfusions_anterieures,aucune,2026-01-15
+1047,1047,M,174,greffe,Hôpital Universitaire Les Cèdres,glomérulonéphrite_IgA,greffe_anterieure_echec,aucune,2023-11-20
+1048,1048,M,188,greffe,CHU Belmont,polykystose_rénale,greffe_anterieure_echec,aucune,2024-03-25
+1049,1049,F,163,greffe,CHR Vallée-Claire,cause_indéterminée,tabagisme_sevre|cholecystectomie,pénicilline,2023-04-16
+1050,1050,F,172,greffe,CHU Saint-Aurélien,néphroangiosclérose_hypertensive,tabagisme_sevre|fracture_osseuse|pre_eclampsie,arachide,2022-10-30
+1051,1051,M,168,greffe,CHU Montclair,néphroangiosclérose_hypertensive,transfusions_anterieures,aucune,2020-03-07
+1052,1052,M,190,greffe,CHR Vallée-Claire,néphroangiosclérose_hypertensive,fracture_osseuse|hernie_operee,aucune,2025-10-31
+1053,1053,F,166,liste_attente,CHU Montclair,cause_indéterminée,tabagisme_sevre|cancer_cutane_traite,aucune,2021-11-03
+1054,1054,M,187,liste_attente,CHU Montclair,néphropathie_diabétique,aucun,aucune,2024-03-07
+1055,1055,M,177,greffe,Hôpital Universitaire Les Cèdres,hyalinose_segmentaire_focale,tabagisme_sevre|transfusions_anterieures,aucune,2019-11-14
+1056,1056,M,179,greffe,CHU Montclair,néphropathie_diabétique,greffe_anterieure_echec,aucune,2019-12-02
+1057,1057,F,154,liste_attente,Hôpital Universitaire Les Cèdres,néphropathie_diabétique,aucun,aucune,2024-04-19
+1058,1058,F,151,greffe,CHR Vallée-Claire,uropathie_malformative_reflux,pre_eclampsie|tabagisme_sevre|fracture_osseuse,pénicilline,2025-11-28
+1059,1059,M,170,greffe,Hôpital Universitaire Les Cèdres,néphropathie_diabétique,fracture_osseuse|tabagisme_sevre,aucune,2018-10-25
+1060,1060,M,178,greffe,Hôpital Universitaire Les Cèdres,hyalinose_segmentaire_focale,aucun,aucune,2014-08-06
+1061,1061,F,168,greffe,CHU Montclair,glomérulonéphrite_IgA,appendicectomie,aucune,2016-11-12
+1062,1062,F,170,greffe,CHU Montclair,néphroangiosclérose_hypertensive,cancer_cutane_traite,aucune,2022-01-07
+1063,1063,M,182,greffe,CHU Montclair,néphropathie_diabétique,cancer_cutane_traite|transfusions_anterieures,aucune,2023-12-16
+1064,1064,M,169,liste_attente,CHU Saint-Aurélien,néphroangiosclérose_hypertensive,aucun,aucune,2026-06-20
+1065,1065,F,158,liste_attente,CHU Montclair,néphropathie_diabétique,aucun,aucune,2026-10-18
+1066,1066,M,173,greffe,Hôpital Universitaire Les Cèdres,polykystose_rénale,fracture_osseuse,aucune,2023-07-09
+1067,1067,M,184,liste_attente,CHU Saint-Aurélien,néphroangiosclérose_hypertensive,cancer_cutane_traite|tabagisme_sevre,produit_contraste_iodé,2024-06-09
+1068,1068,M,182,greffe,CHR Vallée-Claire,néphropathie_interstitielle_chronique,cancer_cutane_traite,aucune,2019-02-28
+1069,1069,F,170,liste_attente,CHU Port-Méridien,glomérulonéphrite_IgA,tabagisme_sevre,pénicilline,2025-01-01
+1070,1070,M,184,greffe,Hôpital Universitaire Les Cèdres,polykystose_rénale,tabagisme_sevre,aucune,2019-09-21
+1071,1071,M,165,liste_attente,CHU Port-Méridien,polykystose_rénale,cholecystectomie,sulfamides,2021-10-18
+1072,1072,M,174,greffe,CHU Saint-Aurélien,glomérulonéphrite_IgA,appendicectomie,aucune,2024-09-19
+1073,1073,F,170,liste_attente,CHR Vallée-Claire,néphroangiosclérose_hypertensive,cancer_cutane_traite|appendicectomie|transfusions_anterieures,aucune,2024-11-16
+1074,1074,M,180,greffe,CHU Montclair,néphropathie_interstitielle_chronique,hernie_operee,aucune,2026-03-29
+1075,1075,F,153,greffe,CHU Port-Méridien,hyalinose_segmentaire_focale,cholecystectomie|hernie_operee,aucune,2022-02-19
+1076,1076,F,159,liste_attente,CHU Belmont,néphroangiosclérose_hypertensive,aucun,latex,2026-10-16
+1077,1077,M,171,greffe,CHR Vallée-Claire,néphropathie_diabétique,aucun,latex,2021-12-05
+1078,1078,F,161,greffe,Hôpital Universitaire Les Cèdres,néphropathie_diabétique,cholecystectomie,pénicilline,2018-10-10
+1079,1079,M,176,greffe,CHR Vallée-Claire,néphropathie_héréditaire_Alport,fracture_osseuse|appendicectomie|cholecystectomie,AINS,2025-06-01
+1080,1080,M,166,greffe,Hôpital Universitaire Les Cèdres,néphroangiosclérose_hypertensive,transfusions_anterieures,aucune,2016-09-18
+1081,1081,M,180,liste_attente,CHU Saint-Aurélien,polykystose_rénale,cholecystectomie|tabagisme_sevre|hernie_operee,aucune,2025-04-03
+1082,1082,F,157,greffe,Hôpital Universitaire Les Cèdres,néphropathie_interstitielle_chronique,aucun,aucune,2023-11-16
+1083,1083,M,161,greffe,CHU Port-Méridien,polykystose_rénale,aucun,aucune,2014-07-31
+1084,1084,M,181,greffe,CHR Vallée-Claire,néphropathie_interstitielle_chronique,greffe_anterieure_echec,aucune,2024-01-03
+1085,1085,M,173,greffe,CHU Belmont,néphroangiosclérose_hypertensive,cancer_cutane_traite|tabagisme_sevre,aucune,2021-11-05
+1086,1086,M,177,greffe,CHR Vallée-Claire,glomérulonéphrite_IgA,transfusions_anterieures|hernie_operee,aucune,2023-06-12
+1087,1087,M,172,greffe,CHR Vallée-Claire,néphropathie_interstitielle_chronique,fracture_osseuse|greffe_anterieure_echec,produit_contraste_iodé,2023-03-17
+1088,1088,F,163,greffe,CHU Port-Méridien,polykystose_rénale,cancer_cutane_traite|fracture_osseuse,aucune,2026-03-22
+1089,1089,F,168,liste_attente,CHU Montclair,néphropathie_diabétique,cholecystectomie,aucune,2021-09-21
 1090,1090,M,169,greffe,CHU Montclair,uropathie_malformative_reflux,fracture_osseuse,latex,2025-08-13
 1091,1091,M,165,greffe,CHU Belmont,hyalinose_segmentaire_focale,fracture_osseuse,aucune,2021-01-26
-1092,1092,M,171,greffe,Hopital Universitaire Les Cedres,hyalinose_segmentaire_focale,tabagisme_sevre,aucune,2025-06-29
-1093,1093,F,159,greffe,CHR Vallee-Claire,nephropathie_diabetique,aucun,penicilline,2025-02-25
-1094,1094,M,169,greffe,CHU Montclair,nephrite_lupique,cancer_cutane_traite,aucune,2024-12-26
-1095,1095,M,168,greffe,CHU Belmont,nephropathie_interstitielle_chronique,tabagisme_sevre,aucune,2021-01-26
-1096,1096,M,161,greffe,CHU Saint-Aurelien,nephroangiosclerose_hypertensive,cancer_cutane_traite,penicilline,2025-03-19
-1097,1097,M,178,liste_attente,CHU Port-Meridien,cause_indeterminee,appendicectomie,aucune,2026-10-13
-1098,1098,F,162,liste_attente,CHR Vallee-Claire,uropathie_malformative_reflux,fracture_osseuse,aucune,2026-03-15
-1099,1099,M,183,greffe,CHU Belmont,glomerulonephrite_IgA,aucun,penicilline,2018-10-01
-1100,1100,F,162,greffe,CHU Port-Meridien,polykystose_renale,cholecystectomie|tabagisme_sevre,aucune,2022-06-09
+1092,1092,M,171,greffe,Hôpital Universitaire Les Cèdres,hyalinose_segmentaire_focale,tabagisme_sevre,aucune,2025-06-29
+1093,1093,F,159,greffe,CHR Vallée-Claire,néphropathie_diabétique,aucun,pénicilline,2025-02-25
+1094,1094,M,169,greffe,CHU Montclair,néphrite_lupique,cancer_cutane_traite,aucune,2024-12-26
+1095,1095,M,168,greffe,CHU Belmont,néphropathie_interstitielle_chronique,tabagisme_sevre,aucune,2021-01-26
+1096,1096,M,161,greffe,CHU Saint-Aurélien,néphroangiosclérose_hypertensive,cancer_cutane_traite,pénicilline,2025-03-19
+1097,1097,M,178,liste_attente,CHU Port-Méridien,cause_indéterminée,appendicectomie,aucune,2026-10-13
+1098,1098,F,162,liste_attente,CHR Vallée-Claire,uropathie_malformative_reflux,fracture_osseuse,aucune,2026-03-15
+1099,1099,M,183,greffe,CHU Belmont,glomérulonéphrite_IgA,aucun,pénicilline,2018-10-01
+1100,1100,F,162,greffe,CHU Port-Méridien,polykystose_rénale,cholecystectomie|tabagisme_sevre,aucune,2022-06-09

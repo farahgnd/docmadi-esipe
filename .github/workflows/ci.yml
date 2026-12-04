@@ -1,0 +1,105 @@
+# Vérifications automatiques à chaque pull request et à chaque push sur main.
+# Aucune ressource Azure n'est utilisée : la base est un PostgreSQL éphémère (données fictives).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: API + base de données
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            api/package-lock.json
+            infra/package-lock.json
+      - name: Rôles et base comme sur Azure (infra/docker/init.sql)
+        run: psql -h 127.0.0.1 -p 5433 -U postgres -v ON_ERROR_STOP=1 -f infra/docker/init.sql
+      - name: Schéma, migrations, import CSV, comptes de démo
+        run: |
+          npm ci --prefix infra
+          node infra/seed-local.js
+      - name: Migrations relançables sans erreur
+        run: node infra/appliquer-schema.js docmadi_test
+        env: { PGHOST: 127.0.0.1, PGPORT: 5433, PGUSER: postgres, PGPASSWORD: local, PGSSL: 'off' }
+      - name: Dépendances de l'API
+        run: npm ci --prefix api
+      - name: Tests de l'API (si présents)
+        working-directory: api
+        run: |
+          if ls test/*.test.js >/dev/null 2>&1; then node --test test/; else echo "Pas encore de tests dans api/test/"; fi
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: 5433
+          PGDATABASE: docmadi_test
+          PGUSER: api_test
+          PGSSL: 'off'
+          JWT_SECRET: secret-de-ci-uniquement-pour-les-tests-0123456789
+          CORS_ORIGIN: http://localhost:5173
+      - name: Démarrage de l'API et santé de la base
+        working-directory: api
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: 5433
+          PGDATABASE: docmadi_test
+          PGUSER: api_test
+          PGSSL: 'off'
+          JWT_SECRET: secret-de-ci-uniquement-pour-les-tests-0123456789
+          CORS_ORIGIN: http://localhost:5173
+          PORT: 3000
+        run: |
+          node src/index.js &
+          for i in $(seq 1 20); do curl -fs localhost:3000/api/health && exit 0; sleep 1; done
+          echo "L'API ne répond pas" && exit 1
+
+  front:
+    name: Front (build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: front/package-lock.json
+      - run: npm ci --prefix front
+      - run: npm run build --prefix front
+
+  backend:
+    name: Moteur de risque (Python)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas scikit-learn
+      - run: python -m unittest discover -s tests -v

@@ -1,0 +1,20 @@
+# NOTES — mémoire du projet Docmadi
+
+## Décisions
+- 2026-12-04 — Dépôt de référence : `Raiyzox/Docmadi` (privé). Il regroupe `farahgnd/docmadi-esipe` (remote `farah`) et `mohamedbadawi-ms/farge-backend` (remote `backend`, dans `backend/`), avec leur historique.
+- 2026-12-04 — Plan à 3 pistes A/B/C : `docs/plan-equipe.md`. Contrat d'API (77 routes, 7 questions ouvertes en section 12) : `docs/api-contrat.md`.
+- 2026-12-04 — Base locale Docker (`docker-compose.yml`, port 127.0.0.1:5433, auth `trust`, sans mot de passe dans le dépôt). Préparation complète : `node infra/seed-local.js`, qui refuse toute autre adresse que la locale.
+- 2026-12-04 — Migrations : `infra/sql/NN_*.sql` (NN ≥ 02), appliquées une seule fois par `infra/appliquer-schema.js` et notées dans `schema_migrations`. Plages : A 10-19, B 20-29, C 30-39. Le compte applicatif reçoit les droits sur les nouvelles tables ; `data_lecture`, aucun par défaut.
+- 2026-12-04 — SMS abandonné pour le MVP (numéro ACS payant) : e-mail seulement pour les liens et la MFA.
+- 2026-12-04 — Accents remis dans les CSV fictifs par `data/corriger-accents.py`. Les codes techniques (`nom_symptome`, `type_analyse`…) restent inchangés.
+
+## Bugs résolus
+
+## À faire
+- Intégrer la PR farahgnd/docmadi-esipe#10 (rendez-vous) : B1.
+- Écrans patient : « Enregistrer » ne fait rien dans `front/src/pages/patient/Entry.jsx` et `Profile.jsx`, et l'accueil affiche « Prénom » en dur (`Dashboard.jsx:10`).
+- Le formulaire de saisie n'a pas les codes symptômes du moteur (`backend/backend_anomalies/config.py`, `SYMPTOMES_POIDS`).
+- Le compte `patient.demo` n'a aucune donnée : lui créer un historique fictif.
+- La base de prod contient des adresses e-mail réelles (comptes de test de l'équipe) : à remplacer par `@exemple.test`, en accord avec Farah.
+- Révoquer les 2 jetons GitHub exposés dans la conversation du 04/12.
+- Appliquer les futures migrations sur Azure : il faut le compte `farah_admin` (ou Farah).

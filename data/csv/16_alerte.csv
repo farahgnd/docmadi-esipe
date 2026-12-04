@@ -1,32 +1,32 @@
 id_alerte,id_patient,id_medecin_traitant,type_alerte,message,niveau,statut,date_creation
-1001,1004,1001,complication,Hypertension resistante,attention,traitee,2024-10-07T10:00:00+01:00
-1002,1004,1001,complication,Hypertension resistante,attention,traitee,2024-10-17T10:00:00+01:00
-1003,1004,1001,hospitalisation,Hospitalisation non programmee,attention,traitee,2026-09-20T10:00:00+01:00
+1001,1004,1001,complication,Hypertension résistante,attention,traitee,2024-10-07T10:00:00+01:00
+1002,1004,1001,complication,Hypertension résistante,attention,traitee,2024-10-17T10:00:00+01:00
+1003,1004,1001,hospitalisation,Hospitalisation non programmée,attention,traitee,2026-09-20T10:00:00+01:00
 1004,1007,1003,variation_creatinine,Créatinine 29.2 % par rapport à la référence,info,traitee,2022-05-28T10:00:00+01:00
 1005,1008,1005,rejet,Rejet aigu cellulaire,critique,traitee,2022-11-28T10:00:00+01:00
-1006,1008,1005,complication,Anemie post greffe,attention,traitee,2023-03-22T10:00:00+01:00
+1006,1008,1005,complication,Anémie post greffe,attention,traitee,2023-03-22T10:00:00+01:00
 1007,1008,1005,rejet,Rejet humoral,critique,traitee,2023-03-26T10:00:00+01:00
 1008,1008,1005,rejet,Rejet humoral,critique,traitee,2023-04-10T10:00:00+01:00
 1009,1008,1005,rejet,Rejet humoral,critique,traitee,2023-05-01T10:00:00+01:00
-1010,1008,1005,complication,Stenose artere renale,attention,traitee,2025-03-08T10:00:00+01:00
-1011,1008,1005,complication,Stenose artere renale,attention,traitee,2025-03-18T10:00:00+01:00
-1012,1008,1005,infection,Gastro enterite,attention,traitee,2026-08-23T10:00:00+01:00
+1010,1008,1005,complication,Sténose artère rénale,attention,traitee,2025-03-08T10:00:00+01:00
+1011,1008,1005,complication,Sténose artère rénale,attention,traitee,2025-03-18T10:00:00+01:00
+1012,1008,1005,infection,Gastro entérite,attention,traitee,2026-08-23T10:00:00+01:00
 1013,1009,1005,infection,Infection urinaire,attention,traitee,2025-04-07T10:00:00+01:00
 1014,1009,1005,infection,Infection urinaire,attention,traitee,2025-05-20T10:00:00+01:00
 1015,1012,,rejet,Rejet humoral,critique,nouvelle,2026-10-16T10:00:00+01:00
 1016,1012,,rejet,Rejet humoral,critique,nouvelle,2026-10-26T10:00:00+01:00
 1017,1012,,rejet,Rejet humoral,critique,nouvelle,2026-10-31T10:00:00+01:00
 1018,1014,,variation_creatinine,Créatinine 33.5 % par rapport à la référence,info,nouvelle,2026-10-22T10:00:00+01:00
-1019,1016,1002,complication,Hypertension resistante,attention,traitee,2025-03-10T10:00:00+01:00
+1019,1016,1002,complication,Hypertension résistante,attention,traitee,2025-03-10T10:00:00+01:00
 1020,1017,,rejet,Rejet aigu cellulaire,critique,nouvelle,2026-10-13T10:00:00+01:00
 1021,1017,,rejet,Rejet aigu cellulaire,critique,nouvelle,2026-10-24T10:00:00+01:00
 1022,1017,,rejet,Rejet aigu cellulaire,critique,nouvelle,2026-10-28T10:00:00+01:00
 1023,1017,,rejet,Rejet aigu cellulaire,critique,nouvelle,2026-11-03T10:00:00+01:00
-1024,1019,1002,hospitalisation,Hospitalisation non programmee,attention,traitee,2026-03-05T10:00:00+01:00
-1025,1022,1006,complication,Hypertension resistante,attention,traitee,2026-03-19T10:00:00+01:00
-1026,1022,1006,complication,Hypertension resistante,attention,traitee,2026-04-02T10:00:00+01:00
-1027,1022,1006,complication,Hypertension resistante,attention,traitee,2026-08-01T10:00:00+01:00
-1028,1022,1006,complication,Hypertension resistante,attention,traitee,2026-08-21T10:00:00+01:00
+1024,1019,1002,hospitalisation,Hospitalisation non programmée,attention,traitee,2026-03-05T10:00:00+01:00
+1025,1022,1006,complication,Hypertension résistante,attention,traitee,2026-03-19T10:00:00+01:00
+1026,1022,1006,complication,Hypertension résistante,attention,traitee,2026-04-02T10:00:00+01:00
+1027,1022,1006,complication,Hypertension résistante,attention,traitee,2026-08-01T10:00:00+01:00
+1028,1022,1006,complication,Hypertension résistante,attention,traitee,2026-08-21T10:00:00+01:00
 1029,1022,1006,variation_creatinine,Créatinine 32.8 % par rapport à la référence,info,traitee,2026-09-09T10:00:00+01:00
 1030,1023,1001,variation_creatinine,Créatinine 32.6 % par rapport à la référence,info,traitee,2024-09-20T10:00:00+01:00
 1031,1025,1002,infection,Infection bk virus,attention,traitee,2025-08-19T10:00:00+01:00
@@ -34,7 +34,7 @@ id_alerte,id_patient,id_medecin_traitant,type_alerte,message,niveau,statut,date_
 1033,1026,1002,variation_creatinine,Créatinine 25.8 % par rapport à la référence,info,traitee,2025-08-16T10:00:00+01:00
 1034,1027,1004,rejet,Rejet aigu cellulaire,critique,traitee,2025-11-08T10:00:00+01:00
 1035,1027,1004,rejet,Rejet aigu cellulaire,critique,traitee,2025-11-12T10:00:00+01:00
-1036,1027,1004,complication,Toxicite calcineurines,attention,traitee,2026-03-08T10:00:00+01:00
+1036,1027,1004,complication,Toxicité calcineurines,attention,traitee,2026-03-08T10:00:00+01:00
 1037,1028,1002,variation_creatinine,Créatinine 9.8 % par rapport à la référence,info,traitee,2026-05-30T10:00:00+01:00
 1038,1028,1002,rejet,Rejet aigu cellulaire,critique,traitee,2026-06-08T10:00:00+01:00
 1039,1028,1002,rejet,Rejet aigu cellulaire,critique,traitee,2026-06-13T10:00:00+01:00
@@ -49,7 +49,7 @@ id_alerte,id_patient,id_medecin_traitant,type_alerte,message,niveau,statut,date_
 1048,1029,1006,rejet,Rejet humoral,critique,traitee,2026-09-19T10:00:00+01:00
 1049,1029,1006,rejet,Rejet humoral,critique,traitee,2026-09-28T10:00:00+01:00
 1050,1029,,rejet,Rejet humoral,critique,nouvelle,2026-10-09T10:00:00+01:00
-1051,1030,1004,complication,Hypertension resistante,attention,traitee,2026-06-14T10:00:00+01:00
+1051,1030,1004,complication,Hypertension résistante,attention,traitee,2026-06-14T10:00:00+01:00
 1052,1033,1001,complication,Surcharge hydrique,attention,traitee,2025-06-10T10:00:00+01:00
 1053,1036,,infection,Infection respiratoire,attention,nouvelle,2026-10-30T10:00:00+01:00
 1054,1039,1005,rejet,Rejet aigu cellulaire,critique,traitee,2018-05-25T10:00:00+01:00
@@ -59,13 +59,13 @@ id_alerte,id_patient,id_medecin_traitant,type_alerte,message,niveau,statut,date_
 1058,1041,1006,variation_creatinine,Créatinine 25.6 % par rapport à la référence,info,traitee,2024-12-23T10:00:00+01:00
 1059,1044,1001,variation_creatinine,Créatinine 20.5 % par rapport à la référence,info,traitee,2026-01-01T10:00:00+01:00
 1060,1044,1001,rejet,Rejet aigu cellulaire,critique,traitee,2026-01-11T10:00:00+01:00
-1061,1048,1002,complication,Toxicite calcineurines,attention,traitee,2025-08-16T10:00:00+01:00
+1061,1048,1002,complication,Toxicité calcineurines,attention,traitee,2025-08-16T10:00:00+01:00
 1062,1050,1005,rejet,Rejet aigu cellulaire,critique,traitee,2025-10-13T10:00:00+01:00
 1063,1050,1005,rejet,Rejet aigu cellulaire,critique,traitee,2025-10-24T10:00:00+01:00
-1064,1051,1003,infection,Gastro enterite,attention,traitee,2024-03-27T10:00:00+01:00
-1065,1051,1003,complication,Toxicite calcineurines,attention,traitee,2025-03-24T10:00:00+01:00
-1066,1054,1003,complication,Hypertension resistante,attention,traitee,2024-08-13T10:00:00+01:00
-1067,1054,1003,complication,Hypertension resistante,attention,traitee,2025-02-14T10:00:00+01:00
+1064,1051,1003,infection,Gastro entérite,attention,traitee,2024-03-27T10:00:00+01:00
+1065,1051,1003,complication,Toxicité calcineurines,attention,traitee,2025-03-24T10:00:00+01:00
+1066,1054,1003,complication,Hypertension résistante,attention,traitee,2024-08-13T10:00:00+01:00
+1067,1054,1003,complication,Hypertension résistante,attention,traitee,2025-02-14T10:00:00+01:00
 1068,1054,1003,complication,Surcharge hydrique,attention,traitee,2025-12-25T10:00:00+01:00
 1069,1055,1006,rejet,Rejet aigu cellulaire,critique,traitee,2021-05-05T10:00:00+01:00
 1070,1055,1006,rejet,Rejet aigu cellulaire,critique,traitee,2021-05-18T10:00:00+01:00
@@ -75,7 +75,7 @@ id_alerte,id_patient,id_medecin_traitant,type_alerte,message,niveau,statut,date_
 1074,1060,1006,infection,Infection respiratoire,attention,traitee,2023-06-18T10:00:00+01:00
 1075,1060,1006,infection,Infection urinaire,attention,traitee,2025-09-06T10:00:00+01:00
 1076,1060,1006,infection,Infection urinaire,attention,traitee,2025-09-13T10:00:00+01:00
-1077,1061,1003,complication,Anemie post greffe,attention,traitee,2022-11-08T10:00:00+01:00
+1077,1061,1003,complication,Anémie post greffe,attention,traitee,2022-11-08T10:00:00+01:00
 1078,1062,1003,rejet,Rejet aigu cellulaire,critique,traitee,2026-07-05T10:00:00+01:00
 1079,1062,1003,rejet,Rejet aigu cellulaire,critique,traitee,2026-07-09T10:00:00+01:00
 1080,1063,1003,infection,Infection urinaire,attention,traitee,2026-07-17T10:00:00+01:00
@@ -84,14 +84,14 @@ id_alerte,id_patient,id_medecin_traitant,type_alerte,message,niveau,statut,date_
 1083,1063,1003,rejet,Rejet humoral,critique,traitee,2026-08-28T10:00:00+01:00
 1084,1063,1003,rejet,Rejet humoral,critique,traitee,2026-09-14T10:00:00+01:00
 1085,1068,1001,infection,Infection urinaire,attention,traitee,2022-07-06T10:00:00+01:00
-1086,1068,1001,complication,Toxicite calcineurines,attention,traitee,2024-12-08T10:00:00+01:00
+1086,1068,1001,complication,Toxicité calcineurines,attention,traitee,2024-12-08T10:00:00+01:00
 1087,1070,1006,variation_creatinine,Créatinine 31.6 % par rapport à la référence,info,traitee,2021-09-14T10:00:00+01:00
-1088,1070,1006,complication,Stenose artere renale,attention,traitee,2022-04-08T10:00:00+01:00
-1089,1070,1006,complication,Stenose artere renale,attention,traitee,2022-04-20T10:00:00+01:00
-1090,1071,1004,infection,Peritonite,attention,traitee,2024-10-21T10:00:00+01:00
+1088,1070,1006,complication,Sténose artère rénale,attention,traitee,2022-04-08T10:00:00+01:00
+1089,1070,1006,complication,Sténose artère rénale,attention,traitee,2022-04-20T10:00:00+01:00
+1090,1071,1004,infection,Péritonite,attention,traitee,2024-10-21T10:00:00+01:00
 1091,1075,1004,rejet,Rejet aigu cellulaire,critique,traitee,2024-08-12T10:00:00+01:00
-1092,1078,1006,complication,Toxicite calcineurines,attention,traitee,2021-08-02T10:00:00+01:00
-1093,1078,1006,complication,Toxicite calcineurines,attention,traitee,2021-08-17T10:00:00+01:00
+1092,1078,1006,complication,Toxicité calcineurines,attention,traitee,2021-08-02T10:00:00+01:00
+1093,1078,1006,complication,Toxicité calcineurines,attention,traitee,2021-08-17T10:00:00+01:00
 1094,1080,1006,infection,Infection respiratoire,attention,traitee,2017-08-04T10:00:00+01:00
 1095,1080,1006,rejet,Rejet aigu cellulaire,critique,traitee,2017-08-28T10:00:00+01:00
 1096,1080,1006,rejet,Rejet aigu cellulaire,critique,traitee,2017-09-09T10:00:00+01:00
@@ -100,21 +100,21 @@ id_alerte,id_patient,id_medecin_traitant,type_alerte,message,niveau,statut,date_
 1099,1080,1006,rejet,Rejet humoral,critique,traitee,2018-05-08T10:00:00+01:00
 1100,1080,1006,rejet,Rejet humoral,critique,traitee,2018-05-12T10:00:00+01:00
 1101,1080,1006,rejet,Rejet humoral,critique,traitee,2018-05-22T10:00:00+01:00
-1102,1080,1006,complication,Hyperkaliemie persistante,attention,traitee,2019-02-06T10:00:00+01:00
-1103,1080,1006,complication,Hyperkaliemie persistante,attention,traitee,2019-04-19T10:00:00+01:00
-1104,1080,1006,complication,Hyperkaliemie persistante,attention,traitee,2019-05-08T10:00:00+01:00
+1102,1080,1006,complication,Hyperkaliémie persistante,attention,traitee,2019-02-06T10:00:00+01:00
+1103,1080,1006,complication,Hyperkaliémie persistante,attention,traitee,2019-04-19T10:00:00+01:00
+1104,1080,1006,complication,Hyperkaliémie persistante,attention,traitee,2019-05-08T10:00:00+01:00
 1105,1080,1006,variation_creatinine,Créatinine 17.1 % par rapport à la référence,info,traitee,2019-09-05T10:00:00+01:00
 1106,1080,1006,rejet,Rejet humoral,critique,traitee,2019-09-15T10:00:00+01:00
 1107,1080,1006,rejet,Rejet humoral,critique,traitee,2019-09-30T10:00:00+01:00
-1108,1080,1006,complication,Anemie post greffe,attention,traitee,2020-05-08T10:00:00+01:00
-1109,1080,1006,complication,Anemie post greffe,attention,traitee,2020-07-11T10:00:00+01:00
+1108,1080,1006,complication,Anémie post greffe,attention,traitee,2020-05-08T10:00:00+01:00
+1109,1080,1006,complication,Anémie post greffe,attention,traitee,2020-07-11T10:00:00+01:00
 1110,1080,1006,infection,Infection respiratoire,attention,traitee,2020-10-24T10:00:00+01:00
 1111,1080,1006,infection,Infection urinaire,attention,traitee,2021-03-05T10:00:00+01:00
 1112,1080,1006,infection,Infection respiratoire,attention,traitee,2021-08-10T10:00:00+01:00
-1113,1080,1006,infection,Gastro enterite,attention,traitee,2022-06-06T10:00:00+01:00
+1113,1080,1006,infection,Gastro entérite,attention,traitee,2022-06-06T10:00:00+01:00
 1114,1080,1006,infection,Infection urinaire,attention,traitee,2023-01-15T10:00:00+01:00
 1115,1080,1006,infection,Infection urinaire,attention,traitee,2023-01-23T10:00:00+01:00
-1116,1080,1006,infection,Gastro enterite,attention,traitee,2023-05-23T10:00:00+01:00
+1116,1080,1006,infection,Gastro entérite,attention,traitee,2023-05-23T10:00:00+01:00
 1117,1080,1006,variation_creatinine,Créatinine -9.4 % par rapport à la référence,info,traitee,2023-07-12T10:00:00+01:00
 1118,1080,1006,rejet,Rejet humoral,critique,traitee,2024-04-16T10:00:00+01:00
 1119,1080,1006,rejet,Rejet humoral,critique,traitee,2024-04-24T10:00:00+01:00

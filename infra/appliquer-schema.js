@@ -1,4 +1,4 @@
-// Applique le schéma SQL (sql/01_schema.sql) sur une base Docmadi.
+// Applique le schéma SQL (sql/01_schema.sql) puis les migrations sql/NN_*.sql sur une base Docmadi.
 //
 // Usage (depuis le dossier infra/) :
 //   node appliquer-schema.js docmadi_test            -> crée les tables sur la base de test
@@ -39,6 +39,51 @@ for (const v of ['PGHOST', 'PGUSER', 'PGPASSWORD']) {
 
 const lireSql = (fichier) => fs.readFileSync(path.join(__dirname, 'sql', fichier), 'utf8');
 
+// Migrations : fichiers sql/NN_nom.sql avec NN >= 02, appliqués une seule fois, dans l'ordre.
+// Plages réservées pour éviter les collisions : A = 10-19, B = 20-29, C = 30-39.
+// Une migration déjà appliquée ne doit JAMAIS être modifiée : on en écrit une nouvelle.
+const MIGRATION = /^(\d{2})_[a-z0-9_]+\.sql$/;
+const listerMigrations = () =>
+  fs.readdirSync(path.join(__dirname, 'sql'))
+    .filter((f) => MIGRATION.test(f) && Number(f.slice(0, 2)) >= 2)
+    .sort();
+
+async function appliquerMigrations(client) {
+  await client.query(`CREATE TABLE IF NOT EXISTS schema_migrations (
+    fichier     VARCHAR(100) PRIMARY KEY,
+    applique_le TIMESTAMPTZ NOT NULL DEFAULT now())`);
+  const { rows } = await client.query('SELECT fichier FROM schema_migrations');
+  const deja = new Set(rows.map((r) => r.fichier));
+  const aFaire = listerMigrations().filter((f) => !deja.has(f));
+
+  for (const fichier of aFaire) {
+    // Chaque migration est atomique : elle passe entièrement ou pas du tout.
+    await client.query('BEGIN');
+    try {
+      await client.query(lireSql(fichier));
+      await client.query('INSERT INTO schema_migrations (fichier) VALUES ($1)', [fichier]);
+      await client.query('COMMIT');
+      console.log(`Migration appliquée : ${fichier}`);
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw new Error(`migration ${fichier} : ${err.message}`);
+    }
+  }
+  if (!aFaire.length) console.log('Aucune nouvelle migration.');
+
+  // Le compte applicatif (api_prod / api_test) reçoit les droits sur les nouvelles tables.
+  // data_lecture n'en reçoit aucun automatiquement : chaque migration décide (données de santé seulement).
+  await client.query(`DO $$
+    DECLARE app TEXT := CASE current_database() WHEN 'docmadi' THEN 'api_prod' WHEN 'docmadi_test' THEN 'api_test' END;
+    BEGIN
+      IF app IS NOT NULL AND EXISTS (SELECT 1 FROM pg_roles WHERE rolname = app) THEN
+        EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO %I', app);
+        EXECUTE format('GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO %I', app);
+        EXECUTE format('REVOKE INSERT, UPDATE, DELETE ON schema_migrations FROM %I', app);
+      END IF;
+    END $$`);
+}
+
 (async () => {
   const client = new Client({
     host: process.env.PGHOST,
@@ -60,6 +105,7 @@ const lireSql = (fichier) => fs.readFileSync(path.join(__dirname, 'sql', fichier
     }
 
     await client.query(lireSql('01_schema.sql'));
+    await appliquerMigrations(client);
 
     const { rows } = await client.query(`
       SELECT c.relname AS table_name,

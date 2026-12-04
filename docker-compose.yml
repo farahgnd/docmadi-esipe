@@ -1,0 +1,27 @@
+# PostgreSQL LOCAL pour développer et tester sans Azure (données fictives uniquement).
+# Démarrer : docker compose up -d   puis   node infra/seed-local.js
+# Arrêter  : docker compose down     (ajouter -v pour effacer les données)
+#
+# Sécurité : le port n'est ouvert que sur 127.0.0.1 et l'authentification "trust"
+# évite tout mot de passe dans le dépôt. Ne jamais utiliser cette configuration en ligne.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: docmadi-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - docmadi-db:/var/lib/postgresql/data
+      - ./infra/docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d docmadi_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  docmadi-db:

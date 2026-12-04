@@ -1,7 +1,7 @@
 id_medecin,id_user,nom,prenom,numero_rpps,specialite
-1001,1201,Martin,Claire,10000001001,nephrologie
-1002,1202,Bernard,Sami,10000001002,nephrologie
-1003,1203,Petit,Hélène,10000001003,nephrologie
-1004,1204,Durand,Omar,10000001004,nephrologie
-1005,1205,Leroy,Agnès,10000001005,nephrologie
-1006,1206,Moreau,Julien,10000001006,nephrologie
+1001,1201,Martin,Claire,10000001001,néphrologie
+1002,1202,Bernard,Sami,10000001002,néphrologie
+1003,1203,Petit,Hélène,10000001003,néphrologie
+1004,1204,Durand,Omar,10000001004,néphrologie
+1005,1205,Leroy,Agnès,10000001005,néphrologie
+1006,1206,Moreau,Julien,10000001006,néphrologie
