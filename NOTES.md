@@ -8,13 +8,14 @@
 - 2026-12-04 — SMS abandonné pour le MVP (numéro ACS payant) : e-mail seulement pour les liens et la MFA.
 - 2026-12-04 — Accents remis dans les CSV fictifs par `data/corriger-accents.py`. Les codes techniques (`nom_symptome`, `type_analyse`…) restent inchangés.
 - 2026-12-04 — Mot de passe oublié (A2) : `api/src/motdepasse.js` + migration `10_jeton_usage_unique.sql`. Lien 30 min à usage unique, puis code à 6 chiffres par e-mail (HMAC avec JWT_SECRET, 5 essais). Validation commune extraite dans `api/src/validation.js`. En local sans ACS : `MAIL_DEBUG=1` affiche lien et code dans la console.
+- 2026-12-04 — Saisie patient (B2) : `api/src/saisies.js` (référentiel aux codes du moteur, une saisie par jour qui remplace, jour en Europe/Paris). `analyse` vaut `null` tant que le moteur (C3) n'est pas branché.
 
 ## Bugs résolus
 
 ## À faire
-- Écrans patient : « Enregistrer » ne fait rien dans `front/src/pages/patient/Entry.jsx` et `Profile.jsx`, et l'accueil affiche « Prénom » en dur (`Dashboard.jsx:10`).
-- Le formulaire de saisie n'a pas les codes symptômes du moteur (`backend/backend_anomalies/config.py`, `SYMPTOMES_POIDS`).
+- Écrans patient : « Enregistrer » ne fait rien dans `Profile.jsx`, et l'accueil affiche « Prénom » en dur (`Dashboard.jsx:10`).
 - Le compte `patient.demo` n'a aucune donnée : lui créer un historique fictif.
 - La base de prod contient des adresses e-mail réelles (comptes de test de l'équipe) : à remplacer par `@exemple.test`, en accord avec Farah.
 - Révoquer les 2 jetons GitHub exposés dans la conversation du 04/12.
 - Appliquer les futures migrations sur Azure : il faut le compte `farah_admin` (ou Farah).
+- Les libellés patients des 16 symptômes (`api/src/saisies.js`) sont à faire valider par l'équipe médicale (piste C).

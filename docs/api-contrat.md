@@ -78,9 +78,9 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | AU9 | POST | `/api/auth/resend-code` | public | A | à faire |
 | **Patient** | | | | | |
 | P1 | GET | `/api/patient/tableau-de-bord` | patient | B | à faire |
-| P2 | GET | `/api/patient/referentiel` | patient | B (liste fournie par C) | à faire |
-| P3 | POST | `/api/patient/saisies` | patient | B (appel moteur : C) | à faire |
-| P4 | GET | `/api/patient/saisies` | patient | B | à faire |
+| P2 | GET | `/api/patient/referentiel` | patient | B (liste fournie par C) | fait |
+| P3 | POST | `/api/patient/saisies` | patient | B (appel moteur : C) | fait |
+| P4 | GET | `/api/patient/saisies` | patient | B | fait |
 | P5 | GET | `/api/patient/mesures` | patient | B | à faire |
 | P6 | GET | `/api/patient/traitements` | patient | B | à faire |
 | P7 | POST | `/api/patient/prises/:id` | patient | B | à faire |
@@ -295,7 +295,7 @@ Pas de corps. **204**. Le front efface le jeton (pas de liste noire côté serve
 
 Journal : `activation_compte`.
 
-### AU6 — `POST /api/auth/forgot-password` · public · à faire
+### AU6 — `POST /api/auth/forgot-password` · public · fait (A2)
 
 | Champ | Type | Contraintes |
 | --- | --- | --- |
@@ -317,7 +317,7 @@ seule son empreinte SHA-256 est stockée, valable 30 min, usage unique) et envoi
 
 Journal : `demande_reinitialisation` (avec `id_user` seulement si le compte existe).
 
-### AU7 — `POST /api/auth/reset-password` · public · à faire
+### AU7 — `POST /api/auth/reset-password` · public · fait (A2)
 
 Étape 1 de `/reinitialiser/:token` : on choisit le nouveau mot de passe, il n'est **pas encore** appliqué.
 
@@ -340,7 +340,7 @@ Effet : le mot de passe haché est mis en attente avec le jeton ; un code à 6 c
 | 404 | `"Ce lien n'est pas valable : il a expiré ou a déjà été utilisé."` |
 | 429 | limiteur `limiteMotDePasse` |
 
-### AU8 — `POST /api/auth/verify-code` · public · à faire
+### AU8 — `POST /api/auth/verify-code` · public · fait (A2)
 
 Sert à deux parcours, reconnus par le type de jeton envoyé :
 
@@ -363,7 +363,7 @@ Sert à deux parcours, reconnus par le type de jeton envoyé :
 
 Journal : `reinitialisation_mdp` ou `connexion` (`succes` / `echec`).
 
-### AU9 — `POST /api/auth/resend-code` · public · à faire
+### AU9 — `POST /api/auth/resend-code` · public · fait (A2)
 
 Bouton « Renvoyer le code » de `ResetPassword.jsx` (et de l'écran de double authentification).
 
@@ -418,7 +418,7 @@ Page d'accueil (UC07). Une seule requête pour tout l'écran.
 
 Erreurs : seulement 401 / 403.
 
-### P2 — `GET /api/patient/referentiel` · B (contenu fourni par C) · à faire
+### P2 — `GET /api/patient/referentiel` · B (contenu fourni par C) · fait (B2, sans moteur)
 
 Listes de la page de saisie : remplace la liste de symptômes codée en dur dans `Entry.jsx`.
 Les codes sont ceux du moteur de risque (`backend/backend_anomalies/config.py`, `SYMPTOMES_POIDS`).
@@ -446,7 +446,7 @@ Codes de symptômes du moteur : `douleur_site_greffon`, `baisse_diurese`, `fievr
 `douleur_site_catheter`, `tremblements`, `diarrhee`, `toux`, `nausees`, `fatigue`, `cephalees`.
 Les libellés patients sont à valider par l'équipe médicale (C).
 
-### P3 — `POST /api/patient/saisies` · B (appel au moteur : C) · à faire
+### P3 — `POST /api/patient/saisies` · B (appel au moteur : C) · fait (B2, sans moteur)
 
 Saisie du jour (UC08 symptômes + UC09 mesures). **Une saisie par patient et par jour** : un second envoi
 le même jour **complète ou remplace** les valeurs envoyées (même logique que `analyser_saisie` du moteur).
@@ -497,7 +497,7 @@ Si le moteur ne répond pas en 5 s, la saisie est **quand même enregistrée** e
 
 Journal : `saisie_patient`.
 
-### P4 — `GET /api/patient/saisies` · B · à faire
+### P4 — `GET /api/patient/saisies` · B · fait (B2, sans moteur)
 
 Pré-remplit le formulaire si le patient a déjà saisi aujourd'hui, et donne l'historique court.
 
