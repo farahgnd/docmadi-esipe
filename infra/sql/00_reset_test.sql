@@ -13,7 +13,7 @@ END $$;
 BEGIN;
 DROP TABLE IF EXISTS
     journal_acces, invitation, message, diffuser, contenu_educatif, alerte,
-    contenir, medicament, prescription, rendez_vous, resultat_biologique,
+    contenir, medicament, prescription, rendez_vous, creneau, resultat_biologique,
     symptome, mesure, consultation, dialyse, greffe, suivre,
     administrateur, medecin, dossier_medical, patient, utilisateur, schema_migrations
 CASCADE;
