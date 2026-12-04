@@ -122,10 +122,10 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | E7 | GET | `/api/education/faq` | patient, soignant | C | à faire |
 | **Administration** | | | | | |
 | AD1 | GET | `/api/admin/utilisateurs` | admin | A | existe |
-| AD2 | POST | `/api/admin/utilisateurs` | admin | A | existe |
+| AD2 | POST | `/api/admin/utilisateurs` (soignant : `patientIds[]` optionnel) | admin | A | fait |
 | AD3 | GET | `/api/admin/medecins` | admin | A | existe |
 | AD4 | GET | `/api/admin/utilisateurs/:id` | admin | A | fait |
-| AD5 | PUT | `/api/admin/utilisateurs/:id` | admin | A | fait |
+| AD5 | PUT | `/api/admin/utilisateurs/:id` (soignant : `patientIds[]`, 1 à 5 médecins par patient) | admin | A | fait |
 | AD6 | POST | `/api/admin/utilisateurs/:id/suspendre` | admin | A | fait |
 | AD7 | POST | `/api/admin/utilisateurs/:id/reactiver` | admin | A | fait |
 | AD8 | POST | `/api/admin/utilisateurs/:id/renvoyer-invitation` | admin | A | fait |
@@ -133,6 +133,7 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | AD10 | GET | `/api/admin/journaux` | admin | A | fait |
 | AD11 | GET | `/api/admin/journaux/export.csv` | admin | A | fait |
 | AD12 | GET | `/api/admin/stats` | admin | A | fait |
+| AD12b | GET | `/api/admin/patients` → `[{id, nom, prenom, nbMedecins}]` | admin | A | fait |
 | AD13 | GET | `/api/admin/securite` | admin | A | à faire |
 | AD14 | PUT | `/api/admin/securite` | admin | A | à faire |
 | AD15 | GET | `/api/admin/securite/etat` | admin | A | à faire |

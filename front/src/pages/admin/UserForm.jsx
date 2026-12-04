@@ -4,18 +4,19 @@ import { UserRound, Mail, Smartphone, Building2, ShieldCheck, Save, ArrowLeft, I
 import { PageHeader, Card } from "../../components/Ui.jsx";
 import { Field } from "../../components/Field.jsx";
 import InvitationEnvoyee from "../../components/InvitationEnvoyee.jsx";
+import PatientPicker from "../../components/PatientPicker.jsx";
 import UserEdit from "./UserEdit.jsx";
 import { apiFetch } from "../../api/client.js";
 
 /**
  * CRÉER / MODIFIER UN COMPTE (UC45)
  * Création : POST /api/admin/utilisateurs -> compte inactif + lien d'activation envoyé par e-mail.
- *   Soignant : { role: "soignant", prenom, nom, email, telephone?, rpps?, specialite? }
+ *   Soignant : { role: "soignant", prenom, nom, email, telephone?, rpps?, specialite?, patientIds? }
  *   Patient  : { role: "patient",  prenom, nom, email, telephone?, dateNaissance?, idMedecin }
  * La personne active son compte avec le lien (/inscription/:token) puis arrive sur la connexion.
  * Modification : voir UserEdit.jsx.
  */
-const VIDE = { role: "soignant", prenom: "", nom: "", email: "", telephone: "", rpps: "", specialite: "", dateNaissance: "", idMedecin: "" };
+const VIDE = { role: "soignant", prenom: "", nom: "", email: "", telephone: "", rpps: "", specialite: "", dateNaissance: "", idMedecin: "", patientIds: [] };
 
 export default function UserForm() {
   const { id } = useParams();
@@ -40,7 +41,7 @@ export default function UserForm() {
     try {
       const commun = { role: f.role, prenom: f.prenom, nom: f.nom, email: f.email, telephone: f.telephone };
       const body = f.role === "soignant"
-        ? { ...commun, rpps: f.rpps, specialite: f.specialite }
+        ? { ...commun, rpps: f.rpps, specialite: f.specialite, patientIds: f.patientIds }
         : { ...commun, dateNaissance: f.dateNaissance, idMedecin: f.idMedecin };
       setResultat(await apiFetch("/api/admin/utilisateurs", { method: "POST", body }));
     } catch (err) {
@@ -103,6 +104,7 @@ export default function UserForm() {
               <Field label="Numéro RPPS (facultatif)" icon={IdCard} value={f.rpps} onChange={set("rpps")} inputMode="numeric" maxLength={11} hint="11 chiffres, fictif pour le projet." />
               <Field label="Service / spécialité" icon={Building2} value={f.specialite} onChange={set("specialite")} placeholder="ex. Néphrologie – transplantation" />
             </div>
+            <PatientPicker value={f.patientIds} onChange={(ids) => setF({ ...f, patientIds: ids })} />
           </Card>
         ) : (
           <Card icon={Stethoscope} title="Suivi médical">

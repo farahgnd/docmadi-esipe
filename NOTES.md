@@ -21,6 +21,8 @@
 - 2026-12-04 — Notifications (B6) : `api/src/notifications.js`, migration `22_notification.sql` (table ajoutée à `TABLES_SENSIBLES`). Rappels créés à la demande (clé unique, jamais de doublon) tant que le job de nuit C4 n'existe pas. Notifications aussi créées par la messagerie et par la décision du médecin sur un rendez-vous.
 - 2026-12-04 — Historique fictif récent de `patient.demo` : `infra/simuler-historique.js` (relançable, une transaction, comptes de démo seulement), ajouté à `seed-local.js`.
 
+- 2026-12-04 : l'admin choisit les patients suivis d'un médecin (création et fiche, `api/src/admin.js` appliquerPatients, `front/src/components/PatientPicker.jsx`). Un patient garde 1 à 5 médecins.
+
 ## Bugs résolus
 - 2026-12-04 — Sur Azure, `infra/setup-environnements.js:85` donne par défaut la lecture de toute nouvelle table à `data_lecture` : `jeton_usage_unique` était lisible par l'équipe Data sur `docmadi_test`. `infra/appliquer-schema.js` retire maintenant ce droit à chaque exécution (liste `TABLES_SENSIBLES`, à compléter pour toute nouvelle table sensible).
 - 2026-12-04 — `front/src/components/OtpInput.jsx` : une saisie rapide ou le remplissage automatique du code ne gardait que le 1er chiffre (état périmé + `maxLength=1`). Les chiffres sont maintenant répartis dans les cases.

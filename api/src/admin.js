@@ -76,12 +76,85 @@ router.get('/medecins', async (req, res, next) => {
 // POST /api/admin/utilisateurs { role: "medecin"|"patient", prenom, nom, email, telephone?,
 //                               rpps?, specialite? (médecin), dateNaissance?, idMedecin (patient) }
 // -> crée le compte inactif et envoie le lien d'activation par e-mail.
+// GET /api/admin/patients -> [{ id, nom, prenom, nbMedecins }] : choix des patients d'un médecin (option A).
+router.get('/patients', async (req, res, next) => {
+  try {
+    const { rows } = await db.query(
+      `SELECT p.id_patient AS id, p.nom, p.prenom, count(s.id_medecin)::int AS "nbMedecins"
+       FROM patient p LEFT JOIN suivre s ON s.id_patient = p.id_patient
+       GROUP BY p.id_patient ORDER BY p.nom, p.prenom, p.id_patient`);
+    return res.json(rows);
+  } catch (err) {
+    return next(err);
+  }
+});
+
+const MAX_MEDECINS = 5; // un patient est suivi par 1 à 5 médecins
+
+// Liste d'identifiants de patients envoyée par le front : [] accepté, doublons et valeurs invalides refusés.
+function lirePatientIds(v) {
+  if (!Array.isArray(v) || v.length > 2000) return null;
+  const ids = v.map((x) => (/^\d{1,9}$/.test(String(x)) ? Number(x) : null));
+  return ids.includes(null) || new Set(ids).size !== ids.length ? null : ids;
+}
+
+// Remplace la liste des patients suivis par un médecin, dans la transaction de client.
+// Refuse si un patient retiré n'aurait plus de médecin, ou si un patient ajouté en a déjà 5.
+// Renvoie null (succès) ou un message d'erreur.
+async function appliquerPatients(client, idMedecin, ids) {
+  const existants = await client.query('SELECT id_patient FROM patient WHERE id_patient = ANY($1::int[])', [ids]);
+  if (existants.rowCount !== ids.length) return 'Patient introuvable.';
+  const { rows: seuls } = await client.query(
+    `SELECT p.prenom, p.nom FROM suivre s JOIN patient p ON p.id_patient = s.id_patient
+     WHERE s.id_medecin = $1 AND NOT (s.id_patient = ANY($2::int[]))
+       AND NOT EXISTS (SELECT 1 FROM suivre s2 WHERE s2.id_patient = s.id_patient AND s2.id_medecin <> $1)
+     LIMIT 3`, [idMedecin, ids]);
+  if (seuls.length) {
+    return `Impossible de retirer ${seuls.map((x) => `${x.prenom} ${x.nom}`).join(', ')} : ce médecin est son seul médecin.`;
+  }
+  const { rows: pleins } = await client.query(
+    `SELECT p.prenom, p.nom FROM patient p
+     WHERE p.id_patient = ANY($2::int[])
+       AND NOT EXISTS (SELECT 1 FROM suivre s WHERE s.id_patient = p.id_patient AND s.id_medecin = $1)
+       AND (SELECT count(*) FROM suivre s WHERE s.id_patient = p.id_patient) >= ${MAX_MEDECINS}
+     LIMIT 3`, [idMedecin, ids]);
+  if (pleins.length) {
+    return `${pleins.map((x) => `${x.prenom} ${x.nom}`).join(', ')} : déjà suivi(e) par ${MAX_MEDECINS} médecins.`;
+  }
+  await client.query('DELETE FROM suivre WHERE id_medecin = $1 AND NOT (id_patient = ANY($2::int[]))', [idMedecin, ids]);
+  await client.query(
+    'INSERT INTO suivre (id_patient, id_medecin) SELECT unnest($2::int[]), $1 ON CONFLICT DO NOTHING', [idMedecin, ids]);
+  return null;
+}
+
 router.post('/utilisateurs', async (req, res, next) => {
   try {
     const body = { ...req.body, role: req.body?.role === 'soignant' ? 'medecin' : req.body?.role };
     const { erreur, donnees } = lireNouveauCompte(body);
     if (erreur) return res.status(400).json({ error: erreur });
+    let patientIds = [];
+    if (donnees.role === 'medecin' && req.body?.patientIds !== undefined) {
+      patientIds = lirePatientIds(req.body.patientIds);
+      if (!patientIds) return res.status(400).json({ error: 'Liste de patients invalide.' });
+    }
     const r = await creerCompteInvite(req, donnees, { idAdmin: req.idAdmin });
+    if (r.status === 201 && patientIds.length) {
+      // Le compte existe : on rattache ses patients (une erreur ici n'annule pas la création, elle est signalée).
+      const client = await db.pool.connect();
+      try {
+        await client.query('BEGIN');
+        const { rows: [m] } = await client.query('SELECT id_medecin FROM medecin WHERE id_user = $1', [r.body.id]);
+        const erreur = await appliquerPatients(client, m.id_medecin, patientIds);
+        await client.query(erreur ? 'ROLLBACK' : 'COMMIT');
+        r.body.patientsSuivis = erreur ? 0 : patientIds.length;
+        if (erreur) r.body.avertissement = `Compte créé, mais patients non rattachés : ${erreur}`;
+      } catch (err) {
+        await client.query('ROLLBACK').catch(() => {});
+        throw err;
+      } finally {
+        client.release();
+      }
+    }
     return res.status(r.status).json(r.body);
   } catch (err) {
     return next(err);
@@ -130,7 +203,11 @@ async function lireCompte(idUser) {
   }
   if (r.id_medecin) {
     const n = await db.query('SELECT count(*)::int AS n FROM suivre WHERE id_medecin = $1', [r.id_medecin]);
-    compte.soignant = { rpps: r.numero_rpps ? r.numero_rpps.trim() : null, specialite: r.specialite, nbPatients: n.rows[0].n };
+    const ids = await db.query('SELECT id_patient FROM suivre WHERE id_medecin = $1 ORDER BY id_patient', [r.id_medecin]);
+    compte.soignant = {
+      rpps: r.numero_rpps ? r.numero_rpps.trim() : null, specialite: r.specialite, nbPatients: n.rows[0].n,
+      patientIds: ids.rows.map((x) => x.id_patient),
+    };
   }
   return compte;
 }
@@ -152,8 +229,8 @@ router.get('/utilisateurs/:id', chargerCompte, (req, res) => res.json(req.compte
 function lireModification(body, compte) {
   const b = body || {};
   const maj = {};
-  const permis = { soignant: ['rpps', 'specialite'], patient: ['telephone', 'dateNaissance', 'medecinIds'], admin: [] }[compte.role];
-  for (const champ of ['rpps', 'specialite', 'telephone', 'dateNaissance', 'medecinIds']) {
+  const permis = { soignant: ['rpps', 'specialite', 'patientIds'], patient: ['telephone', 'dateNaissance', 'medecinIds'], admin: [] }[compte.role];
+  for (const champ of ['rpps', 'specialite', 'telephone', 'dateNaissance', 'medecinIds', 'patientIds']) {
     if (b[champ] !== undefined && !permis.includes(champ)) return { erreur: `Champ non modifiable pour ce rôle : ${champ}.` };
   }
   if (b.role !== undefined) return { erreur: 'Le rôle ne se modifie pas : créez un autre compte.' };
@@ -193,6 +270,10 @@ function lireModification(body, compte) {
     }
     maj.dateNaissance = d || null;
   }
+  if (b.patientIds !== undefined) {
+    maj.patientIds = lirePatientIds(b.patientIds);
+    if (!maj.patientIds) return { erreur: 'Liste de patients invalide.' };
+  }
   if (b.medecinIds !== undefined) {
     const ids = Array.isArray(b.medecinIds) ? b.medecinIds.map(idValide) : [];
     if (!ids.length || ids.length > 5 || ids.includes(null) || new Set(ids).size !== ids.length) {
@@ -228,6 +309,14 @@ router.put('/utilisateurs/:id', chargerCompte, async (req, res, next) => {
                 specialite = CASE WHEN $5 THEN $6 ELSE specialite END
          WHERE id_user = $7`,
         [maj.nom ?? null, maj.prenom ?? null, 'rpps' in maj, maj.rpps ?? null, 'specialite' in maj, maj.specialite ?? null, c.id]);
+      if (maj.patientIds) {
+        const { rows: [m] } = await client.query('SELECT id_medecin FROM medecin WHERE id_user = $1', [c.id]);
+        const erreur = await appliquerPatients(client, m.id_medecin, maj.patientIds);
+        if (erreur) {
+          await client.query('ROLLBACK');
+          return res.status(400).json({ error: erreur });
+        }
+      }
     }
     if (c.role === 'patient') {
       const { rows: [p] } = await client.query(

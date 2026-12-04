@@ -25,6 +25,8 @@ export default function InvitationEnvoyee({ resultat, children }) {
           ? <>Compte créé. Le lien d'activation a été envoyé à <b>{resultat.email}</b> (valable 7 jours).</>
           : <>Compte créé pour <b>{resultat.email}</b>, mais l'e-mail n'a pas pu partir. Transmettez ce lien d'activation à la personne (valable 7 jours) :</>}
       </p>
+      {resultat.patientsSuivis > 0 && <p style={{ margin: 0 }}>{resultat.patientsSuivis} patient(s) rattaché(s) à ce médecin.</p>}
+      {resultat.avertissement && <p className="notice" role="alert" style={{ margin: 0 }}>{resultat.avertissement}</p>}
       <details open={!resultat.emailEnvoye} style={{ width: "100%" }}>
         <summary className="hint" style={{ cursor: "pointer" }}>Lien d'activation (si l'e-mail n'arrive pas)</summary>
         <input className="input" readOnly value={resultat.lien} onFocus={(e) => e.target.select()} aria-label="Lien d'activation" style={{ width: "100%", marginTop: 8 }} />

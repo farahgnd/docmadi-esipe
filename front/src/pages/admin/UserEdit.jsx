@@ -3,6 +3,7 @@ import { UserRound, Mail, Smartphone, Building2, Save, Ban, KeyRound, IdCard, Ca
 import { PageHeader, Card, Badge } from "../../components/Ui.jsx";
 import { Field } from "../../components/Field.jsx";
 import InvitationEnvoyee from "../../components/InvitationEnvoyee.jsx";
+import PatientPicker from "../../components/PatientPicker.jsx";
 import { apiFetch } from "../../api/client.js";
 
 /**
@@ -23,6 +24,7 @@ const versFormulaire = (c) => ({
   prenom: c.prenom, nom: c.nom, email: c.email, telephone: c.telephone || "",
   rpps: c.soignant?.rpps || "", specialite: c.soignant?.specialite || "",
   dateNaissance: c.patient?.dateNaissance || "", medecinIds: (c.patient?.medecins || []).map((m) => String(m.id)),
+  patientIds: c.soignant?.patientIds || [],
 });
 
 export default function UserEdit({ id, retour }) {
@@ -63,7 +65,7 @@ export default function UserEdit({ id, retour }) {
     e.preventDefault();
     const body = { prenom: f.prenom, nom: f.nom };
     if (["invite", "inactif"].includes(compte.statut)) body.email = f.email;
-    if (compte.role === "soignant") Object.assign(body, { rpps: f.rpps || null, specialite: f.specialite || null });
+    if (compte.role === "soignant") Object.assign(body, { rpps: f.rpps || null, specialite: f.specialite || null, patientIds: f.patientIds });
     if (compte.role === "patient") {
       Object.assign(body, { telephone: f.telephone || null, dateNaissance: f.dateNaissance || null, medecinIds: f.medecinIds.map(Number) });
     }
@@ -117,6 +119,7 @@ export default function UserEdit({ id, retour }) {
               <Field label="Numéro RPPS" icon={IdCard} value={f.rpps} onChange={set("rpps")} inputMode="numeric" maxLength={11} />
               <Field label="Service / spécialité" icon={Building2} value={f.specialite} onChange={set("specialite")} />
             </div>
+            <PatientPicker value={f.patientIds} onChange={(ids) => setF({ ...f, patientIds: ids })} />
           </Card>
         )}
         {compte.role === "patient" && (

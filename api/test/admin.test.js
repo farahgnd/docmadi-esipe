@@ -99,3 +99,36 @@ test('réinitialisation du mot de passe par l’admin : un lien est créé, rien
     `SELECT 1 FROM jeton_usage_unique WHERE id_user = $1 AND usage = 'reset' AND revoque_le IS NULL`, [j.medecin.idUser]);
   assert.equal(rowCount, 1);
 });
+
+test('option A : l’admin choisit les patients d’un médecin (fiche, création), avec garde-fous', async () => {
+  const liste = await api().get('/api/admin/patients').set(auth(j.admin));
+  assert.equal(liste.status, 200);
+  assert.ok(liste.body.some((p) => p.id === j.patient.idPatient && p.nbMedecins >= 1));
+
+  // L'autre médecin prend en plus le patient du premier : il le voit aussitôt, avec son dossier.
+  const fiche = await admin('get', `/${j.autreMedecin.idUser}`);
+  const ids = [...new Set([...fiche.body.soignant.patientIds, j.patient.idPatient])];
+  const r = await admin('put', `/${j.autreMedecin.idUser}`).send({ patientIds: ids });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.ok(r.body.soignant.patientIds.includes(j.patient.idPatient));
+  const vus = await api().get('/api/soignant/patients').set(auth(j.autreMedecin));
+  assert.ok(vus.body.some((p) => p.id === j.patient.idPatient));
+
+  // Retirer à un médecin le seul patient dont il est l'unique médecin : refusé.
+  const seul = await admin('put', `/${j.autreMedecin.idUser}`).send({ patientIds: [j.patient.idPatient] });
+  assert.equal(seul.status, 400);
+  assert.match(seul.body.error, /seul médecin/);
+
+  assert.equal((await admin('put', `/${j.autreMedecin.idUser}`).send({ patientIds: [999999999] })).status, 400);
+  assert.equal((await admin('put', `/${j.autreMedecin.idUser}`).send({ patientIds: [1, 1] })).status, 400);
+  assert.equal((await admin('put', `/${j.patient.idUser}`).send({ patientIds: [] })).status, 400, 'champ réservé aux soignants');
+
+  // Création d'un soignant avec un patient : rattaché dès la création.
+  const cree = await api().post('/api/admin/utilisateurs').set(auth(j.admin)).send({
+    role: 'soignant', prenom: 'Nouveau', nom: 'Testeur', email: `nouveau.${Date.now()}@test.local`, patientIds: [j.patient.idPatient],
+  });
+  assert.equal(cree.status, 201, JSON.stringify(cree.body));
+  assert.equal(cree.body.patientsSuivis, 1);
+  const nouveau = await admin('get', `/${cree.body.id}`);
+  assert.deepEqual(nouveau.body.soignant.patientIds, [j.patient.idPatient]);
+});
