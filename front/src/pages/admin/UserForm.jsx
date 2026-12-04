@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { UserRound, Mail, Smartphone, Building2, ShieldCheck, Save, Ban, KeyRound, Trash2, ArrowLeft, IdCard, CalendarDays, TriangleAlert, Stethoscope } from "lucide-react";
+import { UserRound, Mail, Smartphone, Building2, ShieldCheck, Save, ArrowLeft, IdCard, CalendarDays, TriangleAlert, Stethoscope } from "lucide-react";
 import { PageHeader, Card } from "../../components/Ui.jsx";
 import { Field } from "../../components/Field.jsx";
 import InvitationEnvoyee from "../../components/InvitationEnvoyee.jsx";
+import UserEdit from "./UserEdit.jsx";
 import { apiFetch } from "../../api/client.js";
 
 /**
@@ -12,7 +13,7 @@ import { apiFetch } from "../../api/client.js";
  *   Soignant : { role: "soignant", prenom, nom, email, telephone?, rpps?, specialite? }
  *   Patient  : { role: "patient",  prenom, nom, email, telephone?, dateNaissance?, idMedecin }
  * La personne active son compte avec le lien (/inscription/:token) puis arrive sur la connexion.
- * Modification (à venir) : GET + PUT /api/admin/utilisateurs/:id, suspendre, réinitialiser, supprimer.
+ * Modification : voir UserEdit.jsx.
  */
 const VIDE = { role: "soignant", prenom: "", nom: "", email: "", telephone: "", rpps: "", specialite: "", dateNaissance: "", idMedecin: "" };
 
@@ -54,7 +55,7 @@ export default function UserForm() {
   if (isNew && resultat) {
     return (
       <>
-        <PageHeader icon={UserRound} title="Compte créé" subtitle="La personne doit activer son compte avec le lien reçu." action={retour} />
+        <PageHeader icon={UserRound} title="Compte créé" subtitle="La personne doit activer son compte avec le lien reçu." action={retour} showBack={false} />
         <div style={{ maxWidth: 620 }}>
           <Card icon={Mail} title="Lien d'activation">
             <InvitationEnvoyee resultat={resultat}>
@@ -67,25 +68,11 @@ export default function UserForm() {
     );
   }
 
-  if (!isNew) {
-    return (
-      <>
-        <PageHeader icon={UserRound} title="Modifier le compte" subtitle="Rôle, droits et statut du compte." action={retour} />
-        <Card icon={Ban} title="Actions sur le compte" className="card-danger">
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <button className="btn btn-secondary"><KeyRound size={18} className="icon" /> Réinitialiser le mot de passe</button>
-            <button className="btn btn-secondary"><Ban size={18} className="icon" /> Suspendre</button>
-            <button className="btn btn-dark"><Trash2 size={18} /> Supprimer</button>
-          </div>
-          <p className="hint" style={{ marginTop: 12 }}>À venir. Toute action sera enregistrée dans le journal d'accès.</p>
-        </Card>
-      </>
-    );
-  }
+  if (!isNew) return <UserEdit id={id} retour={retour} />;
 
   return (
     <>
-      <PageHeader icon={UserRound} title="Nouveau compte" subtitle="Un lien d'activation sera envoyé par e-mail à l'utilisateur." action={retour} />
+      <PageHeader icon={UserRound} title="Nouveau compte" subtitle="Un lien d'activation sera envoyé par e-mail à l'utilisateur." action={retour} showBack={false} />
       {error && <div className="notice" role="alert"><TriangleAlert size={18} className="icon" /> {error}</div>}
 
       <form onSubmit={submit}>

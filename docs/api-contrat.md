@@ -124,12 +124,12 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | AD1 | GET | `/api/admin/utilisateurs` | admin | A | existe |
 | AD2 | POST | `/api/admin/utilisateurs` | admin | A | existe |
 | AD3 | GET | `/api/admin/medecins` | admin | A | existe |
-| AD4 | GET | `/api/admin/utilisateurs/:id` | admin | A | à faire |
-| AD5 | PUT | `/api/admin/utilisateurs/:id` | admin | A | à faire |
-| AD6 | POST | `/api/admin/utilisateurs/:id/suspendre` | admin | A | à faire |
-| AD7 | POST | `/api/admin/utilisateurs/:id/reactiver` | admin | A | à faire |
-| AD8 | POST | `/api/admin/utilisateurs/:id/renvoyer-invitation` | admin | A | à faire |
-| AD9 | POST | `/api/admin/utilisateurs/:id/reinitialiser-mot-de-passe` | admin | A | à faire |
+| AD4 | GET | `/api/admin/utilisateurs/:id` | admin | A | fait |
+| AD5 | PUT | `/api/admin/utilisateurs/:id` | admin | A | fait |
+| AD6 | POST | `/api/admin/utilisateurs/:id/suspendre` | admin | A | fait |
+| AD7 | POST | `/api/admin/utilisateurs/:id/reactiver` | admin | A | fait |
+| AD8 | POST | `/api/admin/utilisateurs/:id/renvoyer-invitation` | admin | A | fait |
+| AD9 | POST | `/api/admin/utilisateurs/:id/reinitialiser-mot-de-passe` | admin | A | fait |
 | AD10 | GET | `/api/admin/journaux` | admin | A | à faire |
 | AD11 | GET | `/api/admin/journaux/export.csv` | admin | A | à faire |
 | AD12 | GET | `/api/admin/stats` | admin | A | à faire |
@@ -1059,7 +1059,7 @@ Journal : `creation_compte_medecin` / `creation_compte_patient`.
 
 200 : `[ { "id": 2, "nom": "Durand", "prenom": "Paul", "specialite": "Néphrologie" } ]` (comptes actifs ou invités, triés par nom).
 
-### AD4 — `GET /api/admin/utilisateurs/:id` · A · à faire
+### AD4 — `GET /api/admin/utilisateurs/:id` · A · fait (A4)
 
 200 :
 ```json
@@ -1074,7 +1074,7 @@ Journal : `creation_compte_medecin` / `creation_compte_patient`.
 Soignant : `"soignant": { "rpps": "10000000001", "specialite": "Néphrologie", "nbPatients": 14 }`, `"patient": null`.
 Admin : les deux à `null`. 404 `"Utilisateur introuvable."`.
 
-### AD5 — `PUT /api/admin/utilisateurs/:id` · A · à faire
+### AD5 — `PUT /api/admin/utilisateurs/:id` · A · fait (A4)
 
 Champs absents = inchangés. Le **rôle** ne se modifie pas (créer un autre compte).
 
@@ -1097,7 +1097,7 @@ Champs absents = inchangés. Le **rôle** ne se modifie pas (créer un autre com
 
 Journal : `modification_compte`.
 
-### AD6 — `POST /api/admin/utilisateurs/:id/suspendre` · A · à faire
+### AD6 — `POST /api/admin/utilisateurs/:id/suspendre` · A · fait (A4)
 
 | Champ | Type | Contraintes |
 | --- | --- | --- |
@@ -1114,14 +1114,14 @@ ses jetons en cours sont refusés (voir § 11, `exigerConnexion`).
 
 Journal : `suspension_compte`.
 
-### AD7 — `POST /api/admin/utilisateurs/:id/reactiver` · A · à faire
+### AD7 — `POST /api/admin/utilisateurs/:id/reactiver` · A · fait (A4)
 
 Pas de corps. `suspendu` → `actif` (ou `inactif` si le compte n'a jamais été activé).
 200 : `{ "id": 58, "statut": "actif" }`. 404 ; 409 `"Ce compte n'est pas suspendu."`. Journal : `reactivation_compte`.
 
-### AD8 — `POST /api/admin/utilisateurs/:id/renvoyer-invitation` · A · à faire
+### AD8 — `POST /api/admin/utilisateurs/:id/renvoyer-invitation` · A · fait (A4)
 
-Pas de corps. Révoque l'invitation en cours (`revoquee`) et en crée une nouvelle (7 jours, nouveau jeton, nouvel e-mail).
+Pas de corps. Remplace le jeton de l'invitation (une seule par compte : `id_user_active` est UNIQUE) : l'ancien lien ne marche plus, le nouveau vaut 7 jours, nouvel e-mail.
 
 201 : `{ "id": 58, "email": "lea.martin@exemple.test", "emailEnvoye": true, "lien": "https://<front>/inscription/<token>" }`
 
@@ -1132,7 +1132,7 @@ Pas de corps. Révoque l'invitation en cours (`revoquee`) et en crée une nouvel
 
 Journal : `renvoi_invitation`.
 
-### AD9 — `POST /api/admin/utilisateurs/:id/reinitialiser-mot-de-passe` · A · à faire
+### AD9 — `POST /api/admin/utilisateurs/:id/reinitialiser-mot-de-passe` · A · fait (A4)
 
 Bouton « Réinitialiser le mot de passe » de `UserForm.jsx`. Pas de corps. L'admin ne voit ni ne choisit
 le mot de passe : un lien de réinitialisation (même mécanisme qu'AU6, puis AU7 / AU8) est envoyé à l'utilisateur.
@@ -1396,7 +1396,7 @@ les rendez-vous par la PR #10.
 | P8–P11, S7–S12 | table `creneau`, `rendez_vous.id_creneau`, statuts `demande` / `refuse` | B (PR #10) |
 | AU6–AU9, AD9 | table `verification_code` (`id_user`, `token_hash`, `type` = `reinitialisation` \| `mfa`, `code_hash`, `password_hash_attente`, `tentatives`, `date_expiration`, `date_utilisation`) | A |
 | AU1 (2FA), AD15 | `utilisateur.date_2fa_validee` (TIMESTAMPTZ) | A |
-| AD6 | `exigerConnexion` (ou une étape dédiée) vérifie que le compte est toujours `actif` à chaque requête, sinon 401 | A |
+| AD6 | `exigerConnexion` vérifie que le compte est toujours `actif` à chaque requête, sinon 401 — **fait** | A |
 | AD13–AD15 | table `parametre` (`cle` VARCHAR PK, `valeur` JSONB, `date_maj`) : réglages de sécurité, dernière sauvegarde | A |
 | AU1, AD14 | la durée du jeton et le limiteur lisent `parametre` (avec valeur par défaut si absente) | A |
 | P3, P4 | `symptome.date_saisie` ou table `saisie` (`id_patient`, `date`, `niveau_risque`, `date_analyse`, UNIQUE (`id_patient`, `date`)) pour retrouver la saisie du jour et son niveau | B (niveau : C) |

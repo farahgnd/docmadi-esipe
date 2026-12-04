@@ -66,10 +66,13 @@ function exigerConnexion(req, res, next) {
     // Le jeton d'étape de la double authentification (mfaToken) n'est PAS une session.
     if (p.etape || !p.role) return res.status(401).json({ error: 'Connexion requise.' });
     req.utilisateur = p;
-    return next();
   } catch {
     return res.status(401).json({ error: 'Session expirée, reconnectez-vous.' });
   }
+  // Un compte suspendu (ou supprimé) perd l'accès tout de suite, sans attendre la fin du jeton.
+  return db.query('SELECT statut_compte FROM utilisateur WHERE id_user = $1', [Number(req.utilisateur.sub)])
+    .then(({ rows }) => (rows[0]?.statut_compte === 'actif' ? next() : res.status(401).json({ error: 'Compte désactivé.' })))
+    .catch(next);
 }
 
 // Middleware : exige un rôle (« patient », « soignant » ou « admin »).

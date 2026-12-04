@@ -80,7 +80,7 @@ export default function Users() {
           >
             {visibles.map((u) => (
               <tr key={u.id}>
-                <td>{u.prenom} {u.nom}<div className="hint">{u.email}</div></td>
+                <td><Link to={`/admin/utilisateurs/${u.id}`}>{u.prenom} {u.nom}</Link><div className="hint">{u.email}</div></td>
                 <td><Badge tone="cyan">{ROLE[u.role]}</Badge></td>
                 <td>{u.service || "—"}</td>
                 <td><Badge tone={(STATUT[u.statut] || STATUT.inactif).tone}>{(STATUT[u.statut] || STATUT.inactif).label}</Badge></td>

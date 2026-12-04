@@ -76,6 +76,23 @@ async function transaction(fn) {
   }
 }
 
+// Révoque les liens précédents, crée un lien de 30 min et l'envoie. Renvoie true si l'e-mail est parti.
+// Utilisé par « mot de passe oublié » (AU6) et par l'admin (AD9).
+async function creerLienReinitialisation(req, idUser, email) {
+  const token = crypto.randomBytes(32).toString('base64url');
+  await transaction(async (client) => {
+    await client.query(
+      `UPDATE jeton_usage_unique SET revoque_le = now()
+       WHERE id_user = $1 AND usage = 'reset' AND utilise_le IS NULL AND revoque_le IS NULL`, [idUser]);
+    await client.query(
+      `INSERT INTO jeton_usage_unique (id_user, usage, token_hash, expire_le)
+       VALUES ($1, 'reset', $2, now() + make_interval(mins => $3))`, [idUser, empreinteJeton(token), DUREE_LIEN_MIN]);
+  });
+  const lien = `${adresseFront(req)}/reinitialiser/${token}`;
+  afficherEnLocal(`lien de réinitialisation : ${lien}`);
+  return envoyerLienReinitialisation({ email, lien });
+}
+
 // AU6 — POST /api/auth/forgot-password { email }
 router.post('/forgot-password', limiteMotDePasse, async (req, res, next) => {
   const email = texte(req.body?.email, 255).toLowerCase();
@@ -83,20 +100,7 @@ router.post('/forgot-password', limiteMotDePasse, async (req, res, next) => {
   try {
     const { rows } = await db.query(`SELECT id_user FROM utilisateur WHERE lower(email) = $1 AND statut_compte = 'actif'`, [email]);
     const idUser = rows[0]?.id_user ?? null;
-    if (idUser) {
-      const token = crypto.randomBytes(32).toString('base64url');
-      await transaction(async (client) => {
-        await client.query(
-          `UPDATE jeton_usage_unique SET revoque_le = now()
-           WHERE id_user = $1 AND usage = 'reset' AND utilise_le IS NULL AND revoque_le IS NULL`, [idUser]);
-        await client.query(
-          `INSERT INTO jeton_usage_unique (id_user, usage, token_hash, expire_le)
-           VALUES ($1, 'reset', $2, now() + make_interval(mins => $3))`, [idUser, empreinteJeton(token), DUREE_LIEN_MIN]);
-      });
-      const lien = `${adresseFront(req)}/reinitialiser/${token}`;
-      afficherEnLocal(`lien de réinitialisation : ${lien}`);
-      await envoyerLienReinitialisation({ email, lien });
-    }
+    if (idUser) await creerLienReinitialisation(req, idUser, email);
     await journaliser(req, idUser, 'demande_reinitialisation', 'succes');
     // Même réponse dans tous les cas : on ne révèle pas quelles adresses ont un compte.
     return res.json({ message: MESSAGE_DEMANDE });
@@ -188,4 +192,4 @@ router.post('/resend-code', limiteMotDePasse, async (req, res, next) => {
   }
 });
 
-module.exports = { router, empreinteCode };
+module.exports = { router, empreinteCode, creerLienReinitialisation };

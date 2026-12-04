@@ -11,6 +11,7 @@
 - 2026-12-04 — Saisie patient (B2) : `api/src/saisies.js` (référentiel aux codes du moteur, une saisie par jour qui remplace, jour en Europe/Paris). `analyse` vaut `null` tant que le moteur (C3) n'est pas branché.
 - 2026-12-04 — Accueil et courbes patient (B3) : `api/src/suivi.js` + `Dashboard.jsx` et `Results.jsx` (recharts). L'état du jour vient des alertes ouvertes du jour tant que le moteur n'est pas branché ; `prisesDuJour` vaut `null` jusqu'à B4. Courbes en bleu `#257de0` et orange `#f47230` (palette validée daltonisme), car la charte est trop terne pour des lignes.
 - 2026-12-04 — MFA (A3) : branche `etape5/double-authentification` d'Abdel-Aziz intégrée telle quelle (code à 5 chiffres, routes `verifier-code` / `renvoyer-code`, table `code_connexion` dans `01_schema.sql`). Tests automatisés : `api/test/mfa.test.js`. Le contrat suit ce choix.
+- 2026-12-04 — Gestion des comptes admin (A4) : routes AD4 à AD9 dans `api/src/admin.js`, écran `front/src/pages/admin/UserEdit.jsx`. `exigerConnexion` (`api/src/auth.js`) relit `statut_compte` à chaque requête : une suspension coupe la session tout de suite. Pas de suppression de compte (données de santé à conserver).
 
 ## Bugs résolus
 - 2026-12-04 — `front/src/components/OtpInput.jsx` : une saisie rapide ou le remplissage automatique du code ne gardait que le 1er chiffre (état périmé + `maxLength=1`). Les chiffres sont maintenant répartis dans les cases.

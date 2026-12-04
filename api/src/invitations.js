@@ -119,6 +119,34 @@ async function creerCompteInvite(req, d, invitePar) {
   return { status: 201, body: { id: idUser, email: d.email, emailEnvoye, lien } };
 }
 
+// AD8 — nouveau lien d'activation pour un compte pas encore activé (l'ancien lien ne marche plus).
+// Une seule invitation par compte (id_user_active UNIQUE) : on la met à jour. Renvoie { status, body }.
+async function renouvelerInvitation(req, idUser, invitePar) {
+  const { rows } = await db.query(
+    `SELECT u.email, u.role, u.statut_compte, COALESCE(m.prenom, p.prenom, '') AS prenom
+     FROM utilisateur u LEFT JOIN medecin m ON m.id_user = u.id_user LEFT JOIN patient p ON p.id_user = u.id_user
+     WHERE u.id_user = $1`, [idUser]);
+  const u = rows[0];
+  if (!u) return { status: 404, body: { error: 'Utilisateur introuvable.' } };
+  if (u.statut_compte === 'suspendu') return { status: 409, body: { error: 'Ce compte est suspendu.' } };
+  if (u.statut_compte !== 'inactif') return { status: 409, body: { error: 'Ce compte est déjà activé.' } };
+  const token = crypto.randomBytes(32).toString('base64url');
+  const maj = await db.query(
+    `UPDATE invitation SET token_hash = $1, date_envoi = now(), date_expiration = now() + make_interval(days => $2),
+            statut = 'envoyee', email_destinataire = $3
+     WHERE id_user_active = $4`, [empreinteJeton(token), DUREE_JOURS, u.email, idUser]);
+  if (!maj.rowCount) {
+    await db.query(
+      `INSERT INTO invitation (id_admin, id_medecin, id_user_active, email_destinataire, token_hash, date_expiration)
+       VALUES ($1, $2, $3, $4, $5, now() + make_interval(days => $6))`,
+      [invitePar.idAdmin || null, invitePar.idMedecin || null, idUser, u.email, empreinteJeton(token), DUREE_JOURS]);
+  }
+  const lien = `${adresseFront(req)}/inscription/${token}`;
+  const emailEnvoye = await envoyerInvitation({ email: u.email, prenom: u.prenom, role: u.role, lien });
+  await journaliser(req, Number(req.utilisateur.sub), 'renvoi_invitation', 'succes');
+  return { status: 201, body: { id: idUser, email: u.email, emailEnvoye, lien } };
+}
+
 // --- Routes publiques : vérifier le lien, activer le compte --------------------
 const router = express.Router();
 
@@ -187,4 +215,4 @@ router.post('/activer', limiteActivation, async (req, res, next) => {
   }
 });
 
-module.exports = { router, lireNouveauCompte, creerCompteInvite };
+module.exports = { router, lireNouveauCompte, creerCompteInvite, renouvelerInvitation };
