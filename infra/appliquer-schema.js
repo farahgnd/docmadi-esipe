@@ -37,6 +37,12 @@ for (const v of ['PGHOST', 'PGUSER', 'PGPASSWORD']) {
   if (!process.env[v]) arreter(`la variable ${v} est vide dans infra/.env.`);
 }
 
+// Tables jamais lisibles par l'équipe Data (data_lecture) : identité, comptes, secrets, messages, journaux.
+const TABLES_SENSIBLES = [
+  'utilisateur', 'patient', 'medecin', 'administrateur', 'message', 'invitation', 'journal_acces',
+  'code_connexion', 'jeton_usage_unique', 'schema_migrations',
+];
+
 const lireSql = (fichier) => fs.readFileSync(path.join(__dirname, 'sql', fichier), 'utf8');
 
 // Migrations : fichiers sql/NN_nom.sql avec NN >= 02, appliqués une seule fois, dans l'ordre.
@@ -72,14 +78,25 @@ async function appliquerMigrations(client) {
   if (!aFaire.length) console.log('Aucune nouvelle migration.');
 
   // Le compte applicatif (api_prod / api_test) reçoit les droits sur les nouvelles tables.
-  // data_lecture n'en reçoit aucun automatiquement : chaque migration décide (données de santé seulement).
+  // Attention : sur Azure, setup-environnements.js donne PAR DÉFAUT la lecture de toute nouvelle table
+  // à data_lecture. On la retire donc ici, à chaque exécution, sur les tables sensibles (identité,
+  // comptes, secrets, messages, journaux). Toute nouvelle table sensible doit être ajoutée à TABLES_SENSIBLES.
   await client.query(`DO $$
-    DECLARE app TEXT := CASE current_database() WHEN 'docmadi' THEN 'api_prod' WHEN 'docmadi_test' THEN 'api_test' END;
+    DECLARE
+      app TEXT := CASE current_database() WHEN 'docmadi' THEN 'api_prod' WHEN 'docmadi_test' THEN 'api_test' END;
+      t TEXT;
     BEGIN
       IF app IS NOT NULL AND EXISTS (SELECT 1 FROM pg_roles WHERE rolname = app) THEN
         EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO %I', app);
         EXECUTE format('GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO %I', app);
         EXECUTE format('REVOKE INSERT, UPDATE, DELETE ON schema_migrations FROM %I', app);
+      END IF;
+      IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'data_lecture') THEN
+        FOREACH t IN ARRAY ARRAY[${TABLES_SENSIBLES.map((x) => `'${x}'`).join(', ')}] LOOP
+          IF to_regclass('public.' || t) IS NOT NULL THEN
+            EXECUTE format('REVOKE ALL ON %I FROM data_lecture', t);
+          END IF;
+        END LOOP;
       END IF;
     END $$`);
 }

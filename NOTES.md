@@ -14,6 +14,7 @@
 - 2026-12-04 — Gestion des comptes admin (A4) : routes AD4 à AD9 dans `api/src/admin.js`, écran `front/src/pages/admin/UserEdit.jsx`. `exigerConnexion` (`api/src/auth.js`) relit `statut_compte` à chaque requête : une suspension coupe la session tout de suite. Pas de suppression de compte (données de santé à conserver).
 
 ## Bugs résolus
+- 2026-12-04 — Sur Azure, `infra/setup-environnements.js:85` donne par défaut la lecture de toute nouvelle table à `data_lecture` : `jeton_usage_unique` était lisible par l'équipe Data sur `docmadi_test`. `infra/appliquer-schema.js` retire maintenant ce droit à chaque exécution (liste `TABLES_SENSIBLES`, à compléter pour toute nouvelle table sensible).
 - 2026-12-04 — `front/src/components/OtpInput.jsx` : une saisie rapide ou le remplissage automatique du code ne gardait que le 1er chiffre (état périmé + `maxLength=1`). Les chiffres sont maintenant répartis dans les cases.
 
 ## À faire
@@ -21,7 +22,7 @@
 - Le compte `patient.demo` n'a aucune donnée : lui créer un historique fictif.
 - La base de prod contient des adresses e-mail réelles (comptes de test de l'équipe) : à remplacer par `@exemple.test`, en accord avec Farah.
 - Révoquer les 2 jetons GitHub exposés dans la conversation du 04/12.
-- Appliquer les futures migrations sur Azure : il faut le compte `farah_admin` (ou Farah).
+- Migrations Azure : `docmadi_test` à jour (04/12, par Raiyan avec `farah_admin`). `docmadi` (prod) : à faire avec l'accord de Farah, avant de déployer la nouvelle API.
 - Les libellés patients des 16 symptômes (`api/src/saisies.js`) sont à faire valider par l'équipe médicale (piste C).
 - Pousser sur `farahgnd/docmadi-esipe` : le compte Raiyzox n'a pas le droit d'écriture (403). Demander à Farah un accès « Write », ou passer par un fork + PR.
 - Mise en ligne de la MFA : créer la table `code_connexion` en prod AVANT de déployer l'API, sinon plus personne ne peut se connecter.
