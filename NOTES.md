@@ -16,13 +16,14 @@
 - 2026-12-04 — Journaux d'accès, export CSV et statistiques admin (A5/A6) : `api/src/journaux.js` (monté dans `admin.js`), migration `11_index_journal.sql`. Export CSV : BOM + `;`, cellules commençant par `= + - @` neutralisées (injection de formule Excel), téléchargement par `fetch` avec en-tête (`apiDownload` dans `front/src/api/client.js`), jamais le jeton dans l'URL. « Saisies par jour » = patients ayant une mesure ou un symptôme ce jour-là.
 - 2026-12-04 — Reste à faire et répartition à 2 : `docs/plan.md`.
 - 2026-12-04 — Messagerie (B5) : `api/src/messages.js` (un routeur par côté, monté dans `patient.js` et `soignant.js`), composant commun `front/src/components/Messagerie.jsx`, rafraîchi toutes les 20 s. Cloisonnement par `suivre` (404 sinon). Ouvrir un fil marque les messages reçus comme lus.
+- 2026-12-04 — Observance côté soignant : `observanceApp` dans `GET /api/soignant/patients/:id` (`observance()` dans `api/src/traitements.js`), calculée depuis le premier jour où le patient ouvre sa page Traitement (14 jours au plus), pour ne pas compter les jours d'avant l'application.
+- 2026-12-04 — Profil patient (B7) : `api/src/profil.js`, migration `21_contact_confiance.sql`. Le patient ne modifie que téléphone et personne de confiance.
 
 ## Bugs résolus
 - 2026-12-04 — Sur Azure, `infra/setup-environnements.js:85` donne par défaut la lecture de toute nouvelle table à `data_lecture` : `jeton_usage_unique` était lisible par l'équipe Data sur `docmadi_test`. `infra/appliquer-schema.js` retire maintenant ce droit à chaque exécution (liste `TABLES_SENSIBLES`, à compléter pour toute nouvelle table sensible).
 - 2026-12-04 — `front/src/components/OtpInput.jsx` : une saisie rapide ou le remplissage automatique du code ne gardait que le 1er chiffre (état périmé + `maxLength=1`). Les chiffres sont maintenant répartis dans les cases.
 
 ## À faire
-- Écrans patient : « Enregistrer » ne fait rien dans `Profile.jsx`.
 - Le compte `patient.demo` n'a aucune donnée : lui créer un historique fictif.
 - La base de prod contient des adresses e-mail réelles (comptes de test de l'équipe) : à remplacer par `@exemple.test`, en accord avec Farah.
 - Révoquer les 2 jetons GitHub exposés dans la conversation du 04/12.
@@ -33,3 +34,4 @@
 - Azure : appliquer la migration 20 (`node infra/appliquer-schema.js docmadi_test`, compte `farah_admin`) AVANT toute réimportation des CSV (nouvelle colonne `horaires`) et avant de déployer l'API.
 - Observance : remonter le taux de prises confirmées dans le dossier soignant (B4, côté soignant).
 - Messagerie : créer la notification « Nouveau message » quand B6 (table `notification`) sera fait (`api/src/messages.js`, POST).
+- Azure : migrations 11 et 21 à appliquer sur `docmadi_test` (et prod au déploiement), même procédure que la 20.

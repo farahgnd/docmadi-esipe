@@ -71,7 +71,7 @@ router.get('/patients/:id', async (req, res, next) => {
     const suivi = await db.query('SELECT 1 FROM suivre WHERE id_patient = $1 AND id_medecin = $2', [id, req.idMedecin]);
     if (!suivi.rowCount) return res.status(404).json({ error: 'Patient introuvable.' }); // même réponse : on ne révèle rien
 
-    const [profil, greffe, dialyse, consult, bio, evolution, mesures, symptomes, traitement, alertes, rdv] = await Promise.all([
+    const [profil, greffe, dialyse, consult, bio, evolution, mesures, symptomes, traitement, alertes, rdv, observanceApp] = await Promise.all([
       db.query(
         `SELECT p.id_patient, p.nom, p.prenom, p.date_naissance, p.groupe_sanguin,
                 date_part('year', age(p.date_naissance))::int AS age,
@@ -102,6 +102,7 @@ router.get('/patients/:id', async (req, res, next) => {
       db.query(`SELECT count(*)::int AS n FROM alerte WHERE id_patient = $1 AND statut <> 'traitee'`, [id]),
       db.query(`SELECT date_heure, motif, statut FROM rendez_vous
                 WHERE id_patient = $1 AND statut = 'prevu' AND date_heure >= now() ORDER BY date_heure LIMIT 1`, [id]),
+      require('./traitements').observance(id),
     ]);
 
     const p = profil.rows[0];
@@ -120,6 +121,8 @@ router.get('/patients/:id', async (req, res, next) => {
       mesures: mesures.rows,
       symptomes: symptomes.rows,
       traitement: traitement.rows,
+      // Prises confirmées dans l'application (14 jours au plus) ; null si le patient ne l'utilise pas encore.
+      observanceApp,
       alertesOuvertes: alertes.rows[0].n,
       prochainRdv: rdv.rows[0] || null,
     });

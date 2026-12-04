@@ -94,8 +94,8 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | P15 | GET | `/api/patient/messages` | patient | B | fait |
 | P16 | GET | `/api/patient/messages/:soignantId` | patient | B | fait |
 | P17 | POST | `/api/patient/messages` | patient | B | fait |
-| P18 | GET | `/api/patient/profil` | patient | B | à faire |
-| P19 | PUT | `/api/patient/profil` | patient | B | à faire |
+| P18 | GET | `/api/patient/profil` | patient | B | fait |
+| P19 | PUT | `/api/patient/profil` | patient | B | fait |
 | **Soignant** | | | | | |
 | S1 | GET | `/api/soignant/patients` | soignant | B | existe |
 | S2 | GET | `/api/soignant/patients/:id` | soignant | B | existe (modifiée par PR #10) |
@@ -716,7 +716,7 @@ Paramètres : `avant` (horodatage ISO, facultatif) pour charger les plus anciens
 
 La messagerie n'est **pas** un canal d'urgence : le front rappelle le 15 au-dessus du champ.
 
-### P18 — `GET /api/patient/profil` · B · à faire
+### P18 — `GET /api/patient/profil` · B · fait (B7)
 
 Page « Mon profil » (UC04).
 
@@ -732,7 +732,7 @@ Page « Mon profil » (UC04).
 ```
 `greffe` vaut `null` pour un patient en liste d'attente. `organe` vaut toujours `"rein"` (Docmadi = greffe rénale).
 
-### P19 — `PUT /api/patient/profil` · B · à faire
+### P19 — `PUT /api/patient/profil` · B · fait (B7)
 
 Le patient ne modifie que ses **coordonnées**. Nom, prénom, date de naissance et e-mail sont modifiés par
 l'admin (AD5) ; les données de greffe par l'équipe soignante. Le front affiche ces champs en lecture seule.

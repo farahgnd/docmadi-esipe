@@ -16,11 +16,12 @@ Jalons : **tests communs le 10/12** · présentation fin décembre · **fin du p
 |---|---|---|
 | Connexion | Connexion + code à 5 chiffres par e-mail, activation, mot de passe oublié, suspension immédiate | Connexion et activation seulement |
 | Admin | Liste, création, fiche, modification, suspension, réactivation, renvoi du lien, réinitialisation du mot de passe | Liste et création seulement |
-| Admin (en cours, pas encore commité) | Journaux d'accès + export CSV (A5), statistiques du tableau de bord (A6) : API testée, écrans à vérifier dans le navigateur | Non |
+| Admin | Journaux d'accès + export CSV (A5), statistiques du tableau de bord (A6) | Non |
 | Soignant | Patients, dossier, alertes, agenda, invitation d'un patient | Oui |
-| Patient | Accueil, rendez-vous, saisie du jour, courbes, traitement et prises | Non (espace presque vide en ligne) |
+| Patient | Accueil, rendez-vous, saisie du jour, courbes, traitement et prises, messagerie (B5), profil (B7) | Non (espace presque vide en ligne) |
+| Soignant (nouveau) | Messagerie avec les patients (B5), observance déclarée dans le dossier | Non |
 
-Tests : 42 tests API (`cd api; npm test`), build du front OK.
+Tests : 48 tests API (`cd api; npm test`), build du front OK.
 
 ---
 
@@ -30,7 +31,7 @@ Tests : 42 tests API (`cd api; npm test`), build du front OK.
 2. **Chacun ses fichiers** (voir les tableaux plus bas). Fichiers partagés : `api/src/index.js`, `api/src/patient.js`
    et `api/src/soignant.js`. On y ajoute seulement sa ligne `router.use(...)` ou `app.use(...)`.
 3. **Migrations SQL** : une nouvelle migration par changement, jamais modifier une migration déjà appliquée.
-   Numéros réservés : Raiyan **12 à 19**, collaborateur **21 à 29**, moteur et contenus **30 à 39**.
+   Numéros réservés : Raiyan **12 à 19**, collaborateur **22 à 29**, moteur et contenus **30 à 39**.
 4. **Le contrat d'abord** : avant de coder une route, vérifier ou compléter sa fiche dans `docs/api-contrat.md`.
 5. **Tester en local** (base Docker, données fictives) avant chaque PR : `npm test` dans `api`,
    `npm run build` dans `front`, puis un essai dans le navigateur.
@@ -44,7 +45,7 @@ Tests : 42 tests API (`cd api; npm test`), build du front OK.
 
 | # | Tâche | Qui | Détail |
 |---|---|---|---|
-| U1 | Terminer A5/A6 | Raiyan | Vérifier les écrans Journaux et Tableau de bord, commiter, pousser. |
+| U1 | Pousser `sprint1` (A5, A6, B5, B7 commités en local) | Raiyan | Puis appliquer les migrations 11 et 21 sur `docmadi_test`. |
 | U2 | Faire relire et fusionner `sprint1` dans `main` | Les deux | Relecture de la PR par le collaborateur. |
 | U3 | Accord de Farah pour la mise en ligne | Raiyan | Expliquer : schéma à appliquer sur la prod, nouvelle API et nouveau front. |
 | U4 | Mettre à jour la base de prod | Raiyan | `node infra/appliquer-schema.js docmadi --confirmer-prod` avec `farah_admin`, **avant** de déployer l'API (sinon plus personne ne peut se connecter, la table du code de connexion manquant). |
@@ -63,10 +64,10 @@ Tests : 42 tests API (`cd api; npm test`), build du front OK.
 
 | # | Tâche | Pour le | Détail technique |
 |---|---|---|---|
-| B5 | **Messagerie** patient ↔ soignant (UC18, UC37) | 11/12 | Nouveau `api/src/messages.js`, monté sur `/api/patient/messages` et `/api/soignant/messages`, sur la table `message` existante. Un patient n'écrit qu'à ses médecins (table `suivre`). Marquer comme lu (`date_lecture`), compteur de non-lus, rafraîchissement toutes les 20 s. Journaliser `envoi_message`. Écrans : `patient/Messages.jsx`, `caregiver/Messagerie.jsx`. Routes : contrat P15 à P17 et S13 à S15, limite de 30 messages par 15 min. |
-| B4b | Observance dans le dossier soignant | 11/12 | Taux de prises confirmées sur 14 jours, calculé à partir de `prise_medicament`. L'ajouter à `GET /api/soignant/patients/:id`. |
-| B6 | **Notifications** et rappels (UC15-16) | fin déc | Migration `21_notification.sql` (`id_user`, type `rappel`/`alerte`/`rdv`, titre, contenu, `cree_le`, `lu_le`). `GET /api/patient/notifications`, `POST /:id/lu`. Bouton urgence : numéro affiché et action journalisée. |
-| B7 | Profil du patient (UC04) | fin déc | `GET/PUT /api/patient/profil` (téléphone, contact d'urgence, préférences). Le bouton « Enregistrer » de `Profile.jsx` ne fait rien aujourd'hui. |
+| ~~B5~~ fait | **Messagerie** patient ↔ soignant (UC18, UC37) | 11/12 | Nouveau `api/src/messages.js`, monté sur `/api/patient/messages` et `/api/soignant/messages`, sur la table `message` existante. Un patient n'écrit qu'à ses médecins (table `suivre`). Marquer comme lu (`date_lecture`), compteur de non-lus, rafraîchissement toutes les 20 s. Journaliser `envoi_message`. Écrans : `patient/Messages.jsx`, `caregiver/Messagerie.jsx`. Routes : contrat P15 à P17 et S13 à S15, limite de 30 messages par 15 min. |
+| ~~B4b~~ fait | Observance dans le dossier soignant | 11/12 | Taux de prises confirmées sur 14 jours, calculé à partir de `prise_medicament`. L'ajouter à `GET /api/soignant/patients/:id`. |
+| B6 | **Notifications** et rappels (UC15-16) | fin déc | Migration `22_notification.sql` (`id_user`, type `rappel`/`alerte`/`rdv`, titre, contenu, `cree_le`, `lu_le`). `GET /api/patient/notifications`, `POST /:id/lu`. Bouton urgence : numéro affiché et action journalisée. |
+| ~~B7~~ fait | Profil du patient (UC04) | fin déc | `GET/PUT /api/patient/profil` (téléphone, contact d'urgence, préférences). Le bouton « Enregistrer » de `Profile.jsx` ne fait rien aujourd'hui. |
 | B8 | Dossier soignant en 8 onglets | 11/01 | Découper `PatientFile.jsx` : profil, greffe, biologie, mesures, symptômes, traitement, rendez-vous, alertes. Mêmes données qu'aujourd'hui. |
 
 ## 5. Raiyan : admin, sécurité, mises en ligne
@@ -76,7 +77,7 @@ Tests : 42 tests API (`cd api; npm test`), build du front OK.
 
 | # | Tâche | Pour le | Détail technique |
 |---|---|---|---|
-| A5/A6 | Journaux et tableau de bord | 10/12 | Voir U1. |
+| ~~A5/A6~~ fait | Journaux et tableau de bord | 10/12 | Voir U1. |
 | A9 | Mises en ligne | à chaque jalon | Voir U3 à U5. Écrire `scripts/deploy.ps1` pour ne plus le faire à la main. |
 | A7 | RGPD : consentement et export des données | fin déc | Migration `12_consentement.sql`. Écran au premier login, retrait dans le profil, export JSON des données du patient. |
 | A8 | Sécurité Azure | 11/01 | Sauvegardes vérifiées (test de restauration sur une copie), alertes de coûts, page Sécurité de l'admin (AD13 à AD15). |

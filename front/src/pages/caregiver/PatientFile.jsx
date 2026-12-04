@@ -96,6 +96,11 @@ export default function PatientFile() {
         </Card>
 
         <Card icon={Pill} title="Traitement">
+          <p className="hint" style={{ marginTop: 0 }}>
+            {d.observanceApp && d.observanceApp.prevues
+              ? <>Prises confirmées dans l'application depuis le {formatDate(d.observanceApp.depuis)} : <b>{d.observanceApp.prises} / {d.observanceApp.prevues}</b> ({d.observanceApp.taux} %).</>
+              : "Le patient n'a pas encore confirmé de prise dans l'application."}
+          </p>
           {d.traitement.length ? (
             <T head={["Médicament", "Durée", "Depuis"]}>
               {d.traitement.map((t, i) => (<tr key={i}><td>{t.nom}</td><td>{libelle(t.duree)}</td><td>{formatDate(t.date_prescription)}</td></tr>))}

@@ -72,3 +72,23 @@ test('prises : cloisonnement et entrées invalides', async () => {
   const mauvais = await api().post(`/api/patient/prises/${t.prisesDuJour[0].id}`).set(auth(j.patient)).send({ prise: 'oui' });
   assert.equal(mauvais.status, 400);
 });
+
+test('dossier soignant : observance déclarée dans l’application depuis le premier jour d’utilisation', async () => {
+  // Une prise confirmée il y a 3 jours à 00:00 (heure de Paris) : le suivi commence ce jour-là.
+  const { rows: [p] } = await db.query(
+    `SELECT id_prescription FROM contenir WHERE id_medicament = $1`, [idMed]);
+  await db.query(
+    `INSERT INTO prise_medicament (id_patient, id_prescription, id_medicament, heure_prevue, date_prise)
+     VALUES ($1, $2, $3, (CURRENT_DATE - 3 + time '00:00') AT TIME ZONE 'Europe/Paris', now())
+     ON CONFLICT DO NOTHING`,
+    [j.patient.idPatient, p.id_prescription, idMed]);
+
+  const r = await api().get(`/api/soignant/patients/${j.patient.idPatient}`).set(auth(j.medecin));
+  assert.equal(r.status, 200);
+  const o = r.body.observanceApp;
+  assert.ok(o, JSON.stringify(r.body.observanceApp));
+  // 3 jours pleins × 2 prises + la prise de 00:00 aujourd'hui (au moins).
+  assert.ok(o.prevues >= 7 && o.prevues <= 8, `prevues=${o.prevues}`);
+  assert.ok(o.prises >= 1 && o.prises <= o.prevues);
+  assert.equal(o.taux, Math.round((100 * o.prises) / o.prevues));
+});

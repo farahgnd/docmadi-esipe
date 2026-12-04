@@ -116,4 +116,33 @@ router.post('/prises/:id', async (req, res, next) => {
   }
 });
 
-module.exports = { router, resumePrisesDuJour };
+// Observance déclarée dans l'application (B4, côté soignant) : prises confirmées / prises prévues,
+// sur les 14 derniers jours au plus, à partir du premier jour où le patient a utilisé la page Traitement
+// (avant, l'application ne peut rien savoir). Seules les prises dont l'heure est passée comptent.
+// Renvoie null tant que le patient n'a jamais ouvert sa page Traitement.
+async function observance(idPatient) {
+  const { rows } = await db.query(
+    `WITH debut AS (
+       SELECT greatest(min((heure_prevue AT TIME ZONE '${FUSEAU}')::date), $2::date - 13) AS jour
+       FROM prise_medicament WHERE id_patient = $1),
+     prevues AS (
+       SELECT count(*)::int AS n
+       FROM debut, (${REQ_TRAITEMENT}) t,
+            generate_series(debut.jour, $2::date, interval '1 day') g(jour),
+            unnest(string_to_array(t.horaires, ',')) AS h
+       WHERE t.horaires IS NOT NULL AND g.jour::date >= t.date_prescription::date
+         AND (g.jour::date + h::time) AT TIME ZONE '${FUSEAU}' <= now()),
+     prises AS (
+       SELECT count(*)::int AS n FROM prise_medicament, debut
+       WHERE id_patient = $1 AND date_prise IS NOT NULL AND heure_prevue <= now()
+         AND (heure_prevue AT TIME ZONE '${FUSEAU}')::date >= debut.jour)
+     SELECT to_char(debut.jour, 'YYYY-MM-DD') AS depuis, prevues.n AS prevues, prises.n AS prises
+     FROM debut, prevues, prises`,
+    [idPatient, aujourdhui()]);
+  const r = rows[0];
+  if (!r || !r.depuis) return null;
+  const prises = Math.min(r.prises, r.prevues);
+  return { depuis: r.depuis, prevues: r.prevues, prises, taux: r.prevues ? Math.round((100 * prises) / r.prevues) : null };
+}
+
+module.exports = { router, resumePrisesDuJour, observance };
