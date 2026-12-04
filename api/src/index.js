@@ -58,10 +58,12 @@ app.use((err, req, res, next) => {
   return res.status(500).json({ error: 'Erreur interne.' });
 });
 
-const serveur = app.listen(PORT, () => console.log(`API Docmadi ${VERSION} à l'écoute sur le port ${PORT}`));
-
-const arreter = () => serveur.close(() => db.pool.end().finally(() => process.exit(0)));
-process.on('SIGTERM', arreter);
-process.on('SIGINT', arreter);
+// Démarre le serveur seulement si le fichier est lancé directement (pas quand les tests l'importent).
+if (require.main === module) {
+  const serveur = app.listen(PORT, () => console.log(`API Docmadi ${VERSION} à l'écoute sur le port ${PORT}`));
+  const arreter = () => serveur.close(() => db.pool.end().finally(() => process.exit(0)));
+  process.on('SIGTERM', arreter);
+  process.on('SIGINT', arreter);
+}
 
 module.exports = app;

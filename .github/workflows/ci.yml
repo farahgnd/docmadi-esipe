@@ -52,7 +52,7 @@ jobs:
       - name: Tests de l'API (si présents)
         working-directory: api
         run: |
-          if ls test/*.test.js >/dev/null 2>&1; then node --test test/; else echo "Pas encore de tests dans api/test/"; fi
+          if ls test/*.test.js >/dev/null 2>&1; then npm test; else echo "Pas encore de tests dans api/test/"; fi
         env:
           PGHOST: 127.0.0.1
           PGPORT: 5433
