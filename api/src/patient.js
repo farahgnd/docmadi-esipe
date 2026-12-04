@@ -22,6 +22,8 @@ router.use(async (req, res, next) => {
 
 // Saisie du jour : référentiel, saisies (P2 à P4).
 router.use(require('./saisies').router);
+// Accueil et courbes (P1, P5).
+router.use(require('./suivi'));
 
 const idValide = (v) => (/^\d{1,9}$/.test(String(v)) ? Number(v) : null);
 const nomMedecin = (r) => `Dr ${r.medecin_prenom} ${r.medecin_nom}`.trim();

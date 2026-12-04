@@ -179,4 +179,4 @@ router.get('/saisies', async (req, res, next) => {
   }
 });
 
-module.exports = { router, SYMPTOMES, MESURES };
+module.exports = { router, SYMPTOMES, MESURES, FUSEAU, JOUR_MS, aujourdhui, lireDate, formater };

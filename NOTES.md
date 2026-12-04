@@ -9,11 +9,12 @@
 - 2026-12-04 — Accents remis dans les CSV fictifs par `data/corriger-accents.py`. Les codes techniques (`nom_symptome`, `type_analyse`…) restent inchangés.
 - 2026-12-04 — Mot de passe oublié (A2) : `api/src/motdepasse.js` + migration `10_jeton_usage_unique.sql`. Lien 30 min à usage unique, puis code à 6 chiffres par e-mail (HMAC avec JWT_SECRET, 5 essais). Validation commune extraite dans `api/src/validation.js`. En local sans ACS : `MAIL_DEBUG=1` affiche lien et code dans la console.
 - 2026-12-04 — Saisie patient (B2) : `api/src/saisies.js` (référentiel aux codes du moteur, une saisie par jour qui remplace, jour en Europe/Paris). `analyse` vaut `null` tant que le moteur (C3) n'est pas branché.
+- 2026-12-04 — Accueil et courbes patient (B3) : `api/src/suivi.js` + `Dashboard.jsx` et `Results.jsx` (recharts). L'état du jour vient des alertes ouvertes du jour tant que le moteur n'est pas branché ; `prisesDuJour` vaut `null` jusqu'à B4. Courbes en bleu `#257de0` et orange `#f47230` (palette validée daltonisme), car la charte est trop terne pour des lignes.
 
 ## Bugs résolus
 
 ## À faire
-- Écrans patient : « Enregistrer » ne fait rien dans `Profile.jsx`, et l'accueil affiche « Prénom » en dur (`Dashboard.jsx:10`).
+- Écrans patient : « Enregistrer » ne fait rien dans `Profile.jsx`.
 - Le compte `patient.demo` n'a aucune donnée : lui créer un historique fictif.
 - La base de prod contient des adresses e-mail réelles (comptes de test de l'équipe) : à remplacer par `@exemple.test`, en accord avec Farah.
 - Révoquer les 2 jetons GitHub exposés dans la conversation du 04/12.

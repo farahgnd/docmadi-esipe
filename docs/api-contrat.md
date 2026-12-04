@@ -77,11 +77,11 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | AU8 | POST | `/api/auth/verify-code` | public | A | à faire |
 | AU9 | POST | `/api/auth/resend-code` | public | A | à faire |
 | **Patient** | | | | | |
-| P1 | GET | `/api/patient/tableau-de-bord` | patient | B | à faire |
+| P1 | GET | `/api/patient/tableau-de-bord` | patient | B | fait |
 | P2 | GET | `/api/patient/referentiel` | patient | B (liste fournie par C) | fait |
 | P3 | POST | `/api/patient/saisies` | patient | B (appel moteur : C) | fait |
 | P4 | GET | `/api/patient/saisies` | patient | B | fait |
-| P5 | GET | `/api/patient/mesures` | patient | B | à faire |
+| P5 | GET | `/api/patient/mesures` | patient | B | fait |
 | P6 | GET | `/api/patient/traitements` | patient | B | à faire |
 | P7 | POST | `/api/patient/prises/:id` | patient | B | à faire |
 | P8 | GET | `/api/patient/creneaux` | patient | B | PR #10 |
@@ -386,7 +386,7 @@ Nouveau code, l'ancien est invalidé, compteur d'essais remis à zéro. 200 :
 Toutes ces routes trouvent `id_patient` à partir du jeton (`patient.id_user`). 403 `"Profil patient introuvable."`
 si le compte n'a pas de fiche patient. Le patient n'envoie **jamais** son propre identifiant.
 
-### P1 — `GET /api/patient/tableau-de-bord` · B · à faire
+### P1 — `GET /api/patient/tableau-de-bord` · B · fait (B3)
 
 Page d'accueil (UC07). Une seule requête pour tout l'écran.
 
@@ -516,7 +516,7 @@ Paramètres : `du`, `au` (`AAAA-MM-JJ`, facultatifs ; défaut : 14 derniers jour
 ```
 Ordre : date décroissante. 400 si `du`/`au` invalides ou `du > au`.
 
-### P5 — `GET /api/patient/mesures` · B · à faire
+### P5 — `GET /api/patient/mesures` · B · fait (B3)
 
 Graphiques de `Results.jsx` (UC11).
 
