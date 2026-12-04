@@ -24,6 +24,8 @@ router.use(async (req, res, next) => {
 router.use(require('./saisies').router);
 // Accueil et courbes (P1, P5).
 router.use(require('./suivi'));
+// Traitement et prises (P6, P7).
+router.use(require('./traitements').router);
 
 const idValide = (v) => (/^\d{1,9}$/.test(String(v)) ? Number(v) : null);
 const nomMedecin = (r) => `Dr ${r.medecin_prenom} ${r.medecin_nom}`.trim();

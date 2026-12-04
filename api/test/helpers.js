@@ -75,6 +75,9 @@ async function nettoyer() {
   const pats = `(SELECT id_patient FROM patient WHERE id_user IN ${ids})`;
   const meds = `(SELECT id_medecin FROM medecin WHERE id_user IN ${ids})`;
   const requetes = [
+    `DELETE FROM prise_medicament WHERE id_patient IN ${pats}`,
+    `DELETE FROM prescription WHERE id_patient IN ${pats} OR id_medecin IN ${meds}`,
+    `DELETE FROM medicament WHERE nom LIKE 'Test %'`,
     `DELETE FROM rendez_vous WHERE id_patient IN ${pats} OR id_medecin IN ${meds}`,
     `DELETE FROM creneau WHERE id_medecin IN ${meds}`,
     `DELETE FROM alerte WHERE id_patient IN ${pats} OR id_medecin_traitant IN ${meds}`,

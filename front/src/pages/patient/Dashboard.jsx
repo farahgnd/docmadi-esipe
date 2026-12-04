@@ -92,7 +92,9 @@ export default function Dashboard() {
       <Card title="Actions rapides">
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           <Link to="/patient/saisie" className="btn btn-primary"><ClipboardPlus size={18} /> Saisir mes données</Link>
-          <Link to="/patient/traitement" className="btn btn-secondary"><Pill size={18} className="icon" /> Mes médicaments</Link>
+          <Link to="/patient/traitement" className="btn btn-secondary">
+            <Pill size={18} className="icon" /> Mes médicaments{data?.prisesDuJour?.prevues ? ` (${data.prisesDuJour.prises} / ${data.prisesDuJour.prevues} pris)` : ""}
+          </Link>
           <Link to="/patient/messagerie" className="btn btn-secondary">
             <MessageCircle size={18} className="icon" /> Poser une question{data?.messagesNonLus ? ` (${data.messagesNonLus})` : ""}
           </Link>

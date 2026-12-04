@@ -12,6 +12,7 @@
 - 2026-12-04 — Accueil et courbes patient (B3) : `api/src/suivi.js` + `Dashboard.jsx` et `Results.jsx` (recharts). L'état du jour vient des alertes ouvertes du jour tant que le moteur n'est pas branché ; `prisesDuJour` vaut `null` jusqu'à B4. Courbes en bleu `#257de0` et orange `#f47230` (palette validée daltonisme), car la charte est trop terne pour des lignes.
 - 2026-12-04 — MFA (A3) : branche `etape5/double-authentification` d'Abdel-Aziz intégrée telle quelle (code à 5 chiffres, routes `verifier-code` / `renvoyer-code`, table `code_connexion` dans `01_schema.sql`). Tests automatisés : `api/test/mfa.test.js`. Le contrat suit ce choix.
 - 2026-12-04 — Gestion des comptes admin (A4) : routes AD4 à AD9 dans `api/src/admin.js`, écran `front/src/pages/admin/UserEdit.jsx`. `exigerConnexion` (`api/src/auth.js`) relit `statut_compte` à chaque requête : une suspension coupe la session tout de suite. Pas de suppression de compte (données de santé à conserver).
+- 2026-12-04 — Traitement et prises (B4) : migration `20_prise_medicament.sql` (colonne `contenir.horaires` + table `prise_medicament`), `api/src/traitements.js`, `Treatment.jsx`. Horaires du jeu fictif déduits de la molécule (2 prises/jour pour tacrolimus, MMF, ciclosporine, évérolimus ; 1 le matin pour prednisone et azathioprine ; aucune pour le bélatacept, perfusion). Colonne `horaires` ajoutée à `data/csv/15_contenir.csv`.
 
 ## Bugs résolus
 - 2026-12-04 — Sur Azure, `infra/setup-environnements.js:85` donne par défaut la lecture de toute nouvelle table à `data_lecture` : `jeton_usage_unique` était lisible par l'équipe Data sur `docmadi_test`. `infra/appliquer-schema.js` retire maintenant ce droit à chaque exécution (liste `TABLES_SENSIBLES`, à compléter pour toute nouvelle table sensible).
@@ -26,3 +27,5 @@
 - Les libellés patients des 16 symptômes (`api/src/saisies.js`) sont à faire valider par l'équipe médicale (piste C).
 - Pousser sur `farahgnd/docmadi-esipe` : le compte Raiyzox n'a pas le droit d'écriture (403). Demander à Farah un accès « Write », ou passer par un fork + PR.
 - Mise en ligne de la MFA : créer la table `code_connexion` en prod AVANT de déployer l'API, sinon plus personne ne peut se connecter.
+- Azure : appliquer la migration 20 (`node infra/appliquer-schema.js docmadi_test`, compte `farah_admin`) AVANT toute réimportation des CSV (nouvelle colonne `horaires`) et avant de déployer l'API.
+- Observance : remonter le taux de prises confirmées dans le dossier soignant (B4, côté soignant).

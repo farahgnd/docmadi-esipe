@@ -5,6 +5,7 @@
 const express = require('express');
 const db = require('./db');
 const { MESURES, FUSEAU, JOUR_MS, aujourdhui, lireDate, formater } = require('./saisies');
+const { resumePrisesDuJour } = require('./traitements');
 
 const router = express.Router();
 
@@ -25,7 +26,7 @@ const ETAT = {
 router.get('/tableau-de-bord', async (req, res, next) => {
   const jour = aujourdhui();
   try {
-    const [p, saisie, rdv, alertes, messages] = await Promise.all([
+    const [p, saisie, rdv, alertes, messages, prises] = await Promise.all([
       db.query('SELECT prenom FROM patient WHERE id_patient = $1', [req.idPatient]),
       db.query(
         `SELECT (EXISTS (SELECT 1 FROM symptome WHERE id_patient = $1 AND date_apparition = $2)
@@ -45,6 +46,7 @@ router.get('/tableau-de-bord', async (req, res, next) => {
          ORDER BY date_creation DESC LIMIT 20`,
         [req.idPatient, jour]),
       db.query('SELECT count(*)::int AS n FROM message WHERE id_destinataire = $1 AND date_lecture IS NULL', [Number(req.utilisateur.sub)]),
+      resumePrisesDuJour(req.idPatient),
     ]);
 
     // Tant que le moteur (C3) n'analyse pas chaque saisie, l'état du jour vient des alertes ouvertes du jour.
@@ -61,7 +63,7 @@ router.get('/tableau-de-bord', async (req, res, next) => {
         id: r.id, date: r.date_heure, lieu: r.lieu, medecin: `Dr ${r.prenom} ${r.nom}`.trim(), statut: r.statut,
       })),
       alertes: alertes.rows.map((a) => ({ id: a.id, date: a.date_creation, niveau: a.niveau, message: MESSAGE_ALERTE[a.niveau] })),
-      prisesDuJour: null, // B4 (table prise_medicament) pas encore faite
+      prisesDuJour: prises,
       messagesNonLus: messages.rows[0].n,
     });
   } catch (err) {

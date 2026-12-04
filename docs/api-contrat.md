@@ -82,8 +82,8 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | P3 | POST | `/api/patient/saisies` | patient | B (appel moteur : C) | fait |
 | P4 | GET | `/api/patient/saisies` | patient | B | fait |
 | P5 | GET | `/api/patient/mesures` | patient | B | fait |
-| P6 | GET | `/api/patient/traitements` | patient | B | à faire |
-| P7 | POST | `/api/patient/prises/:id` | patient | B | à faire |
+| P6 | GET | `/api/patient/traitements` | patient | B | fait |
+| P7 | POST | `/api/patient/prises/:id` | patient | B | fait |
 | P8 | GET | `/api/patient/creneaux` | patient | B | PR #10 |
 | P9 | GET | `/api/patient/rendez-vous` | patient | B | PR #10 |
 | P10 | POST | `/api/patient/rendez-vous` | patient | B | PR #10 |
@@ -544,7 +544,7 @@ Pour les autres types : `"points": [{ "date": "…", "valeur": 72.4 }]`. Ordre c
 | --- | --- |
 | 400 | `"Type de mesure invalide."`, dates invalides |
 
-### P6 — `GET /api/patient/traitements` · B · à faire
+### P6 — `GET /api/patient/traitements` · B · fait (B4)
 
 Traitement en cours (UC12) et prises du jour (UC13). Source : `prescription` + `contenir` + `medicament` ;
 les prises du jour (`prise_medicament`, voir § 10) sont créées à la première lecture de la journée à partir
@@ -570,7 +570,7 @@ de `contenir.horaires`.
 ```
 Erreurs : seulement 401 / 403.
 
-### P7 — `POST /api/patient/prises/:id` · B · à faire
+### P7 — `POST /api/patient/prises/:id` · B · fait (B4)
 
 Bouton « J'ai pris ». `:id` = identifiant d'une prise de P6.
 

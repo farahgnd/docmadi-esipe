@@ -12,7 +12,7 @@
 - **Stack :** front React 18 + Vite · API Node 22 + Express + `pg` · PostgreSQL 16 (Azure Flexible Server) · moteur de risque Python (pandas, scikit-learn) · hébergement Azure Container Apps + ACR
 - **Structure :** `front/` = site · `api/src/` = API (un routeur par espace : `auth`, `soignant`, `patient`, `admin`…) · `infra/` = scripts BDD, `infra/sql/` = schéma + migrations · `backend/` = moteur de risque · `data/csv/` = jeu fictif · `docs/` = guide, plannings, `api-contrat.md`
 - **Lancer :** `docker compose up -d` puis `node infra/seed-local.js` (base locale) · `cd api; npm start` (api\.env sur 127.0.0.1:5433) · `cd front; npm run dev` (http://localhost:5173)
-- **Tester :** `cd api; node --test test/` · `cd front; npm run build` · `cd backend; python -m unittest discover -s tests` · CI : `.github/workflows/ci.yml`
+- **Tester :** `cd api; npm test` (base locale Docker) · `cd front; npm run build` · `cd backend; python -m unittest discover -s tests` · CI : `.github/workflows/ci.yml`
 - **Lint / format :** pas encore d'outil ; suivre le style existant (2 espaces, commentaires en français)
 - **Échéance / contexte :** projet de groupe ; tests communs 10/12, présentation fin décembre, fin le 11/01. Répartition A (infra/auth/admin), B (parcours patient/soignant), C (moteur + contenus) : voir `docs/plan-equipe.md` et `docs/api-contrat.md`
 - **Ce qu'il ne faut PAS toucher :** une migration `infra/sql/NN_*.sql` déjà appliquée (en écrire une nouvelle ; plages A 10-19, B 20-29, C 30-39) · la base de prod `docmadi` et les ressources Azure sans l'accord de Farah · le compte `farah_admin` dans l'API · `api/.env`, `infra/.env`
