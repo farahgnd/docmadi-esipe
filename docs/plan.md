@@ -51,7 +51,7 @@ Tests : 48 tests API (`cd api; npm test`), build du front OK.
 | U4 | Mettre à jour la base de prod | Raiyan | `node infra/appliquer-schema.js docmadi --confirmer-prod` avec `farah_admin`, **avant** de déployer l'API (sinon plus personne ne peut se connecter, la table du code de connexion manquant). |
 | U5 | Déployer l'API et le front | Raiyan | Build → ACR → `containerapp update`. Vérifier `/api/test`, `/api/health`, puis un parcours complet. |
 | U6 | Nettoyer les comptes de la prod | Raiyan + Farah | Remplacer les vraies adresses gmail ou icloud par des `@exemple.test`. Corriger le compte de la prof (adresse en `.fn` au lieu de `.fr`), supprimer ou suspendre les doublons. |
-| U7 | Historique fictif pour `patient.demo` | Collaborateur | Quelques jours de saisies, une ordonnance avec horaires, 1 ou 2 rendez-vous, pour que l'espace patient ait du contenu en démo. |
+| ~~U7~~ script prêt | Historique fictif pour `patient.demo` | Raiyan | `node infra/simuler-historique.js docmadi_test` (puis `docmadi --confirmer-prod`), voir `GUIDE-IMPORT.md`. |
 | U8 | Quelques rendez-vous fictifs dans l'agenda du soignant de démo | Collaborateur | L'agenda est vide en ligne. |
 | U9 | Révoquer les 2 jetons GitHub exposés | Raiyan | GitHub → Settings → Developer settings → Tokens. |
 

@@ -17,3 +17,15 @@ node importer-csv.js docmadi_test --remplacer     # réimporter (remplace l'impo
 - 6 médecins fictifs (un par centre). Le soignant de démo suit les 100 patients.
 - Les 106 comptes importés n'ont pas de mot de passe : on ne peut pas s'y connecter (seuls les comptes de démo servent à la connexion).
 - En cas d'erreur, rien n'est importé et le script indique le fichier et les lignes concernées.
+
+## Historique récent pour la démo (`simuler-historique.js`)
+Les données importées s'arrêtent début novembre 2026 : sans historique récent, l'espace patient et les graphiques
+paraissent vides en démo. Ce script complète le compte `patient.demo` (et lui seul) avec des données fictives :
+30 jours de saisies, greffe, ordonnance avec horaires, prises des 14 derniers jours, un rendez-vous dans 2 jours,
+un échange de messages et une alerte « à surveiller ». Relançable sans doublon.
+```
+node simuler-historique.js docmadi_test                 # base de test
+node simuler-historique.js docmadi --confirmer-prod     # production (avec l'accord de Farah)
+```
+Prérequis : migrations à jour (`appliquer-schema.js`), CSV importés, comptes de démo créés.
+En local, `seed-local.js` le lance automatiquement.

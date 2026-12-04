@@ -19,13 +19,14 @@
 - 2026-12-04 — Observance côté soignant : `observanceApp` dans `GET /api/soignant/patients/:id` (`observance()` dans `api/src/traitements.js`), calculée depuis le premier jour où le patient ouvre sa page Traitement (14 jours au plus), pour ne pas compter les jours d'avant l'application.
 - 2026-12-04 — Profil patient (B7) : `api/src/profil.js`, migration `21_contact_confiance.sql`. Le patient ne modifie que téléphone et personne de confiance.
 - 2026-12-04 — Notifications (B6) : `api/src/notifications.js`, migration `22_notification.sql` (table ajoutée à `TABLES_SENSIBLES`). Rappels créés à la demande (clé unique, jamais de doublon) tant que le job de nuit C4 n'existe pas. Notifications aussi créées par la messagerie et par la décision du médecin sur un rendez-vous.
+- 2026-12-04 — Historique fictif récent de `patient.demo` : `infra/simuler-historique.js` (relançable, une transaction, comptes de démo seulement), ajouté à `seed-local.js`.
 
 ## Bugs résolus
 - 2026-12-04 — Sur Azure, `infra/setup-environnements.js:85` donne par défaut la lecture de toute nouvelle table à `data_lecture` : `jeton_usage_unique` était lisible par l'équipe Data sur `docmadi_test`. `infra/appliquer-schema.js` retire maintenant ce droit à chaque exécution (liste `TABLES_SENSIBLES`, à compléter pour toute nouvelle table sensible).
 - 2026-12-04 — `front/src/components/OtpInput.jsx` : une saisie rapide ou le remplissage automatique du code ne gardait que le 1er chiffre (état périmé + `maxLength=1`). Les chiffres sont maintenant répartis dans les cases.
 
 ## À faire
-- Le compte `patient.demo` n'a aucune donnée : lui créer un historique fictif.
+- Lancer `infra/simuler-historique.js` sur `docmadi_test` puis sur la prod (après les migrations).
 - La base de prod contient des adresses e-mail réelles (comptes de test de l'équipe) : à remplacer par `@exemple.test`, en accord avec Farah.
 - Révoquer les 2 jetons GitHub exposés dans la conversation du 04/12.
 - Migrations Azure : `docmadi_test` à jour (04/12, par Raiyan avec `farah_admin`). `docmadi` (prod) : à faire avec l'accord de Farah, avant de déployer la nouvelle API.

@@ -27,6 +27,7 @@ const etapes = [
   ['Schéma + migrations (remise à zéro)', ['appliquer-schema.js', 'docmadi_test', '--reset']],
   ['Import des CSV fictifs', ['importer-csv.js', 'docmadi_test']],
   ['Comptes de démo', ['creer-comptes-demo.js', 'docmadi_test']],
+  ['Historique récent de patient.demo', ['simuler-historique.js', 'docmadi_test']],
 ];
 
 for (const [titre, args] of etapes) {
