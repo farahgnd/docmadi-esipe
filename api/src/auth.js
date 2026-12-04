@@ -1,9 +1,10 @@
-// Authentification : connexion, jeton de session, rôle.
+// Authentification : connexion en deux étapes (mot de passe + code e-mail), jeton de session, rôle.
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const rateLimit = require('express-rate-limit');
 const db = require('./db');
+const { demarrerMfa, verifierCode, renvoyerCode } = require('./mfa');
 
 const JWT_SECRET = process.env.JWT_SECRET;
 const DUREE_SESSION_MIN = Number(process.env.SESSION_MINUTES || 15); // UC55 : 15 min
@@ -40,12 +41,31 @@ async function lireProfil(idUser, role) {
   return rows[0] || { nom: '', prenom: '' };
 }
 
+// Ouvre la session (jeton de 15 min). Appelée seulement APRÈS le bon code de double authentification.
+async function creerSession(u) {
+  const role = ROLE_FRONT[u.role];
+  const profil = await lireProfil(u.id_user, u.role);
+  const token = jwt.sign({ sub: String(u.id_user), role }, JWT_SECRET, {
+    algorithm: 'HS256',
+    expiresIn: `${DUREE_SESSION_MIN}m`,
+  });
+  return {
+    token,
+    role,
+    expiresIn: DUREE_SESSION_MIN * 60,
+    utilisateur: { id: u.id_user, email: u.email, nom: profil.nom, prenom: profil.prenom },
+  };
+}
+
 // Middleware : exige un jeton valide (en-tête Authorization: Bearer …).
 function exigerConnexion(req, res, next) {
   const [type, jeton] = (req.get('authorization') || '').split(' ');
   if (type !== 'Bearer' || !jeton) return res.status(401).json({ error: 'Connexion requise.' });
   try {
-    req.utilisateur = jwt.verify(jeton, JWT_SECRET, { algorithms: ['HS256'] });
+    const p = jwt.verify(jeton, JWT_SECRET, { algorithms: ['HS256'] });
+    // Le jeton d'étape de la double authentification (mfaToken) n'est PAS une session.
+    if (p.etape || !p.role) return res.status(401).json({ error: 'Connexion requise.' });
+    req.utilisateur = p;
     return next();
   } catch {
     return res.status(401).json({ error: 'Session expirée, reconnectez-vous.' });
@@ -73,7 +93,8 @@ const limiteConnexion = rateLimit({
   message: { error: 'Trop de tentatives. Réessayez dans 15 minutes.' },
 });
 
-// POST /api/auth/login { identifiant, password } -> { token, role, utilisateur, expiresIn }
+// POST /api/auth/login { identifiant, password } -> { mfa: true, mfaToken, email }
+// Le mot de passe est bon : un code est envoyé par e-mail. La session s'ouvre à /verifier-code.
 router.post('/login', limiteConnexion, async (req, res, next) => {
   try {
     const identifiant = typeof req.body?.identifiant === 'string' ? req.body.identifiant.trim().toLowerCase() : '';
@@ -96,19 +117,49 @@ router.post('/login', limiteConnexion, async (req, res, next) => {
       return res.status(401).json({ error: MESSAGE_ECHEC });
     }
 
-    const role = ROLE_FRONT[u.role];
-    const profil = await lireProfil(u.id_user, u.role);
-    const token = jwt.sign({ sub: String(u.id_user), role }, JWT_SECRET, {
-      algorithm: 'HS256',
-      expiresIn: `${DUREE_SESSION_MIN}m`,
-    });
+    await journaliser(req, u.id_user, 'mot_de_passe_ok', 'succes');
+    return res.json(await demarrerMfa(u)); // pas encore de session : on attend le code
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 20 essais de code par 15 minutes et par adresse IP (en plus de la limite de 5 essais par code).
+const limiteCode = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Trop de tentatives. Réessayez dans 15 minutes.' },
+});
+
+// POST /api/auth/verifier-code { mfaToken, code } -> { token, role, expiresIn, utilisateur }
+router.post('/verifier-code', limiteCode, async (req, res, next) => {
+  try {
+    const r = await verifierCode(req.body?.mfaToken, req.body?.code);
+    if (r.erreur) {
+      if (r.idUser) await journaliser(req, r.idUser, 'double_authentification', 'echec');
+      return res.status(r.status).json({ error: r.erreur });
+    }
+    const { rows } = await db.query(
+      'SELECT id_user, email, role, statut_compte FROM utilisateur WHERE id_user = $1',
+      [r.idUser]
+    );
+    const u = rows[0];
+    if (!u || u.statut_compte !== 'actif') return res.status(401).json({ error: MESSAGE_ECHEC });
     await journaliser(req, u.id_user, 'connexion', 'succes');
-    return res.json({
-      token,
-      role,
-      expiresIn: DUREE_SESSION_MIN * 60,
-      utilisateur: { id: u.id_user, email: u.email, nom: profil.nom, prenom: profil.prenom },
-    });
+    return res.json(await creerSession(u));
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// POST /api/auth/renvoyer-code { mfaToken } -> { mfa: true, mfaToken, email }
+router.post('/renvoyer-code', limiteCode, async (req, res, next) => {
+  try {
+    const r = await renvoyerCode(req.body?.mfaToken);
+    if (r.erreur) return res.status(r.status).json({ error: r.erreur });
+    return res.json(r.reponse);
   } catch (err) {
     return next(err);
   }
@@ -139,4 +190,4 @@ router.post('/logout', exigerConnexion, async (req, res) => {
   res.status(204).end();
 });
 
-module.exports = { router, exigerConnexion, exigerRole, journaliser };
+module.exports = { router, exigerConnexion, exigerRole, journaliser, creerSession };
