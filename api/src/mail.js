@@ -90,4 +90,25 @@ function envoyerCode({ email, code }) {
   return envoyerEmail({ a: email, sujet: `Votre code Docmadi : ${code}`, texte, html });
 }
 
-module.exports = { envoyerEmail, envoyerInvitation, envoyerLienReinitialisation, envoyerCode };
+// E-mail du code de connexion (double authentification).
+function envoyerCodeConnexion({ email, code, minutes }) {
+  const texte = [
+    'Bonjour,',
+    '',
+    `Votre code de connexion Docmadi : ${code}`,
+    '',
+    `Il est valable ${minutes} minutes et ne sert qu'une seule fois.`,
+    "Si vous n'êtes pas à l'origine de cette connexion, ignorez ce message et changez votre mot de passe.",
+    '',
+    'Projet étudiant ESIPE : toutes les données sont fictives.',
+  ].join('\n');
+  const html = `<p>Bonjour,</p>
+<p>Votre code de connexion <b>Docmadi</b> :</p>
+<p style="font-size:32px;font-weight:bold;letter-spacing:8px;color:#14213d">${echapper(code)}</p>
+<p>Il est valable ${minutes} minutes et ne sert qu'une seule fois.</p>
+<p>Si vous n'êtes pas à l'origine de cette connexion, ignorez ce message et changez votre mot de passe.</p>
+<p style="color:#666;font-size:12px">Projet étudiant ESIPE : toutes les données sont fictives.</p>`;
+  return envoyerEmail({ a: email, sujet: 'Votre code de connexion Docmadi', texte, html });
+}
+
+module.exports = { envoyerEmail, envoyerInvitation, envoyerLienReinitialisation, envoyerCode, envoyerCodeConnexion };

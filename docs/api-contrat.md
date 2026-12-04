@@ -72,10 +72,10 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | AU3 | POST | `/api/auth/logout` | connecté | A | existe |
 | AU4 | GET | `/api/auth/invitation/:token` | public | A | existe |
 | AU5 | POST | `/api/auth/activer` | public | A | existe |
-| AU6 | POST | `/api/auth/forgot-password` | public | A | à faire |
-| AU7 | POST | `/api/auth/reset-password` | public | A | à faire |
-| AU8 | POST | `/api/auth/verify-code` | public | A | à faire |
-| AU9 | POST | `/api/auth/resend-code` | public | A | à faire |
+| AU6 | POST | `/api/auth/forgot-password` | public | A | fait |
+| AU7 | POST | `/api/auth/reset-password` | public | A | fait |
+| AU8 | POST | `/api/auth/verify-code` | public | A | fait |
+| AU9 | POST | `/api/auth/resend-code` | public | A | fait |
 | **Patient** | | | | | |
 | P1 | GET | `/api/patient/tableau-de-bord` | patient | B | fait |
 | P2 | GET | `/api/patient/referentiel` | patient | B (liste fournie par C) | fait |
@@ -239,13 +239,16 @@ Vérifie la base (`SELECT 1`). Sert aux sondes d'Azure Container Apps.
 ```
 Pour un admin : `nom = "Administrateur"`, `prenom = ""`.
 
-**Évolution à faire (A)** — double authentification par e-mail (UC54), quand `AD13.deuxFA[role]` est vrai :
-le mot de passe correct ne donne **pas** encore la session ; la réponse 200 devient
+**Double authentification (A3, fait par l'équipe : branche `etape5/double-authentification`,
+voir `GUIDE-ETAPE5-DOUBLE-AUTHENTIFICATION.md`)** — pour **tous** les rôles, le mot de passe correct ne donne
+**pas** encore la session ; la réponse 200 est
 ```json
-{ "mfaRequis": true, "mfaToken": "q9Xc…(43 caractères base64url)", "expiresIn": 600, "email": "l***@exemple.test" }
+{ "mfa": true, "mfaToken": "eyJ…(JWT d'étape, 5 min)", "email": "so***@exemple.test" }
 ```
-et un code à 6 chiffres est envoyé par e-mail. Le front enchaîne avec **AU8**. Le front distingue les deux
-réponses par la présence de `mfaRequis`.
+et un code à **5 chiffres** (5 min, 5 essais) est envoyé par e-mail. Le front enchaîne avec
+`POST /api/auth/verifier-code { mfaToken, code }` (réponse 200 = celle ci-dessus avec `token`) et
+`POST /api/auth/renvoyer-code { mfaToken }` (1 par minute). Le `mfaToken` est refusé comme session (401).
+Erreurs de `verifier-code` : 400 format, 401 code faux (« il vous reste N essai(s) »), expiré ou trop d'essais.
 
 | Code | Cas |
 | --- | --- |
@@ -342,18 +345,17 @@ Effet : le mot de passe haché est mis en attente avec le jeton ; un code à 6 c
 
 ### AU8 — `POST /api/auth/verify-code` · public · fait (A2)
 
-Sert à deux parcours, reconnus par le type de jeton envoyé :
+Dernière étape du mot de passe oublié :
 
 | Champ | Type | Contraintes |
 | --- | --- | --- |
-| `token` | string | jeton de réinitialisation (AU7) **ou** `mfaToken` (AU1 avec double authentification) |
+| `token` | string | jeton de réinitialisation (AU7). La MFA de connexion a ses propres routes (voir AU1). |
 | `code` | string | exactement 6 chiffres (`^\d{6}$`) |
 
 200, réinitialisation : le mot de passe en attente est appliqué, le jeton est consommé.
 ```json
 { "message": "Mot de passe modifié. Vous pouvez vous connecter." }
 ```
-200, connexion : même réponse qu'AU1 sans double authentification (`token`, `role`, `expiresIn`, `utilisateur`).
 
 | Code | Cas |
 | --- | --- |
@@ -361,7 +363,7 @@ Sert à deux parcours, reconnus par le type de jeton envoyé :
 | 404 | jeton inconnu, expiré, consommé, ou 5 essais ratés (le jeton est alors invalidé) |
 | 429 | limiteur `limiteMotDePasse` |
 
-Journal : `reinitialisation_mdp` ou `connexion` (`succes` / `echec`).
+Journal : `reinitialisation_mdp` (`succes` / `echec`).
 
 ### AU9 — `POST /api/auth/resend-code` · public · fait (A2)
 

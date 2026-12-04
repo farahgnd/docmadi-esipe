@@ -303,6 +303,17 @@ CREATE TABLE IF NOT EXISTS journal_acces (
     ressource    VARCHAR(255)
 );
 
+-- CODE_CONNEXION (double authentification : code à 5 chiffres envoyé par e-mail)
+-- Un seul code actif par compte. Le code n'est jamais stocké en clair : seulement son empreinte HMAC.
+CREATE TABLE IF NOT EXISTS code_connexion (
+    id_user          INTEGER     PRIMARY KEY REFERENCES utilisateur (id_user) ON DELETE CASCADE,
+    code_hash        CHAR(64)    NOT NULL,
+    date_expiration  TIMESTAMPTZ NOT NULL,
+    tentatives       SMALLINT    NOT NULL DEFAULT 0 CHECK (tentatives >= 0),
+    date_creation    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+COMMENT ON TABLE code_connexion IS 'Code de double authentification : empreinte seulement, valable 5 minutes, 5 essais.';
+
 -- ---------------------------------------------------------------------
 -- 5. Index sur les clés étrangères (recherches par patient, par médecin…)
 -- ---------------------------------------------------------------------
@@ -351,7 +362,7 @@ BEGIN
                         resultat_biologique, prescription, medicament, contenir, alerte,
                         rendez_vous, creneau, suivre, contenu_educatif, diffuser TO data_lecture;
         REVOKE ALL ON utilisateur, patient, medecin, administrateur, message,
-                      invitation, journal_acces FROM data_lecture;
+                      invitation, journal_acces, code_connexion FROM data_lecture;
     END IF;
 END $$;
 
