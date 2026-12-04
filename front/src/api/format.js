@@ -39,3 +39,25 @@ export const PRIORITE = {
   attention: { tone: "cyan", label: "Attention" },
   info: { tone: "grey", label: "Info" },
 };
+
+export function formatHeure(d) {
+  if (!d) return "—";
+  return new Date(d).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+}
+
+/** "2026-12-08T09:00:00Z" -> "mardi 8 décembre" (pour regrouper les créneaux par jour). */
+export function formatJour(d) {
+  if (!d) return "—";
+  const t = new Date(d).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+/** Statut d'un rendez-vous : texte + couleur. */
+export const STATUT_RDV = {
+  demande: { tone: "cyan", label: "En attente" },
+  prevu: { tone: "navy", label: "Confirmé" },
+  refuse: { tone: "gold", label: "Refusé" },
+  annule: { tone: "grey", label: "Annulé" },
+  honore: { tone: "grey", label: "Honoré" },
+  manque: { tone: "gold", label: "Manqué" },
+};

@@ -98,7 +98,7 @@ router.get('/patients/:id', async (req, res, next) => {
                 WHERE pr.id_patient = $1 ORDER BY pr.date_prescription DESC, m.nom`, [id]),
       db.query(`SELECT count(*)::int AS n FROM alerte WHERE id_patient = $1 AND statut <> 'traitee'`, [id]),
       db.query(`SELECT date_heure, motif, statut FROM rendez_vous
-                WHERE id_patient = $1 AND date_heure >= now() ORDER BY date_heure LIMIT 1`, [id]),
+                WHERE id_patient = $1 AND statut = 'prevu' AND date_heure >= now() ORDER BY date_heure LIMIT 1`, [id]),
     ]);
 
     const p = profil.rows[0];
@@ -160,6 +160,127 @@ router.post('/alertes/:id/traiter', async (req, res, next) => {
     if (!rows[0]) return res.status(404).json({ error: 'Alerte introuvable ou déjà traitée.' });
     await journaliser(req, Number(req.utilisateur.sub), 'traitement_alerte', 'succes');
     res.json({ id, traitee: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// --- Créneaux et rendez-vous (UC39) ------------------------------------------------
+// Le soignant ouvre des créneaux libres ; le patient en choisit un (statut « demande ») ;
+// le soignant accepte (« prevu ») ou refuse (« refuse », le créneau redevient libre).
+
+// GET /api/soignant/creneaux -> créneaux à venir, avec le rendez-vous actif qui les occupe
+router.get('/creneaux', async (req, res, next) => {
+  try {
+    const { rows } = await db.query(
+      `SELECT c.id_creneau AS id, c.debut, c.duree_min, c.lieu,
+              r.id_rdv, r.statut, r.motif, p.id_patient, p.prenom, p.nom
+       FROM creneau c
+       LEFT JOIN rendez_vous r ON r.id_creneau = c.id_creneau AND r.statut IN ('demande', 'prevu')
+       LEFT JOIN patient p ON p.id_patient = r.id_patient
+       WHERE c.id_medecin = $1 AND c.debut >= now()
+       ORDER BY c.debut LIMIT 300`,
+      [req.idMedecin]
+    );
+    res.json(rows.map((r) => ({
+      id: r.id, debut: r.debut, dureeMin: r.duree_min, lieu: r.lieu,
+      rdv: r.id_rdv ? { id: r.id_rdv, statut: r.statut, motif: r.motif, patientId: r.id_patient, patient: `${r.prenom} ${r.nom}` } : null,
+    })));
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST /api/soignant/creneaux { debut (date ISO), dureeMin, lieu? } -> créneau créé
+router.post('/creneaux', async (req, res, next) => {
+  try {
+    const debut = typeof req.body?.debut === 'string' ? new Date(req.body.debut) : null;
+    const dureeMin = Number(req.body?.dureeMin ?? 30);
+    const lieu = typeof req.body?.lieu === 'string' ? req.body.lieu.trim().slice(0, 150) || null : null;
+    if (!debut || Number.isNaN(debut.getTime())) return res.status(400).json({ error: 'Date et heure obligatoires.' });
+    if (debut.getTime() <= Date.now()) return res.status(400).json({ error: 'Le créneau doit être dans le futur.' });
+    if (!Number.isInteger(dureeMin) || dureeMin < 5 || dureeMin > 240) {
+      return res.status(400).json({ error: 'Durée invalide (entre 5 et 240 minutes).' });
+    }
+
+    const chevauche = await db.query(
+      `SELECT 1 FROM creneau WHERE id_medecin = $1
+         AND debut < $2::timestamptz + make_interval(mins => $3)
+         AND debut + make_interval(mins => duree_min) > $2::timestamptz`,
+      [req.idMedecin, debut.toISOString(), dureeMin]
+    );
+    if (chevauche.rowCount) return res.status(409).json({ error: 'Ce créneau chevauche un créneau existant.' });
+
+    const { rows } = await db.query(
+      `INSERT INTO creneau (id_medecin, debut, duree_min, lieu) VALUES ($1, $2, $3, $4)
+       RETURNING id_creneau AS id, debut, duree_min, lieu`,
+      [req.idMedecin, debut.toISOString(), dureeMin, lieu]
+    );
+    const c = rows[0];
+    res.status(201).json({ id: c.id, debut: c.debut, dureeMin: c.duree_min, lieu: c.lieu, rdv: null });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// DELETE /api/soignant/creneaux/:id -> supprime un créneau libre (pas s'il est demandé ou réservé)
+router.delete('/creneaux/:id', async (req, res, next) => {
+  try {
+    const id = idValide(req.params.id);
+    if (!id) return res.status(404).json({ error: 'Créneau introuvable.' });
+    const { rowCount } = await db.query(
+      `DELETE FROM creneau c WHERE c.id_creneau = $1 AND c.id_medecin = $2
+         AND NOT EXISTS (SELECT 1 FROM rendez_vous r WHERE r.id_creneau = c.id_creneau AND r.statut IN ('demande', 'prevu'))`,
+      [id, req.idMedecin]
+    );
+    if (!rowCount) return res.status(409).json({ error: 'Créneau introuvable, ou déjà demandé par un patient.' });
+    res.status(204).end();
+  } catch (err) {
+    next(err);
+  }
+});
+
+// GET /api/soignant/rendez-vous -> demandes en attente et rendez-vous à venir de ce soignant
+router.get('/rendez-vous', async (req, res, next) => {
+  try {
+    const { rows } = await db.query(
+      `SELECT r.id_rdv AS id, r.date_heure, r.motif, r.statut, c.duree_min, c.lieu,
+              p.id_patient, p.prenom, p.nom
+       FROM rendez_vous r
+       JOIN patient p ON p.id_patient = r.id_patient
+       LEFT JOIN creneau c ON c.id_creneau = r.id_creneau
+       WHERE r.id_medecin = $1 AND r.date_heure >= now() AND r.statut IN ('demande', 'prevu')
+       ORDER BY r.date_heure LIMIT 300`,
+      [req.idMedecin]
+    );
+    res.json(rows.map((r) => ({
+      id: r.id, date: r.date_heure, dureeMin: r.duree_min, lieu: r.lieu, motif: r.motif, statut: r.statut,
+      patientId: r.id_patient, patient: `${r.prenom} ${r.nom}`,
+    })));
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST /api/soignant/rendez-vous/:id/accepter | /refuser -> répond à une demande du patient
+const DECISIONS = {
+  accepter: { statut: 'prevu', action: 'acceptation_rdv' },
+  refuser: { statut: 'refuse', action: 'refus_rdv' },
+};
+router.post('/rendez-vous/:id/:decision', async (req, res, next) => {
+  try {
+    const decision = DECISIONS[req.params.decision];
+    const id = idValide(req.params.id);
+    if (!decision || !id) return res.status(404).json({ error: 'Rendez-vous introuvable.' });
+    const { rows } = await db.query(
+      `UPDATE rendez_vous SET statut = $3
+       WHERE id_rdv = $1 AND id_medecin = $2 AND statut = 'demande'
+       RETURNING id_rdv`,
+      [id, req.idMedecin, decision.statut]
+    );
+    if (!rows[0]) return res.status(404).json({ error: 'Demande introuvable ou déjà traitée.' });
+    await journaliser(req, Number(req.utilisateur.sub), decision.action, 'succes');
+    res.json({ id, statut: decision.statut });
   } catch (err) {
     next(err);
   }
