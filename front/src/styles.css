@@ -230,7 +230,7 @@ td { padding: 12px 10px; }
 .select:focus { outline: none; border-color: var(--cyan); }
 .toolbar .select { width: auto; min-width: 170px; }
 
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
 .stat {
   display: flex; gap: 12px; align-items: center; background: var(--white);
   border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);

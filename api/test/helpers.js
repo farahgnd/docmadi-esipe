@@ -88,6 +88,9 @@ async function nettoyer() {
     `DELETE FROM invitation WHERE id_medecin IN ${meds} OR id_admin IN (SELECT id_admin FROM administrateur WHERE id_user IN ${ids})`,
     `DELETE FROM message WHERE id_expediteur IN ${ids} OR id_destinataire IN ${ids}`,
     `DELETE FROM journal_acces WHERE id_user IN ${ids}`,
+    // Événements anonymes laissés par les tests (identifiant inconnu) : adresses de documentation et boucle locale.
+    `DELETE FROM journal_acces WHERE id_user IS NULL
+       AND (adresse_ip <<= '203.0.113.0/24' OR adresse_ip <<= '127.0.0.0/8' OR adresse_ip <<= '::ffff:127.0.0.0/104' OR adresse_ip = '::1')`,
     `DELETE FROM patient WHERE id_user IN ${ids}`,
     `DELETE FROM medecin WHERE id_user IN ${ids}`,
     `DELETE FROM administrateur WHERE id_user IN ${ids}`,

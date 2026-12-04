@@ -21,6 +21,9 @@ router.use(async (req, res, next) => {
   }
 });
 
+// Journal des accès et tableau de bord (A5, A6).
+router.use(require('./journaux'));
+
 const ROLE_FRONT = { patient: 'patient', medecin: 'soignant', admin: 'admin' };
 
 // GET /api/admin/utilisateurs -> [{ id, nom, prenom, email, role, service, statut, derniereConnexion }]

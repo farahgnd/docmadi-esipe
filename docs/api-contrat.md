@@ -130,9 +130,9 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | AD7 | POST | `/api/admin/utilisateurs/:id/reactiver` | admin | A | fait |
 | AD8 | POST | `/api/admin/utilisateurs/:id/renvoyer-invitation` | admin | A | fait |
 | AD9 | POST | `/api/admin/utilisateurs/:id/reinitialiser-mot-de-passe` | admin | A | fait |
-| AD10 | GET | `/api/admin/journaux` | admin | A | à faire |
-| AD11 | GET | `/api/admin/journaux/export.csv` | admin | A | à faire |
-| AD12 | GET | `/api/admin/stats` | admin | A | à faire |
+| AD10 | GET | `/api/admin/journaux` | admin | A | fait |
+| AD11 | GET | `/api/admin/journaux/export.csv` | admin | A | fait |
+| AD12 | GET | `/api/admin/stats` | admin | A | fait |
 | AD13 | GET | `/api/admin/securite` | admin | A | à faire |
 | AD14 | PUT | `/api/admin/securite` | admin | A | à faire |
 | AD15 | GET | `/api/admin/securite/etat` | admin | A | à faire |
@@ -1146,7 +1146,7 @@ le mot de passe : un lien de réinitialisation (même mécanisme qu'AU6, puis AU
 
 Journal : `reinitialisation_mdp_admin`.
 
-### AD10 — `GET /api/admin/journaux` · A · à faire
+### AD10 — `GET /api/admin/journaux` · A · fait (A5/A6)
 
 Journal des accès (UC50).
 
@@ -1174,7 +1174,7 @@ Correspondance de `type` : `connexion` = `type_action = connexion` et `statut = 
 `utilisateur`, `email` et `role` valent `null` pour un échec de connexion sur un identifiant inconnu.
 400 si un paramètre est invalide.
 
-### AD11 — `GET /api/admin/journaux/export.csv` · A · à faire
+### AD11 — `GET /api/admin/journaux/export.csv` · A · fait (A5/A6)
 
 Mêmes filtres qu'AD10 (sans `page` / `parPage`), 50 000 lignes au plus.
 
@@ -1186,7 +1186,7 @@ Les erreurs restent en JSON (400 paramètres, 401, 403). Le front appelle cette 
 
 Journal : `export_journaux`.
 
-### AD12 — `GET /api/admin/stats` · A · à faire
+### AD12 — `GET /api/admin/stats` · A · fait (A5/A6)
 
 Tableau de bord admin (UC49). Uniquement des **compteurs agrégés**.
 

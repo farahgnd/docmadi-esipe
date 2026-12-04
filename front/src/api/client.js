@@ -48,3 +48,34 @@ export async function apiFetch(path, { method = "GET", body, auth = true } = {})
   }
   return data;
 }
+
+/**
+ * Téléchargement d'un fichier protégé (export CSV) : le jeton part dans l'en-tête, jamais dans l'URL.
+ * Les erreurs restent en JSON, comme pour apiFetch.
+ */
+export async function apiDownload(path, nomParDefaut = "export") {
+  const token = getToken();
+  let res;
+  try {
+    res = await fetch(`${API_URL}${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  } catch {
+    throw new ApiError(0, "Serveur injoignable. Vérifiez votre connexion et réessayez.");
+  }
+  if (!res.ok) {
+    const data = await res.json().catch(() => null);
+    if (res.status === 401 && token) {
+      logout();
+      window.location.assign("/connexion?expire=1");
+    }
+    throw new ApiError(res.status, data?.error || "Une erreur est survenue.");
+  }
+  const nom = /filename="([^"]+)"/.exec(res.headers.get("Content-Disposition") || "")?.[1] || nomParDefaut;
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = nom;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}

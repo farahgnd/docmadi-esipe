@@ -61,3 +61,18 @@ export const STATUT_RDV = {
   honore: { tone: "grey", label: "Honoré" },
   manque: { tone: "gold", label: "Manqué" },
 };
+
+/** Libellés des actions du journal d'accès (api : journaliser). */
+export const ACTIONS_JOURNAL = {
+  connexion: "Connexion", mot_de_passe_ok: "Mot de passe correct", double_authentification: "Code de connexion",
+  deconnexion: "Déconnexion", consultation_dossier: "Consultation dossier", traitement_alerte: "Traitement d'une alerte",
+  modification_compte: "Modification d'un compte", suspension_compte: "Suspension d'un compte",
+  reactivation_compte: "Réactivation d'un compte", reinitialisation_mdp_admin: "Réinitialisation par l'admin",
+  creation_compte_patient: "Création d'un patient", creation_compte_soignant: "Création d'un soignant",
+  creation_compte_medecin: "Création d'un soignant", renvoi_invitation: "Renvoi d'invitation",
+  activation_compte: "Activation du compte", demande_reinitialisation: "Mot de passe oublié",
+  reinitialisation_mdp: "Nouveau mot de passe", demande_rdv: "Demande de rendez-vous", annulation_rdv: "Annulation de rendez-vous",
+  acceptation_rdv: "Rendez-vous accepté", refus_rdv: "Rendez-vous refusé", saisie_patient: "Saisie du jour",
+  prise_medicament: "Prise de médicament", export_journaux: "Export des journaux", envoi_message: "Message envoyé",
+};
+export const libelleAction = (a) => ACTIONS_JOURNAL[a] || libelle(a);
