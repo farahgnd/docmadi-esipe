@@ -52,4 +52,42 @@ function envoyerInvitation({ email, prenom, role, lien }) {
   return envoyerEmail({ a: email, sujet: 'Activez votre compte Docmadi', texte, html });
 }
 
-module.exports = { envoyerEmail, envoyerInvitation };
+const PIED = 'Projet étudiant ESIPE : toutes les données sont fictives.';
+
+// Lien de réinitialisation du mot de passe (AU6, valable 30 min, une seule fois).
+function envoyerLienReinitialisation({ email, lien }) {
+  const texte = [
+    'Bonjour,',
+    '',
+    'Vous avez demandé à changer votre mot de passe Docmadi. Ouvrez ce lien (valable 30 minutes, une seule fois) :',
+    lien,
+    '',
+    "Si vous n'avez rien demandé, ignorez ce message : votre mot de passe actuel reste valable.",
+    '',
+    PIED,
+  ].join('\n');
+  const html = `<p>Bonjour,</p>
+<p>Vous avez demandé à changer votre mot de passe <b>Docmadi</b>.</p>
+<p><a href="${echapper(lien)}" style="display:inline-block;padding:12px 20px;background:#14213d;color:#ffffff;text-decoration:none;border-radius:8px">Choisir un nouveau mot de passe</a></p>
+<p>Le lien est valable 30 minutes et ne sert qu'une fois. Si vous n'avez rien demandé, ignorez ce message.</p>
+<p style="color:#666;font-size:12px">${PIED}</p>`;
+  return envoyerEmail({ a: email, sujet: 'Réinitialisation de votre mot de passe Docmadi', texte, html });
+}
+
+// Code de vérification à 6 chiffres (AU7/AU9, valable 10 min).
+function envoyerCode({ email, code }) {
+  const texte = [
+    `Votre code de vérification Docmadi : ${code}`,
+    '',
+    'Il est valable 10 minutes. Ne le communiquez à personne.',
+    '',
+    PIED,
+  ].join('\n');
+  const html = `<p>Votre code de vérification <b>Docmadi</b> :</p>
+<p style="font-size:28px;letter-spacing:6px;font-weight:bold">${echapper(code)}</p>
+<p>Il est valable 10 minutes. Ne le communiquez à personne.</p>
+<p style="color:#666;font-size:12px">${PIED}</p>`;
+  return envoyerEmail({ a: email, sujet: `Votre code Docmadi : ${code}`, texte, html });
+}
+
+module.exports = { envoyerEmail, envoyerInvitation, envoyerLienReinitialisation, envoyerCode };

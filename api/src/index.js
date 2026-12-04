@@ -9,6 +9,7 @@ const auth = require('./auth');
 const soignant = require('./soignant');
 const patient = require('./patient');
 const invitations = require('./invitations');
+const motdepasse = require('./motdepasse');
 const admin = require('./admin');
 
 const VERSION = '0.5.0';
@@ -45,6 +46,7 @@ app.get('/api/test', accueil);
 // --- Routes métier -----------------------------------------------------
 app.use('/api/auth', auth.router);
 app.use('/api/auth', invitations.router);
+app.use('/api/auth', motdepasse.router);
 app.use('/api/soignant', soignant);
 app.use('/api/patient', patient);
 app.use('/api/admin', admin);

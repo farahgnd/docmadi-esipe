@@ -7,11 +7,11 @@
 - 2026-12-04 — Migrations : `infra/sql/NN_*.sql` (NN ≥ 02), appliquées une seule fois par `infra/appliquer-schema.js` et notées dans `schema_migrations`. Plages : A 10-19, B 20-29, C 30-39. Le compte applicatif reçoit les droits sur les nouvelles tables ; `data_lecture`, aucun par défaut.
 - 2026-12-04 — SMS abandonné pour le MVP (numéro ACS payant) : e-mail seulement pour les liens et la MFA.
 - 2026-12-04 — Accents remis dans les CSV fictifs par `data/corriger-accents.py`. Les codes techniques (`nom_symptome`, `type_analyse`…) restent inchangés.
+- 2026-12-04 — Mot de passe oublié (A2) : `api/src/motdepasse.js` + migration `10_jeton_usage_unique.sql`. Lien 30 min à usage unique, puis code à 6 chiffres par e-mail (HMAC avec JWT_SECRET, 5 essais). Validation commune extraite dans `api/src/validation.js`. En local sans ACS : `MAIL_DEBUG=1` affiche lien et code dans la console.
 
 ## Bugs résolus
 
 ## À faire
-- Intégrer la PR farahgnd/docmadi-esipe#10 (rendez-vous) : B1.
 - Écrans patient : « Enregistrer » ne fait rien dans `front/src/pages/patient/Entry.jsx` et `Profile.jsx`, et l'accueil affiche « Prénom » en dur (`Dashboard.jsx:10`).
 - Le formulaire de saisie n'a pas les codes symptômes du moteur (`backend/backend_anomalies/config.py`, `SYMPTOMES_POIDS`).
 - Le compte `patient.demo` n'a aucune donnée : lui créer un historique fictif.
