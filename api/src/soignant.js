@@ -20,6 +20,9 @@ router.use(async (req, res, next) => {
   }
 });
 
+// Messagerie avec les patients suivis (B5).
+router.use('/messages', require('./messages').soignant);
+
 const idValide = (v) => (/^\d{1,9}$/.test(String(v)) ? Number(v) : null);
 const priorite = (critiques, ouvertes) => (critiques > 0 ? 'haute' : ouvertes > 0 ? 'moyenne' : 'basse');
 const RANG = { haute: 0, moyenne: 1, basse: 2 };

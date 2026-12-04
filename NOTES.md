@@ -15,6 +15,7 @@
 - 2026-12-04 — Traitement et prises (B4) : migration `20_prise_medicament.sql` (colonne `contenir.horaires` + table `prise_medicament`), `api/src/traitements.js`, `Treatment.jsx`. Horaires du jeu fictif déduits de la molécule (2 prises/jour pour tacrolimus, MMF, ciclosporine, évérolimus ; 1 le matin pour prednisone et azathioprine ; aucune pour le bélatacept, perfusion). Colonne `horaires` ajoutée à `data/csv/15_contenir.csv`.
 - 2026-12-04 — Journaux d'accès, export CSV et statistiques admin (A5/A6) : `api/src/journaux.js` (monté dans `admin.js`), migration `11_index_journal.sql`. Export CSV : BOM + `;`, cellules commençant par `= + - @` neutralisées (injection de formule Excel), téléchargement par `fetch` avec en-tête (`apiDownload` dans `front/src/api/client.js`), jamais le jeton dans l'URL. « Saisies par jour » = patients ayant une mesure ou un symptôme ce jour-là.
 - 2026-12-04 — Reste à faire et répartition à 2 : `docs/plan.md`.
+- 2026-12-04 — Messagerie (B5) : `api/src/messages.js` (un routeur par côté, monté dans `patient.js` et `soignant.js`), composant commun `front/src/components/Messagerie.jsx`, rafraîchi toutes les 20 s. Cloisonnement par `suivre` (404 sinon). Ouvrir un fil marque les messages reçus comme lus.
 
 ## Bugs résolus
 - 2026-12-04 — Sur Azure, `infra/setup-environnements.js:85` donne par défaut la lecture de toute nouvelle table à `data_lecture` : `jeton_usage_unique` était lisible par l'équipe Data sur `docmadi_test`. `infra/appliquer-schema.js` retire maintenant ce droit à chaque exécution (liste `TABLES_SENSIBLES`, à compléter pour toute nouvelle table sensible).
@@ -31,3 +32,4 @@
 - Mise en ligne de la MFA : créer la table `code_connexion` en prod AVANT de déployer l'API, sinon plus personne ne peut se connecter.
 - Azure : appliquer la migration 20 (`node infra/appliquer-schema.js docmadi_test`, compte `farah_admin`) AVANT toute réimportation des CSV (nouvelle colonne `horaires`) et avant de déployer l'API.
 - Observance : remonter le taux de prises confirmées dans le dossier soignant (B4, côté soignant).
+- Messagerie : créer la notification « Nouveau message » quand B6 (table `notification`) sera fait (`api/src/messages.js`, POST).

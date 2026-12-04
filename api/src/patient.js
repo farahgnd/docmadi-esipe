@@ -26,6 +26,8 @@ router.use(require('./saisies').router);
 router.use(require('./suivi'));
 // Traitement et prises (P6, P7).
 router.use(require('./traitements').router);
+// Messagerie avec les médecins qui suivent le patient (B5).
+router.use('/messages', require('./messages').patient);
 
 const idValide = (v) => (/^\d{1,9}$/.test(String(v)) ? Number(v) : null);
 const nomMedecin = (r) => `Dr ${r.medecin_prenom} ${r.medecin_nom}`.trim();

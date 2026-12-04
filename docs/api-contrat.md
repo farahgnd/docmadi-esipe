@@ -55,7 +55,7 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | `limiteConnexion` (existe) | `POST /api/auth/login` | 5 échecs / 15 min par couple (IP, identifiant). Les succès ne comptent pas. En-têtes `RateLimit-*` (draft-7). |
 | `limiteActivation` (existe) | `GET /api/auth/invitation/:token`, `POST /api/auth/activer` | 30 requêtes / h par IP. |
 | `limiteMotDePasse` (à faire, A) | `forgot-password`, `reset-password`, `verify-code`, `resend-code` | 5 requêtes / 15 min par (IP, e-mail ou jeton) ; `resend-code` : 1 / 60 s. |
-| `limiteEnvoi` (à faire, B) | `POST /api/patient/messages`, `POST /api/soignant/messages` | 30 messages / 15 min par utilisateur. |
+| `limiteEnvoi` (fait, B5) | `POST /api/patient/messages`, `POST /api/soignant/messages` | 30 messages / 15 min par utilisateur. |
 
 ---
 
@@ -91,9 +91,9 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | P12 | GET | `/api/patient/notifications` | patient | B | à faire |
 | P13 | POST | `/api/patient/notifications/:id/lue` | patient | B | à faire |
 | P14 | POST | `/api/patient/notifications/tout-lire` | patient | B | à faire |
-| P15 | GET | `/api/patient/messages` | patient | B | à faire |
-| P16 | GET | `/api/patient/messages/:soignantId` | patient | B | à faire |
-| P17 | POST | `/api/patient/messages` | patient | B | à faire |
+| P15 | GET | `/api/patient/messages` | patient | B | fait |
+| P16 | GET | `/api/patient/messages/:soignantId` | patient | B | fait |
+| P17 | POST | `/api/patient/messages` | patient | B | fait |
 | P18 | GET | `/api/patient/profil` | patient | B | à faire |
 | P19 | PUT | `/api/patient/profil` | patient | B | à faire |
 | **Soignant** | | | | | |
@@ -109,9 +109,9 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | S10 | GET | `/api/soignant/rendez-vous` | soignant | B | PR #10 |
 | S11 | POST | `/api/soignant/rendez-vous/:id/accepter` | soignant | B | PR #10 |
 | S12 | POST | `/api/soignant/rendez-vous/:id/refuser` | soignant | B | PR #10 |
-| S13 | GET | `/api/soignant/messages` | soignant | B | à faire |
-| S14 | GET | `/api/soignant/messages/:patientId` | soignant | B | à faire |
-| S15 | POST | `/api/soignant/messages` | soignant | B | à faire |
+| S13 | GET | `/api/soignant/messages` | soignant | B | fait |
+| S14 | GET | `/api/soignant/messages/:patientId` | soignant | B | fait |
+| S15 | POST | `/api/soignant/messages` | soignant | B | fait |
 | **Éducation** | | | | | |
 | E1 | GET | `/api/education/articles` | patient, soignant | C | à faire |
 | E2 | GET | `/api/education/articles/:id` | patient, soignant | C | à faire |
@@ -666,7 +666,7 @@ Pas de corps. 200 : `{ "id": 77, "lu": true }`. 404 `"Notification introuvable."
 
 Pas de corps. 200 : `{ "marquees": 3 }`.
 
-### P15 — `GET /api/patient/messages` · B · à faire
+### P15 — `GET /api/patient/messages` · B · fait (B5)
 
 Liste des conversations (UC18) : une par soignant qui suit le patient, même sans message.
 
@@ -680,7 +680,7 @@ Liste des conversations (UC18) : une par soignant qui suit le patient, même san
 ```
 Ordre : conversations avec non lus d'abord, puis par date du dernier message décroissante.
 
-### P16 — `GET /api/patient/messages/:soignantId` · B · à faire
+### P16 — `GET /api/patient/messages/:soignantId` · B · fait (B5)
 
 Fil avec un soignant. **Marque comme lus** les messages reçus de ce soignant (`date_lecture = now()`).
 
@@ -699,7 +699,7 @@ Paramètres : `avant` (horodatage ISO, facultatif) pour charger les plus anciens
 ```
 `messages` en ordre chronologique. 404 `"Conversation introuvable."` si ce soignant ne suit pas le patient.
 
-### P17 — `POST /api/patient/messages` · B · à faire
+### P17 — `POST /api/patient/messages` · B · fait (B5)
 
 | Champ | Type | Contraintes |
 | --- | --- | --- |
@@ -918,7 +918,7 @@ Pas de corps. Seulement sur une demande (`statut = demande`) adressée à ce soi
 
 Journal : `acceptation_rdv` / `refus_rdv`. **À faire (B)** : créer une notification patient (P12) à chaque décision.
 
-### S13 — `GET /api/soignant/messages` · B · à faire
+### S13 — `GET /api/soignant/messages` · B · fait (B5)
 
 Conversations avec les patients suivis **qui ont au moins un message** (UC37). Non lues d'abord, puis date du dernier message décroissante.
 
@@ -933,13 +933,13 @@ Paramètres : `q` (facultatif, ≤ 100) : filtre sur le nom ou le prénom du pat
 ]
 ```
 
-### S14 — `GET /api/soignant/messages/:patientId` · B · à faire
+### S14 — `GET /api/soignant/messages/:patientId` · B · fait (B5)
 
 Même forme que P16 (`"patient": { "id": 1094, "nom": "Léa Martin" }` à la place de `soignant`), même pagination
 (`avant`). Marque comme lus les messages reçus de ce patient.
 404 `"Conversation introuvable."` si le patient n'est pas suivi.
 
-### S15 — `POST /api/soignant/messages` · B · à faire
+### S15 — `POST /api/soignant/messages` · B · fait (B5)
 
 | Champ | Type | Contraintes |
 | --- | --- | --- |
@@ -947,7 +947,7 @@ Même forme que P16 (`"patient": { "id": 1094, "nom": "Léa Martin" }` à la pla
 | `contenu` | string | 1 à 2000 caractères |
 
 201 : même forme que P17. Erreurs : 400 (vide, trop long), 404 (patient non suivi), 429 (`limiteEnvoi`).
-**Effet de bord** : crée une notification `rappel` « Nouveau message de Dr … » pour le patient.
+**Effet de bord** : crée une notification `rappel` « Nouveau message de Dr … » pour le patient (**à brancher avec B6**, la table `notification` n'existe pas encore).
 
 ---
 

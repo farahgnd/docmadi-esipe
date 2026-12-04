@@ -192,6 +192,27 @@ td { padding: 12px 10px; }
 .chat-room .messages .empty { flex: 1; justify-content: center; }
 .composer { display: flex; gap: 8px; margin-top: 12px; }
 .composer .input-wrap { flex: 1; background: var(--grey); border-color: var(--grey); }
+.composer textarea.input { resize: none; font: inherit; line-height: 1.4; }
+.composer .btn { align-self: flex-end; }
+/* Messagerie : liste des conversations et fil */
+.conv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; overflow-y: auto; max-height: 520px; }
+.conv {
+  width: 100%; text-align: left; display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px;
+  border: 0; background: transparent; color: var(--navy); cursor: pointer; font: inherit;
+}
+.conv:hover { background: #f1f2f5; }
+.conv-active { background: var(--grey); }
+.conv:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.conv-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.conv-extrait { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat-title { padding-bottom: 12px; border-bottom: 1px solid var(--grey); margin-bottom: 12px; }
+.messages-fil { overflow-y: auto; max-height: 460px; min-height: 240px; display: block; }
+.bulles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.bulle { max-width: 75%; padding: 10px 14px; border-radius: 16px; }
+.bulle-moi { align-self: flex-end; background: var(--navy); color: var(--white); border-bottom-right-radius: 4px; }
+.bulle-autre { align-self: flex-start; background: #f1f2f5; color: var(--navy); border-bottom-left-radius: 4px; }
+.bulle-texte { white-space: pre-wrap; overflow-wrap: anywhere; }
+.bulle-date { font-size: 0.75rem; opacity: 0.75; margin-top: 4px; text-align: right; }
 
 .range { width: 100%; accent-color: var(--cyan); }
 .checks { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
