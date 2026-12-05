@@ -1329,9 +1329,10 @@ Seulement un **brouillon** jamais publié (`dejaPublie: false`). **204**. 404 ; 
 
 ## 10. Moteur de risque (interne) — propriétaire C
 
-Service Python séparé, **jamais appelé par le front**. Seule l'API Node l'appelle, sur le réseau interne
-(Container Apps, ingress interne ; `127.0.0.1` en local). Adresse dans la variable `MOTEUR_URL` ; secret partagé
-dans `MOTEUR_CLE`, envoyé dans l'en-tête `X-Cle-Interne` (noms à ajouter dans `.env.example`).
+Service Python séparé, **jamais appelé par le front**. Seule l'API Node l'appelle (`127.0.0.1` en local). En ligne, l'environnement Container Apps « express » ne permet pas
+l'accès privé entre applications : l'adresse du moteur est publique, mais `/analyse` exige la clé (401 sinon) et la
+documentation automatique est désactivée. Adresse dans la variable `RISK_ENGINE_URL` ; secret partagé dans `MOTEUR_CLE`,
+envoyé dans l'en-tête `X-Cle-Interne`.
 Le moteur **lit** PostgreSQL (rôle `data_lecture` : lecture des tables médicales seulement) et n'écrit rien :
 c'est l'API Node qui crée les alertes.
 
