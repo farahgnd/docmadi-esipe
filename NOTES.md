@@ -25,6 +25,8 @@
 
 - 2026-12-05 : mise en ligne API 0.5.0 + front 0.4.0 (api/front-docmadi-v2) ; migrations 10-22 appliquées sur `docmadi` avec farah_admin ; historique de démo ajouté. Raiyan est Propriétaire permanent de rg-docmadi-infra ; `az` exige un login MFA (`--use-device-code`). Diagnostic lecture seule : `infra/etat-base.js`.
 
+- 2026-12-05 : la MFA s'applique à tous les comptes ; les comptes de démo @exemple.test ne reçoivent pas le code en ligne. `infra/emails-demo.js --boite …` les redirige vers des alias « + » d'une vraie boîte (adresse passée en argument, jamais dans le code) ; `--restaurer` avant de relancer creer-comptes-demo/simuler-historique/importer-csv.
+
 ## Bugs résolus
 - 2026-12-04 — Sur Azure, `infra/setup-environnements.js:85` donne par défaut la lecture de toute nouvelle table à `data_lecture` : `jeton_usage_unique` était lisible par l'équipe Data sur `docmadi_test`. `infra/appliquer-schema.js` retire maintenant ce droit à chaque exécution (liste `TABLES_SENSIBLES`, à compléter pour toute nouvelle table sensible).
 - 2026-12-04 — `front/src/components/OtpInput.jsx` : une saisie rapide ou le remplissage automatique du code ne gardait que le 1er chiffre (état périmé + `maxLength=1`). Les chiffres sont maintenant répartis dans les cases.

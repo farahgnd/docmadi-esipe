@@ -24,6 +24,13 @@ if (base === 'docmadi' && !args.includes('--confirmer-prod')) {
   process.exit(1);
 }
 
+for (const v of ['PGHOST', 'PGUSER', 'PGPASSWORD']) {
+  if (!process.env[v]) {
+    console.error(`Erreur : la variable ${v} est vide (session PowerShell ou infra/.env).`);
+    process.exit(1);
+  }
+}
+
 // Mot de passe de 16 caractères sans caractères ambigus.
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
 const motDePasse = () => Array.from(crypto.randomBytes(16), (b) => ALPHABET[b % ALPHABET.length]).join('');
@@ -97,7 +104,9 @@ const COMPTES = [
     }
   } catch (err) {
     await client.query('ROLLBACK').catch(() => {});
-    console.error(`Erreur : ${err.message}`);
+    // Certaines erreurs réseau (AggregateError) n'ont pas de message : on affiche le code et les détails.
+    const details = (err.errors || []).map((e) => e.message || e.code).filter(Boolean).join(' ; ');
+    console.error(`Erreur : ${err.message || err.code || err.name}${details ? ` (${details})` : ''}`);
     process.exitCode = 1;
   } finally {
     await client.end().catch(() => {});
