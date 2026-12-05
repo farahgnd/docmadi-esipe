@@ -13,7 +13,7 @@ const motdepasse = require('./motdepasse');
 const admin = require('./admin');
 const education = require('./education');
 
-const VERSION = '0.5.0';
+const VERSION = '0.6.0';
 const PORT = Number(process.env.PORT || 3000);
 const app = express();
 
