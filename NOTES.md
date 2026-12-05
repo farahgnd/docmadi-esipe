@@ -23,6 +23,8 @@
 
 - 2026-12-04 : l'admin choisit les patients suivis d'un médecin (création et fiche, `api/src/admin.js` appliquerPatients, `front/src/components/PatientPicker.jsx`). Un patient garde 1 à 5 médecins.
 
+- 2026-12-05 : mise en ligne API 0.5.0 + front 0.4.0 (api/front-docmadi-v2) ; migrations 10-22 appliquées sur `docmadi` avec farah_admin ; historique de démo ajouté. Raiyan est Propriétaire permanent de rg-docmadi-infra ; `az` exige un login MFA (`--use-device-code`). Diagnostic lecture seule : `infra/etat-base.js`.
+
 ## Bugs résolus
 - 2026-12-04 — Sur Azure, `infra/setup-environnements.js:85` donne par défaut la lecture de toute nouvelle table à `data_lecture` : `jeton_usage_unique` était lisible par l'équipe Data sur `docmadi_test`. `infra/appliquer-schema.js` retire maintenant ce droit à chaque exécution (liste `TABLES_SENSIBLES`, à compléter pour toute nouvelle table sensible).
 - 2026-12-04 — `front/src/components/OtpInput.jsx` : une saisie rapide ou le remplissage automatique du code ne gardait que le 1er chiffre (état périmé + `maxLength=1`). Les chiffres sont maintenant répartis dans les cases.
