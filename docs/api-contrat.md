@@ -113,13 +113,13 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | S14 | GET | `/api/soignant/messages/:patientId` | soignant | B | fait |
 | S15 | POST | `/api/soignant/messages` | soignant | B | fait |
 | **Éducation** | | | | | |
-| E1 | GET | `/api/education/articles` | patient, soignant | C | à faire |
-| E2 | GET | `/api/education/articles/:id` | patient, soignant | C | à faire |
-| E3 | GET | `/api/education/quiz` | patient, soignant | C | à faire |
-| E4 | GET | `/api/education/quiz/:id` | patient, soignant | C | à faire |
-| E5 | POST | `/api/education/quiz/:id/reponses` | patient | C | à faire |
-| E6 | GET | `/api/education/quiz/resultats` | patient | C | à faire |
-| E7 | GET | `/api/education/faq` | patient, soignant | C | à faire |
+| E1 | GET | `/api/education/articles` | patient, soignant | C | fait (local) |
+| E2 | GET | `/api/education/articles/:id` | patient, soignant | C | fait (local) |
+| E3 | GET | `/api/education/quiz` | patient, soignant | C | fait (local) |
+| E4 | GET | `/api/education/quiz/:id` | patient, soignant | C | fait (local) |
+| E5 | POST | `/api/education/quiz/:id/reponses` | patient | C | fait (local) |
+| E6 | GET | `/api/education/quiz/resultats` | patient | C | fait (local) |
+| E7 | GET | `/api/education/faq` | patient, soignant | C | fait (local) |
 | **Administration** | | | | | |
 | AD1 | GET | `/api/admin/utilisateurs` | admin | A | existe |
 | AD2 | POST | `/api/admin/utilisateurs` (soignant : `patientIds[]` optionnel) | admin | A | fait |
@@ -138,13 +138,13 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | AD14 | PUT | `/api/admin/securite` | admin | A | à faire |
 | AD15 | GET | `/api/admin/securite/etat` | admin | A | à faire |
 | AD16 | GET | `/api/admin/roles` | admin | A | à faire |
-| AD17 | GET | `/api/admin/contenus` | admin | C | à faire |
-| AD18 | GET | `/api/admin/contenus/:id` | admin | C | à faire |
-| AD19 | POST | `/api/admin/contenus` | admin | C | à faire |
-| AD20 | PUT | `/api/admin/contenus/:id` | admin | C | à faire |
-| AD21 | POST | `/api/admin/contenus/:id/publier` | admin | C | à faire |
-| AD22 | POST | `/api/admin/contenus/:id/depublier` | admin | C | à faire |
-| AD23 | DELETE | `/api/admin/contenus/:id` | admin | C | à faire |
+| AD17 | GET | `/api/admin/contenus` | admin | C | fait (local) |
+| AD18 | GET | `/api/admin/contenus/:id` | admin | C | fait (local) |
+| AD19 | POST | `/api/admin/contenus` | admin | C | fait (local) |
+| AD20 | PUT | `/api/admin/contenus/:id` | admin | C | fait (local) |
+| AD21 | POST | `/api/admin/contenus/:id/publier` | admin | C | fait (local) |
+| AD22 | POST | `/api/admin/contenus/:id/depublier` | admin | C | fait (local) |
+| AD23 | DELETE | `/api/admin/contenus/:id` | admin | C | fait (local) |
 | **Interne (non exposé au front)** | | | | | |
 | M1 | POST | `<moteur>/analyse` | service API Node | C | fait (local) |
 | M2 | GET | `<moteur>/health` | service API Node | C | fait (local) |
@@ -1270,18 +1270,18 @@ Matrice des droits, **en lecture seule** pour le MVP : les droits sont appliqué
 ```
 Liste = celle de `Roles.jsx`, ajustée à ce que fait vraiment l'API (ex. publier des contenus : `admin` seul tant que § 12 n'est pas tranché).
 
-### AD17 — `GET /api/admin/contenus` · C · à faire
+### AD17 — `GET /api/admin/contenus` · C · fait (local)
 
 Paramètres : `type` (facultatif) : `article` | `quiz` | `faq`.
 
 200 :
 ```json
 [ { "id": 3, "titre": "Comprendre les immunosuppresseurs", "type": "article", "auteur": "Dr Paul Durand",
-    "statut": "publie", "majLe": "2026-11-15T09:00:00.000Z" } ]
+    "statut": "publie", "dejaPublie": true, "majLe": "2026-11-15T09:00:00.000Z" } ]
 ```
 `statut` : `brouillon` | `publie` (le front affiche « publié »). Pour une FAQ, `titre` = la question.
 
-### AD18 — `GET /api/admin/contenus/:id` · C · à faire
+### AD18 — `GET /api/admin/contenus/:id` · C · fait (local)
 
 200 : l'objet AD17 + le contenu selon le type :
 - article : `"categorie"`, `"resume"`, `"contenu"` ;
@@ -1290,7 +1290,7 @@ Paramètres : `type` (facultatif) : `article` | `quiz` | `faq`.
 
 404 `"Contenu introuvable."`.
 
-### AD19 — `POST /api/admin/contenus` · C · à faire
+### AD19 — `POST /api/admin/contenus` · C · fait (local)
 
 Crée un **brouillon**.
 
@@ -1311,19 +1311,19 @@ Crée un **brouillon**.
 
 201 : l'objet complet (forme d'AD18), `statut: "brouillon"`. 400 avec le champ en cause. Journal : `creation_contenu`.
 
-### AD20 — `PUT /api/admin/contenus/:id` · C · à faire
+### AD20 — `PUT /api/admin/contenus/:id` · C · fait (local)
 
 Mêmes champs qu'AD19 sauf `type` (non modifiable). Un contenu publié reste publié. 200 : l'objet complet.
 400 ; 404. Journal : `modification_contenu`.
 
-### AD21 / AD22 — `POST /api/admin/contenus/:id/publier` et `/depublier` · C · à faire
+### AD21 / AD22 — `POST /api/admin/contenus/:id/publier` et `/depublier` · C · fait (local)
 
 Pas de corps. 200 : `{ "id": 3, "statut": "publie" }` / `{ "id": 3, "statut": "brouillon" }`.
 404 ; 409 `"Ce contenu est déjà publié."` / `"Ce contenu n'est pas publié."`. Journal : `publication_contenu`.
 
-### AD23 — `DELETE /api/admin/contenus/:id` · C · à faire
+### AD23 — `DELETE /api/admin/contenus/:id` · C · fait (local)
 
-Seulement un **brouillon** jamais publié. **204**. 404 ; 409 `"Dépubliez ce contenu avant de le supprimer."`.
+Seulement un **brouillon** jamais publié (`dejaPublie: false`). **204**. 404 ; 409 `"Dépubliez ce contenu avant de le supprimer."` (publié) ou `"Ce contenu a déjà été publié : gardez-le en brouillon plutôt que de le supprimer."`. Journal : `suppression_contenu`.
 
 ---
 

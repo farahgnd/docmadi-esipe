@@ -11,6 +11,7 @@ const patient = require('./patient');
 const invitations = require('./invitations');
 const motdepasse = require('./motdepasse');
 const admin = require('./admin');
+const education = require('./education');
 
 const VERSION = '0.5.0';
 const PORT = Number(process.env.PORT || 3000);
@@ -50,6 +51,7 @@ app.use('/api/auth', motdepasse.router);
 app.use('/api/soignant', soignant);
 app.use('/api/patient', patient);
 app.use('/api/admin', admin);
+app.use('/api/education', education.router);
 
 // --- Erreurs -----------------------------------------------------------
 app.use((req, res) => res.status(404).json({ error: 'Route inconnue.' }));

@@ -76,3 +76,12 @@ export const ACTIONS_JOURNAL = {
   prise_medicament: "Prise de médicament", export_journaux: "Export des journaux", envoi_message: "Message envoyé",
 };
 export const libelleAction = (a) => ACTIONS_JOURNAL[a] || libelle(a);
+
+// Catégories des articles éducatifs (contrat E1).
+export const CATEGORIES_CONTENU = {
+  traitement: "Traitement",
+  alimentation: "Alimentation",
+  activite: "Activité physique",
+  symptomes: "Symptômes",
+  vie_quotidienne: "Vie quotidienne",
+};

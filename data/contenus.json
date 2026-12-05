@@ -1,0 +1,185 @@
+{
+  "_avertissement": "Contenus éducatifs de départ, informations générales rédigées pour le prototype. À FAIRE VALIDER PAR L'ÉQUIPE MÉDICALE avant tout usage réel. Aucun conseil personnalisé ni posologie : le patient suit toujours les consignes de son équipe.",
+  "articles": [
+    {
+      "cle": "art-immunosuppresseurs",
+      "titre": "Pourquoi prendre ses immunosuppresseurs chaque jour",
+      "categorie": "traitement",
+      "resume": "Ces médicaments empêchent le corps de rejeter le nouveau rein. Ils doivent être pris tous les jours, à heure fixe, même quand tout va bien.",
+      "contenu": "## À quoi servent-ils ?\n\nLe système immunitaire protège le corps contre ce qu'il ne connaît pas. Sans traitement, il considérerait le rein greffé comme un intrus et chercherait à le détruire : c'est le **rejet**.\n\nLes immunosuppresseurs (par exemple le tacrolimus, le mycophénolate ou les corticoïdes) freinent cette réaction.\n\n## Pourquoi tous les jours, à heure fixe ?\n\n- Leur effet dépend d'une quantité **stable** de médicament dans le sang.\n- Un oubli, même ponctuel, peut suffire à déclencher un rejet, parfois sans aucun symptôme au début.\n- Un rejet peut survenir **des années** après la greffe : le traitement est à vie.\n\n## Les bons réflexes\n\n- Prenez vos médicaments aux heures indiquées par votre équipe (par exemple 8 h et 20 h).\n- Confirmez chaque prise dans l'onglet **Mon traitement** : votre équipe voit votre régularité.\n- Ne modifiez jamais la dose et n'arrêtez jamais un médicament sans l'avis de votre néphrologue.\n- Les prises de sang de contrôle servent à ajuster la dose : faites-les aux dates prévues.\n\n**En cas de doute, contactez votre équipe soignante.**"
+    },
+    {
+      "cle": "art-oubli-prise",
+      "titre": "J'ai oublié une prise : que faire ?",
+      "categorie": "traitement",
+      "resume": "Ne doublez jamais la dose suivante. Appliquez la consigne donnée par votre équipe, et en cas de doute, appelez-la.",
+      "contenu": "## La règle d'or\n\n**Ne prenez jamais une double dose** pour rattraper un oubli : un surdosage peut être dangereux pour les reins et le reste du corps.\n\n## Ce qu'il faut faire\n\n- Suivez la consigne écrite que votre équipe vous a donnée pour chaque médicament : elle dépend du médicament et du délai écoulé.\n- Si vous n'avez pas de consigne ou si vous hésitez, **appelez votre équipe de greffe** avant de prendre quoi que ce soit.\n- Signalez l'oubli à votre prochaine consultation ou par la messagerie.\n\n## Si vous avez vomi après une prise\n\nNe reprenez pas le médicament de vous-même : contactez votre équipe, qui vous dira quoi faire.\n\n## Pour éviter les oublis\n\n- Activez les rappels de l'application et confirmez chaque prise.\n- Utilisez un pilulier préparé pour la semaine.\n- Associez la prise à un geste du quotidien (petit-déjeuner, brossage des dents).\n- En voyage, gardez vos médicaments dans votre bagage à main, avec une réserve de quelques jours."
+    },
+    {
+      "cle": "art-signes-alerte",
+      "titre": "Les signes qui doivent vous faire appeler votre équipe",
+      "categorie": "symptomes",
+      "resume": "Fièvre, urines en baisse, douleur au niveau du greffon, prise de poids rapide : ces signes peuvent annoncer une infection ou un rejet.",
+      "contenu": "## Appelez le 15 sans attendre si :\n\n- vous avez du mal à respirer ;\n- vous avez une douleur forte dans la poitrine ;\n- vous faites un malaise ou perdez connaissance.\n\n## Contactez votre équipe de greffe le jour même si :\n\n- votre température dépasse **38 °C** ;\n- vous urinez beaucoup moins que d'habitude ;\n- vous avez une douleur ou une sensibilité au niveau du rein greffé ;\n- votre poids augmente de plus de **1 à 2 kg en quelques jours**, ou vos jambes gonflent ;\n- vous avez des brûlures en urinant ;\n- vous avez des vomissements ou une diarrhée qui empêchent de prendre vos médicaments.\n\n## Pourquoi c'est important\n\nUn rejet ou une infection traités tôt se soignent beaucoup mieux. Votre saisie quotidienne dans l'application aide votre équipe à repérer ces signes, mais **elle ne remplace pas un appel** quand vous ne vous sentez pas bien."
+    },
+    {
+      "cle": "art-infections",
+      "titre": "Se protéger des infections après la greffe",
+      "categorie": "symptomes",
+      "resume": "Le traitement anti-rejet diminue les défenses du corps. Quelques gestes simples réduisent fortement le risque d'infection.",
+      "contenu": "## Pourquoi je suis plus fragile\n\nEn freinant le système immunitaire, les immunosuppresseurs le rendent aussi moins efficace contre les microbes, surtout pendant les premiers mois après la greffe.\n\n## Les gestes du quotidien\n\n- Lavez-vous les mains souvent, en particulier avant de manger et après être allé aux toilettes.\n- Évitez le contact rapproché avec les personnes malades (rhume, grippe, gastro).\n- Portez un masque dans les lieux très fréquentés pendant les périodes d'épidémie.\n- Prenez soin de vos dents : un détartrage régulier évite des infections.\n\n## Les vaccins\n\nCertains vaccins sont recommandés (grippe, Covid, pneumocoque…). D'autres, dits **vivants**, sont en général contre-indiqués après une greffe. **Demandez toujours l'avis de votre équipe** avant un vaccin.\n\n## Quand s'inquiéter\n\nUne fièvre au-dessus de 38 °C, une toux qui dure, des brûlures urinaires : contactez votre équipe sans attendre."
+    },
+    {
+      "cle": "art-alimentation",
+      "titre": "Bien manger après une greffe de rein",
+      "categorie": "alimentation",
+      "resume": "Une alimentation variée, peu salée et préparée avec soin aide à protéger le greffon et à limiter les effets du traitement.",
+      "contenu": "## Les grands principes\n\n- Mangez varié : fruits, légumes, féculents, protéines.\n- **Limitez le sel** : il fait monter la tension artérielle, mauvaise pour le rein.\n- Surveillez votre poids : les corticoïdes peuvent ouvrir l'appétit.\n- Buvez selon les consignes de votre équipe, en général de façon régulière dans la journée.\n\n## La sécurité des aliments\n\nPour éviter les infections alimentaires :\n\n- évitez la viande, le poisson et les œufs crus ou peu cuits ;\n- évitez les fromages au lait cru ;\n- lavez bien les fruits et légumes ;\n- respectez les dates de conservation et la chaîne du froid.\n\n## Attention au pamplemousse\n\nLe **pamplemousse** (fruit ou jus) et certains agrumes proches modifient la quantité de certains immunosuppresseurs dans le sang. Évitez-les, sauf avis contraire de votre équipe.\n\n## Et le reste ?\n\nVotre équipe peut vous donner des conseils précis (potassium, sucre, cholestérol) selon vos résultats. N'hésitez pas à demander à voir un diététicien."
+    },
+    {
+      "cle": "art-activite",
+      "titre": "Reprendre une activité physique",
+      "categorie": "activite",
+      "resume": "Bouger régulièrement protège le cœur, aide à garder un poids stable et améliore le moral. La reprise se fait progressivement.",
+      "contenu": "## Pourquoi bouger ?\n\nL'activité physique réduit le risque cardiovasculaire, aide à contrôler la tension et le poids, renforce les muscles et les os, et améliore le sommeil et le moral.\n\n## Une reprise progressive\n\n- Les premières semaines, la **marche** est l'activité idéale : commencez par de courtes sorties, puis allongez-les.\n- Évitez de porter des charges lourdes et les efforts qui sollicitent le ventre tant que la cicatrice n'est pas solide (votre chirurgien vous dira quand).\n- Visez ensuite environ **30 minutes d'activité modérée** la plupart des jours.\n\n## Quels sports ?\n\n- Recommandés : marche, vélo, natation (une fois la cicatrice fermée), gymnastique douce.\n- À éviter : les sports de contact ou de combat, qui exposent le rein greffé à un choc.\n\n## Écoutez votre corps\n\nArrêtez l'effort et parlez-en à votre équipe en cas d'essoufflement inhabituel, de douleur dans la poitrine ou au niveau du greffon. Buvez suffisamment pendant et après l'effort."
+    },
+    {
+      "cle": "art-soleil",
+      "titre": "Soleil et peau : se protéger",
+      "categorie": "vie_quotidienne",
+      "resume": "Le traitement anti-rejet augmente le risque de cancers de la peau. Une protection solaire toute l'année et un contrôle annuel sont indispensables.",
+      "contenu": "## Pourquoi la peau est plus fragile\n\nLes immunosuppresseurs diminuent la capacité du corps à réparer les cellules de la peau abîmées par le soleil. Le risque de cancers cutanés est donc plus élevé après une greffe.\n\n## Se protéger\n\n- Évitez le soleil entre 12 h et 16 h.\n- Portez chapeau, lunettes de soleil et vêtements couvrants.\n- Appliquez une crème solaire de **haute protection** sur les zones découvertes, et renouvelez-la toutes les deux heures.\n- Protégez-vous aussi par temps nuageux et en hiver à la montagne.\n- Pas de cabines de bronzage.\n\n## Surveiller sa peau\n\n- Examinez votre peau régulièrement.\n- Montrez à votre médecin tout grain de beauté qui change, toute croûte ou plaie qui ne guérit pas.\n- Consultez un **dermatologue au moins une fois par an**."
+    },
+    {
+      "cle": "art-automedication",
+      "titre": "Médicaments, plantes et automédication",
+      "categorie": "vie_quotidienne",
+      "resume": "Certains médicaments courants et certaines plantes sont dangereux pour le rein greffé ou modifient le traitement anti-rejet. Demandez toujours avant d'en prendre.",
+      "contenu": "## Une règle simple\n\nAvant de prendre **tout nouveau médicament**, même sans ordonnance, demandez l'avis de votre équipe de greffe ou de votre pharmacien en précisant que vous êtes greffé du rein.\n\n## Les pièges les plus fréquents\n\n- **Anti-inflammatoires** (ibuprofène, kétoprofène…) : ils peuvent abîmer le rein. Ne les prenez pas sans avis médical.\n- **Plantes et compléments** : le millepertuis, par exemple, fait baisser le taux de certains immunosuppresseurs et expose au rejet.\n- **Certains antibiotiques et antifongiques** interagissent avec le traitement : le médecin qui les prescrit doit savoir que vous êtes greffé.\n\n## Le bon réflexe\n\n- Gardez sur vous la liste à jour de vos médicaments (onglet **Mon traitement**).\n- Présentez-la à chaque médecin, dentiste ou pharmacien.\n- Pour une douleur ou de la fièvre, demandez à votre équipe quel médicament vous pouvez prendre."
+    }
+  ],
+  "quiz": [
+    {
+      "cle": "quiz-traitement",
+      "titre": "Mon traitement au quotidien",
+      "questions": [
+        {
+          "enonce": "Pourquoi faut-il prendre ses immunosuppresseurs tous les jours ?",
+          "choix": ["Pour éviter le rejet du rein greffé", "Pour faire baisser la fièvre", "Seulement quand on se sent mal"],
+          "bonneReponse": 0,
+          "explication": "Ils empêchent le système immunitaire d'attaquer le greffon. Le traitement est à prendre tous les jours, à vie, même quand tout va bien."
+        },
+        {
+          "enonce": "Vous avez oublié une prise. Que faites-vous ?",
+          "choix": ["Je double la dose suivante", "J'applique la consigne de mon équipe, ou je l'appelle en cas de doute", "J'arrête le traitement pour la journée"],
+          "bonneReponse": 1,
+          "explication": "Ne doublez jamais une dose. Chaque médicament a sa propre consigne : en cas de doute, appelez votre équipe."
+        },
+        {
+          "enonce": "Quel fruit faut-il éviter avec certains immunosuppresseurs ?",
+          "choix": ["La pomme", "La banane", "Le pamplemousse"],
+          "bonneReponse": 2,
+          "explication": "Le pamplemousse modifie la quantité de certains immunosuppresseurs dans le sang."
+        },
+        {
+          "enonce": "Vous avez mal à la tête. Pouvez-vous prendre un anti-inflammatoire comme l'ibuprofène ?",
+          "choix": ["Oui, sans problème", "Non, pas sans l'avis de mon équipe", "Oui, si je double la dose d'immunosuppresseur"],
+          "bonneReponse": 1,
+          "explication": "Les anti-inflammatoires peuvent abîmer le rein greffé. Demandez à votre équipe quel antidouleur vous pouvez prendre."
+        },
+        {
+          "enonce": "À quoi servent les prises de sang de contrôle ?",
+          "choix": ["À rien, si je me sens bien", "À vérifier le fonctionnement du rein et à ajuster la dose du traitement", "Uniquement à vérifier le taux de sucre"],
+          "bonneReponse": 1,
+          "explication": "Elles surveillent le greffon (créatinine) et le taux d'immunosuppresseur dans le sang, pour adapter la dose."
+        }
+      ]
+    },
+    {
+      "cle": "quiz-signes-alerte",
+      "titre": "Reconnaître les signes d'alerte",
+      "questions": [
+        {
+          "enonce": "À partir de quelle température faut-il contacter son équipe ?",
+          "choix": ["37 °C", "38 °C", "40 °C seulement"],
+          "bonneReponse": 1,
+          "explication": "Au-dessus de 38 °C, contactez votre équipe le jour même : une infection doit être traitée tôt."
+        },
+        {
+          "enonce": "Vous urinez beaucoup moins que d'habitude depuis hier. Que faites-vous ?",
+          "choix": ["J'attends la prochaine consultation", "Je bois moins pour voir", "Je contacte mon équipe de greffe aujourd'hui"],
+          "bonneReponse": 2,
+          "explication": "Une baisse des urines peut annoncer un problème du greffon : il faut prévenir l'équipe rapidement."
+        },
+        {
+          "enonce": "Une prise de poids rapide (plus de 1 à 2 kg en quelques jours) peut signifier :",
+          "choix": ["Une rétention d'eau à signaler", "Rien d'important", "Que le traitement fonctionne mieux"],
+          "bonneReponse": 0,
+          "explication": "Une prise de poids rapide, surtout avec des jambes gonflées, peut traduire une rétention d'eau. Signalez-la à votre équipe."
+        },
+        {
+          "enonce": "Vous avez beaucoup de mal à respirer. Qui appelez-vous ?",
+          "choix": ["Le 15", "Personne, cela va passer", "Mon pharmacien"],
+          "bonneReponse": 0,
+          "explication": "Une difficulté respiratoire importante est une urgence : appelez le 15."
+        },
+        {
+          "enonce": "La saisie quotidienne dans l'application remplace-t-elle un appel quand je ne me sens pas bien ?",
+          "choix": ["Oui, l'équipe la verra forcément", "Non, j'appelle quand même mon équipe ou le 15", "Oui, si j'ajoute un commentaire"],
+          "bonneReponse": 1,
+          "explication": "L'application aide au suivi, mais elle ne remplace pas un appel en cas de malaise ou de symptôme inquiétant."
+        }
+      ]
+    },
+    {
+      "cle": "quiz-hygiene-vie",
+      "titre": "Hygiène de vie après la greffe",
+      "questions": [
+        {
+          "enonce": "Quel aliment vaut-il mieux éviter après une greffe ?",
+          "choix": ["Les légumes cuits", "Le fromage au lait cru", "Le riz"],
+          "bonneReponse": 1,
+          "explication": "Les produits au lait cru peuvent transmettre des infections : préférez les produits pasteurisés."
+        },
+        {
+          "enonce": "Pourquoi limiter le sel ?",
+          "choix": ["Il fait monter la tension, mauvaise pour le rein", "Il fait baisser le taux de médicament", "Il n'y a aucune raison"],
+          "bonneReponse": 0,
+          "explication": "Le sel augmente la tension artérielle, qui abîme le rein et le cœur."
+        },
+        {
+          "enonce": "Quel sport est déconseillé après une greffe de rein ?",
+          "choix": ["La marche", "La natation, une fois la cicatrice fermée", "Les sports de combat"],
+          "bonneReponse": 2,
+          "explication": "Les sports de contact exposent le rein greffé à un choc. La marche, le vélo et la natation sont recommandés."
+        },
+        {
+          "enonce": "Comment se protéger du soleil ?",
+          "choix": ["Uniquement en été, à la plage", "Crème haute protection, chapeau et vêtements, toute l'année", "Avec des séances d'UV pour préparer la peau"],
+          "bonneReponse": 1,
+          "explication": "Le traitement augmente le risque de cancers de la peau : protégez-vous toute l'année et voyez un dermatologue chaque année."
+        },
+        {
+          "enonce": "Avant de vous faire vacciner, que faites-vous ?",
+          "choix": ["Je demande l'avis de mon équipe", "Rien, tous les vaccins sont sans risque", "J'arrête mon traitement la veille"],
+          "bonneReponse": 0,
+          "explication": "Certains vaccins (dits vivants) sont en général contre-indiqués après une greffe : demandez toujours l'avis de votre équipe."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    { "cle": "faq-01", "question": "Que faire si j'oublie une prise de médicament ?", "reponse": "Ne doublez jamais la dose suivante. Suivez la consigne écrite donnée par votre équipe pour ce médicament ; si vous n'en avez pas ou si vous hésitez, appelez votre équipe de greffe. Signalez aussi l'oubli à votre prochaine consultation." },
+    { "cle": "faq-02", "question": "Combien de temps dois-je prendre mon traitement anti-rejet ?", "reponse": "Toute la vie du greffon. Le risque de rejet existe même des années après la greffe. Seul votre néphrologue peut modifier ou arrêter un médicament." },
+    { "cle": "faq-03", "question": "Quand dois-je appeler le 15 ?", "reponse": "En cas de difficulté à respirer, de douleur forte dans la poitrine, de malaise ou de perte de connaissance. Pour une fièvre au-dessus de 38 °C, une baisse des urines ou une douleur au niveau du greffon, contactez votre équipe de greffe le jour même." },
+    { "cle": "faq-04", "question": "Pourquoi dois-je saisir mes mesures chaque jour dans l'application ?", "reponse": "Le poids, la tension, la température et la quantité d'urine permettent de repérer tôt une infection ou un problème du greffon. Si une valeur est inhabituelle, votre équipe est prévenue. La saisie ne remplace pas un appel si vous ne vous sentez pas bien." },
+    { "cle": "faq-05", "question": "Puis-je manger du pamplemousse ?", "reponse": "Il vaut mieux l'éviter, en fruit comme en jus : il modifie la quantité de certains immunosuppresseurs dans le sang. Demandez à votre équipe si cela concerne votre traitement." },
+    { "cle": "faq-06", "question": "Puis-je prendre un antidouleur sans ordonnance ?", "reponse": "Le paracétamol est en général possible, mais demandez toujours à votre équipe ou à votre pharmacien. Les anti-inflammatoires (ibuprofène, kétoprofène…) peuvent abîmer le rein greffé et sont à éviter sans avis médical." },
+    { "cle": "faq-07", "question": "Puis-je me faire vacciner ?", "reponse": "Oui pour plusieurs vaccins recommandés (grippe, Covid, pneumocoque…), mais certains vaccins dits vivants sont en général contre-indiqués après une greffe. Demandez l'avis de votre équipe avant chaque vaccin." },
+    { "cle": "faq-08", "question": "Quand pourrai-je reprendre le sport ?", "reponse": "La marche est conseillée dès les premières semaines. Pour les efforts plus importants et le port de charges, attendez l'accord de votre chirurgien, le temps que la cicatrice soit solide. Les sports de contact sont déconseillés." },
+    { "cle": "faq-09", "question": "Puis-je voyager ?", "reponse": "Oui, en préparant votre voyage avec votre équipe : vaccins, prévention des infections, assurance. Emportez vos médicaments dans votre bagage à main avec une réserve de quelques jours, ainsi que vos ordonnances et la liste de vos traitements." },
+    { "cle": "faq-10", "question": "Mes informations de santé sont-elles protégées ?", "reponse": "Oui. Seuls les soignants qui vous suivent voient votre dossier. Chaque consultation de votre dossier est enregistrée, et les données sont hébergées de façon sécurisée. Vous pouvez demander l'accès à vos données à votre équipe." },
+    { "cle": "faq-11", "question": "Qui lit mes messages dans l'application ?", "reponse": "Les soignants de votre équipe qui vous suivent. La messagerie n'est pas faite pour les urgences : en cas de symptôme grave, appelez le 15." },
+    { "cle": "faq-12", "question": "Le traitement a-t-il des effets indésirables ?", "reponse": "Oui, comme tout médicament : tremblements, troubles digestifs, prise de poids, risque d'infection ou de cancers de la peau… Ils sont surveillés lors de vos consultations. Ne modifiez jamais votre traitement vous-même : parlez de tout effet gênant à votre équipe, qui peut souvent l'adapter." }
+  ]
+}

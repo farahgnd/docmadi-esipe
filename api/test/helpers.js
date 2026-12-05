@@ -87,6 +87,10 @@ async function nettoyer() {
     `DELETE FROM dossier_medical WHERE id_patient IN ${pats}`,
     `DELETE FROM invitation WHERE id_medecin IN ${meds} OR id_admin IN (SELECT id_admin FROM administrateur WHERE id_user IN ${ids})`,
     `DELETE FROM message WHERE id_expediteur IN ${ids} OR id_destinataire IN ${ids}`,
+    `DELETE FROM quiz_resultat WHERE id_patient IN ${pats}`,
+    `DELETE FROM diffuser WHERE id_patient IN ${pats}`,
+    `DELETE FROM contenu_educatif WHERE id_medecin IN ${meds}
+       OR id_admin IN (SELECT id_admin FROM administrateur WHERE id_user IN ${ids})`,
     `DELETE FROM journal_acces WHERE id_user IN ${ids}`,
     // Événements anonymes laissés par les tests (identifiant inconnu) : adresses de documentation et boucle locale.
     `DELETE FROM journal_acces WHERE id_user IS NULL

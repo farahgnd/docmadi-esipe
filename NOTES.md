@@ -28,8 +28,10 @@
 - 2026-12-05 : la MFA s'applique à tous les comptes ; les comptes de démo @exemple.test ne reçoivent pas le code en ligne. `infra/emails-demo.js --boite …` les redirige vers des alias « + » d'une vraie boîte (adresse passée en argument, jamais dans le code) ; `--restaurer` avant de relancer creer-comptes-demo/simuler-historique/importer-csv.
 
 - 2026-12-05 : moteur de risque branché en local (C2/C3). `charger_brut_pg` (`backend/backend_anomalies/chargement.py`) lit les 5 tables santé avec `data_lecture` ; `backend/service.py` (FastAPI, en-tête `X-Cle-Interne` = `MOTEUR_CLE`) ; l'API l'appelle après la saisie (`api/src/risque.js`, 5 s max, saisie jamais bloquée) et écrit l'alerte (migration `30_alerte_moteur.sql`, clé `AL-<patient>-<AAAAMMJJ>`, une alerte traitée n'est pas rouverte). Niveaux : modere/eleve -> attention, critique -> critique. Une journée avec seulement des symptômes est aussi analysée.
+- 2026-12-05 : contenus éducatifs (C6). Migration `31_contenus.sql` (statut brouillon/publié, `deja_publie`, FAQ = type de contenu, `quiz_question`, `quiz_resultat` sensible). Contenus de départ dans `data/contenus.json` (8 fiches, 3 quiz, 12 FAQ, à faire valider par l'équipe médicale), importés par `infra/importer-contenus.js` (relançable, ne réécrit pas). API `api/src/education.js` (E1-E7 : bonne réponse jamais envoyée avant correction, lecture notée dans `diffuser`) et `api/src/contenus.js` (AD17-AD23). Texte en Markdown simple rendu sans HTML (`front/src/components/Markdown.jsx`).
 
 ## Bugs résolus
+- 2026-12-05 — `apiFetch` sérialise déjà `body` : passer un objet, jamais `JSON.stringify(...)` (sinon « Serveur injoignable »). Mobile : la page débordait à cause des tableaux et des titres longs ; corrigé par `.content { min-width: 0 }` et la coupure des titres (`front/src/styles.css`, fin de fichier).
 - 2026-12-04 — Sur Azure, `infra/setup-environnements.js:85` donne par défaut la lecture de toute nouvelle table à `data_lecture` : `jeton_usage_unique` était lisible par l'équipe Data sur `docmadi_test`. `infra/appliquer-schema.js` retire maintenant ce droit à chaque exécution (liste `TABLES_SENSIBLES`, à compléter pour toute nouvelle table sensible).
 - 2026-12-04 — `front/src/components/OtpInput.jsx` : une saisie rapide ou le remplissage automatique du code ne gardait que le 1er chiffre (état périmé + `maxLength=1`). Les chiffres sont maintenant répartis dans les cases.
 
@@ -45,3 +47,4 @@
 - Observance : remonter le taux de prises confirmées dans le dossier soignant (B4, côté soignant).
 - Azure : migrations 11, 21 et 22 à appliquer sur `docmadi_test` (et prod au déploiement), même procédure que la 20.
 - Moteur en ligne : Container App `moteur-docmadi` à ingress interne, min 0 réplique (accord de Farah), mot de passe `data_lecture` et `MOTEUR_CLE` en secrets, puis `RISK_ENGINE_URL` + `MOTEUR_CLE` sur `api-docmadi-v2`. Migration 30 avant la nouvelle API.
+- Prod (accord de Farah) : migration 31 puis `node infra/importer-contenus.js docmadi --confirmer-prod`, avant de déployer l'API et le front des contenus éducatifs.

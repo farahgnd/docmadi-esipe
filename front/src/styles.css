@@ -318,3 +318,29 @@ tbody tr:hover { background: #f4f5f8; }
   .stat-value { font-size: 1.3rem; }
 }
 .segmented button { flex: 1; min-width: 0; }
+
+/* Contenus éducatifs : texte d'article (Markdown simple), quiz, back-office */
+.prose { line-height: 1.6; max-width: 72ch; }
+.prose h3 { margin: 20px 0 8px; }
+.prose h4 { margin: 16px 0 6px; }
+.prose p { margin: 0 0 12px; }
+.prose ul, .prose ol { margin: 0 0 12px; padding-left: 22px; }
+.prose li { margin-bottom: 4px; }
+.article-resume { font-size: 1.05rem; border-left: 4px solid var(--gold); padding-left: 12px; margin: 0 0 16px; }
+.article-apercu { box-shadow: none; border: 2px dashed var(--grey); margin-bottom: 16px; }
+.quiz-question { border: none; margin: 0 0 16px; min-width: 0; }
+.quiz-question legend { padding: 0; }
+.quiz-choix { display: flex; flex-wrap: wrap; gap: 8px; }
+.quiz-choix .chip.quiz-bon { background: var(--cyan); border-color: var(--cyan); color: var(--white); }
+.quiz-choix .chip.quiz-faux { background: var(--white); border-color: var(--navy); text-decoration: line-through; }
+.quiz-explication { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; }
+.quiz-choix-edit { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.quiz-choix-edit .input-wrap { flex: 1; }
+.quiz-choix-edit input[type="radio"] { accent-color: var(--navy); width: 18px; height: 18px; }
+.notice-ok { background: var(--white); border: 2px solid var(--cyan); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Titres longs (ex. « immunosuppresseurs ») : retour à la ligne sur mobile plutôt que débordement. */
+.page-head .title { min-width: 0; flex: 1 1 260px; }
+.page-head .title > div { min-width: 0; }
+.page-head h1, .prose, .conv b { overflow-wrap: anywhere; hyphens: auto; }
+.content { min-width: 0; } /* un tableau large défile dans .table-wrap au lieu d'élargir la page */

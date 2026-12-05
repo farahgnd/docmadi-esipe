@@ -23,6 +23,8 @@ router.use(async (req, res, next) => {
 
 // Journal des accès et tableau de bord (A5, A6).
 router.use(require('./journaux'));
+// Contenus éducatifs (C6).
+router.use(require('./contenus'));
 
 const ROLE_FRONT = { patient: 'patient', medecin: 'soignant', admin: 'admin' };
 
