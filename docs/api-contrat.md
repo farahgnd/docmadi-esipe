@@ -79,7 +79,7 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | **Patient** | | | | | |
 | P1 | GET | `/api/patient/tableau-de-bord` | patient | B | fait |
 | P2 | GET | `/api/patient/referentiel` | patient | B (liste fournie par C) | fait |
-| P3 | POST | `/api/patient/saisies` | patient | B (appel moteur : C) | fait |
+| P3 | POST | `/api/patient/saisies` | patient | B (appel moteur : C) | fait (moteur branché) |
 | P4 | GET | `/api/patient/saisies` | patient | B | fait |
 | P5 | GET | `/api/patient/mesures` | patient | B | fait |
 | P6 | GET | `/api/patient/traitements` | patient | B | fait |
@@ -146,8 +146,8 @@ dans les tableaux ci-dessous que s'ils ont un sens particulier.
 | AD22 | POST | `/api/admin/contenus/:id/depublier` | admin | C | à faire |
 | AD23 | DELETE | `/api/admin/contenus/:id` | admin | C | à faire |
 | **Interne (non exposé au front)** | | | | | |
-| M1 | POST | `<moteur>/analyse` | service API Node | C | à faire |
-| M2 | GET | `<moteur>/health` | service API Node | C | à faire |
+| M1 | POST | `<moteur>/analyse` | service API Node | C | fait (local) |
+| M2 | GET | `<moteur>/health` | service API Node | C | fait (local) |
 
 ---
 
@@ -449,7 +449,7 @@ Codes de symptômes du moteur : `douleur_site_greffon`, `baisse_diurese`, `fievr
 `douleur_site_catheter`, `tremblements`, `diarrhee`, `toux`, `nausees`, `fatigue`, `cephalees`.
 Les libellés patients sont à valider par l'équipe médicale (C).
 
-### P3 — `POST /api/patient/saisies` · B (appel au moteur : C) · fait (B2, sans moteur)
+### P3 — `POST /api/patient/saisies` · B (appel au moteur : C) · fait (B2 + C3)
 
 Saisie du jour (UC08 symptômes + UC09 mesures). **Une saisie par patient et par jour** : un second envoi
 le même jour **complète ou remplace** les valeurs envoyées (même logique que `analyser_saisie` du moteur).
@@ -1373,10 +1373,16 @@ Le moteur recharge l'historique du patient jusqu'à `date`, détecte les anomali
 
 | Code | Cas |
 | --- | --- |
-| 400 | corps invalide, date invalide |
-| 401 | en-tête `X-Cle-Interne` absent ou faux |
-| 404 | `"Patient inconnu."` |
-| 503 | base injoignable |
+| 422 | corps invalide, date invalide (validation FastAPI) |
+| 401 | en-tête `X-Cle-Interne` absent ou faux (variable `MOTEUR_CLE`, 32 caractères au moins, la même des deux côtés) |
+| 404 | `"Patient sans dossier médical."`, `"Aucune donnée pour ce patient à cette date."` |
+| 503 | base injoignable (`/health`) |
+
+Le moteur lit la base en **lecture seule** (compte `data_lecture`, aucune donnée d'identité) et n'écrit jamais.
+C'est l'API Node (`api/src/risque.js`) qui crée ou met à jour l'alerte : migration `30_alerte_moteur.sql`
+(`source = 'moteur'`, `score_risque`, `motifs`, `cle` unique `AL-<id_patient>-<AAAAMMJJ>`). Une seconde saisie
+le même jour met à jour l'alerte, sauf si le soignant l'a déjà traitée. Le patient ne voit jamais le score
+ni les motifs : seulement `analyse.niveau` (`ok` | `a_surveiller` | `alerte` | `inconnu`) et une phrase simple.
 
 Délai : l'API Node abandonne après 5 s et enregistre quand même la saisie (P3, `analyse: null`).
 

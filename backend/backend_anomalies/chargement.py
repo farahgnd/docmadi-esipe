@@ -1,4 +1,4 @@
-"""Chargement des CSV et construction d'une table « une ligne = une visite »."""
+"""Chargement des données (CSV ou PostgreSQL) et construction d'une table « une ligne = une visite »."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -26,8 +26,57 @@ def identifiant_patient(dossiers: pd.DataFrame, identifiant):
 
 def charger_brut(dossier_data: str | Path) -> dict[str, pd.DataFrame]:
     d = Path(dossier_data)
-    tables = {k: pd.read_csv(d / f) for k, f in FICHIERS.items()}
+    return _preparer({k: pd.read_csv(d / f) for k, f in FICHIERS.items()})
 
+
+# Mêmes colonnes que les CSV (les tables PostgreSQL ont été conçues à partir d'eux).
+# Seuls les patients qui ont un dossier médical sont lus : table_visites() l'exige.
+# Les dates sont rendues en texte, comme dans les CSV ; l'heure des mesures est celle de Paris.
+_AVEC_DOSSIER = "WHERE id_patient IN (SELECT id_patient FROM dossier_medical)"
+REQUETES_PG = {
+    "dossier": """SELECT id_dossier, id_patient, sexe, taille_cm, statut_parcours, centre_hospitalier,
+                         cause_insuffisance_renale, antecedents, allergies,
+                         date_inscription_liste::text AS date_inscription_liste
+                  FROM dossier_medical""",
+    "greffe": f"""SELECT id_greffe, id_patient, date_greffe::text AS date_greffe, type_donneur, etablissement,
+                         groupe_sanguin_donneur, compatibilite_abo, hla_receveur, hla_donneur,
+                         mismatches_hla, observations
+                  FROM greffe {_AVEC_DOSSIER}""",
+    "mesure": f"""SELECT id_mesure, id_patient, type_mesure, valeur::float8 AS valeur, unite,
+                         to_char(date_mesure AT TIME ZONE 'Europe/Paris', 'YYYY-MM-DD"T"HH24:MI:SS') AS date_mesure
+                  FROM mesure {_AVEC_DOSSIER}""",
+    "symptome": f"""SELECT id_symptome, id_patient, nom_symptome, description, intensite,
+                           date_apparition::text AS date_apparition
+                    FROM symptome {_AVEC_DOSSIER}""",
+    "biologie": f"""SELECT id_resultat, id_patient, id_consultation, type_analyse, valeur::float8 AS valeur,
+                           unite, date_prelevement::text AS date_prelevement
+                    FROM resultat_biologique {_AVEC_DOSSIER}""",
+}
+
+
+def charger_brut_pg(dsn: str) -> dict[str, pd.DataFrame]:
+    """Lit les 5 tables santé dans PostgreSQL (compte en lecture seule conseillé : data_lecture).
+
+    Aucune donnée d'identité (nom, e-mail) n'est lue : seulement des identifiants de patient.
+    """
+    import psycopg  # importé ici : le mode CSV (tests, CI) n'en a pas besoin
+
+    tables = {}
+    with psycopg.connect(dsn, options="-c default_transaction_read_only=on") as connexion:
+        for nom, requete in REQUETES_PG.items():
+            with connexion.cursor() as cur:
+                cur.execute(requete)
+                colonnes = [c.name for c in cur.description]
+                tables[nom] = pd.DataFrame(cur.fetchall(), columns=colonnes)
+    for nom, champs in {"dossier": ["taille_cm"], "greffe": ["mismatches_hla"],
+                        "symptome": ["intensite"], "biologie": ["id_consultation"]}.items():
+        for champ in champs:
+            tables[nom][champ] = pd.to_numeric(tables[nom][champ])
+    return _preparer(tables)
+
+
+def _preparer(tables: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
+    """Types et noms communs aux deux sources (CSV ou PostgreSQL)."""
     tables["mesure"]["date"] = pd.to_datetime(
         tables["mesure"]["date_mesure"].str[:10])
     tables["biologie"]["date"] = pd.to_datetime(tables["biologie"]["date_prelevement"])

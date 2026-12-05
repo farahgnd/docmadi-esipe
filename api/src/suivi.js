@@ -11,12 +11,7 @@ const router = express.Router();
 
 // Phrases simples pour le patient (les messages d'alerte sont écrits pour les soignants).
 const { MESSAGE_ALERTE, genererRappels } = require('./notifications');
-const ETAT = {
-  alerte: 'Certaines valeurs sont inhabituelles. Votre équipe soignante a été prévenue.',
-  a_surveiller: 'Certaines valeurs sont à surveiller. Votre équipe a été prévenue.',
-  ok: 'Vos valeurs du jour sont dans les normes habituelles.',
-  inconnu: "Votre état du jour s'affichera après l'analyse de votre saisie.",
-};
+const { ETAT_PATIENT: ETAT } = require('./risque');
 
 // P1 — GET /api/patient/tableau-de-bord
 router.get('/tableau-de-bord', async (req, res, next) => {
@@ -47,7 +42,7 @@ router.get('/tableau-de-bord', async (req, res, next) => {
       db.query('SELECT count(*)::int AS n FROM notification WHERE id_user = $1 AND date_lecture IS NULL', [Number(req.utilisateur.sub)]),
     ]);
 
-    // Tant que le moteur (C3) n'analyse pas chaque saisie, l'état du jour vient des alertes ouvertes du jour.
+    // L'état du jour vient des alertes ouvertes du jour (importées ou créées par le moteur après la saisie).
     const duJour = alertes.rows.filter((a) => a.du_jour).map((a) => a.niveau);
     let niveau = 'inconnu';
     if (duJour.includes('critique')) niveau = 'alerte';

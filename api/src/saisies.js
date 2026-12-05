@@ -6,6 +6,7 @@
 const express = require('express');
 const db = require('./db');
 const { journaliser } = require('./auth');
+const { analyserSaisie } = require('./risque');
 
 // Codes du moteur de risque (backend/backend_anomalies/config.py, SYMPTOMES_POIDS).
 // Libellés patients à valider par l'équipe médicale (piste C).
@@ -135,11 +136,17 @@ router.post('/saisies', async (req, res, next) => {
   }
   client.release();
   await journaliser(req, Number(req.utilisateur.sub), 'saisie_patient', 'succes');
-  // Analyse par le moteur de risque (C3) : pas encore branchée, la saisie est enregistrée quand même.
+  // Analyse par le moteur de risque (C3) : si elle échoue, la saisie reste enregistrée et analyse vaut null.
+  let analyse = null;
+  try {
+    analyse = await analyserSaisie(req.idPatient, date);
+  } catch (err) {
+    console.warn(`[moteur] alerte non enregistrée : ${err.code || err.name}`);
+  }
   return res.status(201).json({
     date,
     enregistre: { symptomes: symptomes ? symptomes.codes.length : 0, mesures: Object.keys(mesures).length },
-    analyse: null,
+    analyse,
   });
 });
 

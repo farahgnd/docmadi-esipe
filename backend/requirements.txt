@@ -1,0 +1,7 @@
+# Moteur de risque : calcul (pandas, scikit-learn) et service HTTP (FastAPI) sur PostgreSQL.
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.9.1
+psycopg[binary]==3.3.9
+fastapi==0.165.2
+uvicorn==0.55.0

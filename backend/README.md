@@ -19,7 +19,23 @@ Le pipeline et l’API lisent par défaut les cinq fichiers sources simulés dan
 [`csv/`](csv/). Le pipeline écrit dans `sorties/`. Les options
 `--data` et `--sorties` permettent de choisir d’autres dossiers.
 
-## Raccorder le formulaire patient
+## Service d'analyse branché sur PostgreSQL (C2, C3)
+
+Le moteur lit directement la base (`charger_brut_pg`, compte en lecture seule `data_lecture`, sans
+donnée d'identité). Dans `backend/`, sous PowerShell :
+
+```powershell
+python -m venv .venv; .venv\Scripts\pip install -r requirements.txt httpx
+$env:PGHOST="127.0.0.1"; $env:PGPORT="5433"; $env:PGDATABASE="docmadi_test"; $env:PGUSER="data_lecture"; $env:PGSSLMODE="disable"
+.venv\Scripts\python main.py --source pg       # tout recalculer depuis la base, exports dans sorties/
+$env:MOTEUR_CLE="<32 caractères ou plus, la même que dans api/.env>"
+.venv\Scripts\uvicorn service:app --port 8000   # POST /analyse, GET /health
+```
+
+L'API Node l'appelle après chaque saisie (`api/src/risque.js`, variables `RISK_ENGINE_URL` et `MOTEUR_CLE`)
+et enregistre l'alerte. Contrat : M1 et M2 dans `docs/api-contrat.md`. Image : `docker build -t moteur-docmadi backend`.
+
+## Prototype local (ancien) : raccorder le formulaire patient
 
 Lancez l’API locale depuis la racine du projet.
 

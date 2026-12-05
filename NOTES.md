@@ -27,6 +27,8 @@
 
 - 2026-12-05 : la MFA s'applique à tous les comptes ; les comptes de démo @exemple.test ne reçoivent pas le code en ligne. `infra/emails-demo.js --boite …` les redirige vers des alias « + » d'une vraie boîte (adresse passée en argument, jamais dans le code) ; `--restaurer` avant de relancer creer-comptes-demo/simuler-historique/importer-csv.
 
+- 2026-12-05 : moteur de risque branché en local (C2/C3). `charger_brut_pg` (`backend/backend_anomalies/chargement.py`) lit les 5 tables santé avec `data_lecture` ; `backend/service.py` (FastAPI, en-tête `X-Cle-Interne` = `MOTEUR_CLE`) ; l'API l'appelle après la saisie (`api/src/risque.js`, 5 s max, saisie jamais bloquée) et écrit l'alerte (migration `30_alerte_moteur.sql`, clé `AL-<patient>-<AAAAMMJJ>`, une alerte traitée n'est pas rouverte). Niveaux : modere/eleve -> attention, critique -> critique. Une journée avec seulement des symptômes est aussi analysée.
+
 ## Bugs résolus
 - 2026-12-04 — Sur Azure, `infra/setup-environnements.js:85` donne par défaut la lecture de toute nouvelle table à `data_lecture` : `jeton_usage_unique` était lisible par l'équipe Data sur `docmadi_test`. `infra/appliquer-schema.js` retire maintenant ce droit à chaque exécution (liste `TABLES_SENSIBLES`, à compléter pour toute nouvelle table sensible).
 - 2026-12-04 — `front/src/components/OtpInput.jsx` : une saisie rapide ou le remplissage automatique du code ne gardait que le 1er chiffre (état périmé + `maxLength=1`). Les chiffres sont maintenant répartis dans les cases.
@@ -42,3 +44,4 @@
 - Azure : appliquer la migration 20 (`node infra/appliquer-schema.js docmadi_test`, compte `farah_admin`) AVANT toute réimportation des CSV (nouvelle colonne `horaires`) et avant de déployer l'API.
 - Observance : remonter le taux de prises confirmées dans le dossier soignant (B4, côté soignant).
 - Azure : migrations 11, 21 et 22 à appliquer sur `docmadi_test` (et prod au déploiement), même procédure que la 20.
+- Moteur en ligne : Container App `moteur-docmadi` à ingress interne, min 0 réplique (accord de Farah), mot de passe `data_lecture` et `MOTEUR_CLE` en secrets, puis `RISK_ENGINE_URL` + `MOTEUR_CLE` sur `api-docmadi-v2`. Migration 30 avant la nouvelle API.

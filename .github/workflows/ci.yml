@@ -93,13 +93,44 @@ jobs:
   backend:
     name: Moteur de risque (Python)
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
+    services:
+      db:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 3s --health-timeout 3s --health-retries 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pandas scikit-learn
-      - run: python -m unittest discover -s tests -v
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Base locale (même jeu fictif que l'API) pour tester la lecture PostgreSQL
+        run: |
+          psql -h 127.0.0.1 -p 5433 -U postgres -v ON_ERROR_STOP=1 -f infra/docker/init.sql
+          npm ci --prefix infra
+          node infra/seed-local.js
+      - name: Dépendances du moteur
+        working-directory: backend
+        run: pip install -r requirements.txt httpx
+      - name: Tests du moteur (CSV, service et lecture PostgreSQL en lecture seule)
+        working-directory: backend
+        run: python -m unittest discover -s tests -v
+        env:
+          MOTEUR_TEST_PG: '1'
+          PGHOST: 127.0.0.1
+          PGPORT: 5433
+          PGDATABASE: docmadi_test
+          PGUSER: data_lecture
+          PGSSLMODE: disable
+      - name: Image Docker du service
+        run: docker build -t moteur-docmadi:ci backend

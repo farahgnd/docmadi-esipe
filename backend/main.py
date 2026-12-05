@@ -1,13 +1,14 @@
 """Lance tout le pipeline : données -> anomalies -> risques -> alertes.
 
 Usage :
-    python3 main.py
+    python3 main.py                  -> lit les CSV de csv/
+    python3 main.py --source pg      -> lit PostgreSQL (variables PGHOST, PGDATABASE, PGUSER, PGPASSWORD…)
 """
 import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from backend_anomalies.chargement import charger_brut, contexte_patients, table_visites
+from backend_anomalies.chargement import charger_brut, charger_brut_pg, contexte_patients, table_visites
 from backend_anomalies.detection_anomalies import detecter_anomalies
 from backend_anomalies.evaluation_risques import (evaluer_risques, exporter_json,
                                                   generer_alertes, synthese_patients)
@@ -18,11 +19,12 @@ DONNEES_PAR_DEFAUT = DOSSIER_BACKEND / "csv"
 SORTIES_PAR_DEFAUT = DOSSIER_BACKEND / "sorties"
 
 
-def main(dossier_data=DONNEES_PAR_DEFAUT, dossier_sorties=SORTIES_PAR_DEFAUT, base_saisies=None):
+def main(dossier_data=DONNEES_PAR_DEFAUT, dossier_sorties=SORTIES_PAR_DEFAUT, base_saisies=None, source="csv"):
     out = Path(dossier_sorties)
     out.mkdir(parents=True, exist_ok=True)
 
-    tables = charger_brut(dossier_data)
+    # dsn vide : psycopg prend PGHOST, PGDATABASE, PGUSER, PGPASSWORD… dans l'environnement.
+    tables = charger_brut_pg("") if source == "pg" else charger_brut(dossier_data)
     if base_saisies is not None:
         tables = appliquer_saisies(tables, lire_saisies(base_saisies))
     ctx = contexte_patients(tables)
@@ -57,6 +59,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--data", type=Path, default=DONNEES_PAR_DEFAUT)
     p.add_argument("--sorties", type=Path, default=SORTIES_PAR_DEFAUT)
+    p.add_argument("--source", choices=["csv", "pg"], default="csv",
+                   help="csv (dossier --data) ou pg (base PostgreSQL désignée par les variables PG*)")
     p.add_argument("--saisies", type=Path, help="Base SQLite des saisies à inclure dans les exports")
     a = p.parse_args()
-    main(a.data, a.sorties, a.saisies)
+    main(a.data, a.sorties, a.saisies, a.source)
