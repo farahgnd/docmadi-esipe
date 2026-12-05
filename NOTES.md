@@ -30,6 +30,7 @@
 - 2026-12-05 : moteur de risque branché en local (C2/C3). `charger_brut_pg` (`backend/backend_anomalies/chargement.py`) lit les 5 tables santé avec `data_lecture` ; `backend/service.py` (FastAPI, en-tête `X-Cle-Interne` = `MOTEUR_CLE`) ; l'API l'appelle après la saisie (`api/src/risque.js`, 5 s max, saisie jamais bloquée) et écrit l'alerte (migration `30_alerte_moteur.sql`, clé `AL-<patient>-<AAAAMMJJ>`, une alerte traitée n'est pas rouverte). Niveaux : modere/eleve -> attention, critique -> critique. Une journée avec seulement des symptômes est aussi analysée.
 - 2026-12-05 : contenus éducatifs (C6). Migration `31_contenus.sql` (statut brouillon/publié, `deja_publie`, FAQ = type de contenu, `quiz_question`, `quiz_resultat` sensible). Contenus de départ dans `data/contenus.json` (8 fiches, 3 quiz, 12 FAQ, à faire valider par l'équipe médicale), importés par `infra/importer-contenus.js` (relançable, ne réécrit pas). API `api/src/education.js` (E1-E7 : bonne réponse jamais envoyée avant correction, lecture notée dans `diffuser`) et `api/src/contenus.js` (AD17-AD23). Texte en Markdown simple rendu sans HTML (`front/src/components/Markdown.jsx`).
 - 2026-12-05 : moteur de risque en ligne : Container App `moteur-docmadi` (ingress EXTERNE protégé par la clé `X-Cle-Interne` : l'environnement « express » ne permet pas l'accès privé entre apps, ni `--revision-suffix`, ni `--allow-insecure` ; 0 à 1 réplique, image `moteur-risque:0.1.0`), compte PostgreSQL dédié `moteur_lecture` membre de `data_lecture` (`infra/creer-role-moteur.js`), secrets `pg-password` et `moteur-cle` dans Azure ; l'API a `RISK_ENGINE_URL` + `MOTEUR_CLE`. API 0.6.0 et front 0.5.0 en ligne, migrations 30-31 et contenus importés en prod.
+- 2026-12-05 : comptes de test en prod : 1209 et 1211 (adresses Gmail inventées, sûrement à des inconnus) passés en <username>@exemple.test, 1210 (doublon .fn du prof) suspendu, avec `infra/corriger-comptes.js` (ids en argument, aperçu sans --appliquer). Comptes réels de l'équipe et du prof gardés : dossiers fictifs, adresse de connexion consentie.
 
 ## Bugs résolus
 - 2026-12-05 — Azure : le mot de passe du jeton de registre `pull-docmadi` gardé par les Container Apps ne marchait plus (l'API et le front n'auraient pas pu redémarrer). Nouveau `password2` mis dans les 3 apps. Le dépôt `moteur-docmadi` restait refusé par Container Apps (sans doute un échec gardé en cache du temps où `metadata/read` manquait) : image poussée sous `moteur-risque`, avec ses 2 droits ajoutés AVANT le premier téléchargement.
@@ -39,7 +40,6 @@
 
 ## À faire
 - Lancer `infra/simuler-historique.js` sur `docmadi_test` puis sur la prod (après les migrations).
-- La base de prod contient des adresses e-mail réelles (comptes de test de l'équipe) : à remplacer par `@exemple.test`, en accord avec Farah.
 - Révoquer les 2 jetons GitHub exposés dans la conversation du 04/12.
 - Migrations Azure : `docmadi_test` à jour (04/12, par Raiyan avec `farah_admin`). `docmadi` (prod) : à faire avec l'accord de Farah, avant de déployer la nouvelle API.
 - Les libellés patients des 16 symptômes (`api/src/saisies.js`) sont à faire valider par l'équipe médicale (piste C).
